@@ -32,7 +32,7 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
       className="absolute top-full left-0 w-full bg-white border-b border-[#E6E3DD] shadow-[0_24px_48px_-12px_rgba(4,31,73,0.14)] z-50 transition-all duration-200 animate-in fade-in slide-in-from-top-1"
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 py-8 flex flex-col lg:flex-row gap-8 justify-between">
+      <div className="site-container py-8 flex flex-col lg:flex-row gap-8 justify-between">
         {/* Columns Grid */}
         <div
           className={`flex-1 grid gap-6 xl:gap-8 ${

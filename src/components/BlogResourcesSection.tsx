@@ -70,8 +70,8 @@ export const BlogResourcesSection: React.FC = () => {
       aria-labelledby="resources-heading"
       className="w-full bg-white text-[#041F49] py-14 sm:py-18 lg:py-24 select-none"
     >
-      {/* Outer Container with comfortable responsive margins */}
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12 xl:px-16">
+      {/* Outer Container aligned with site-container */}
+      <div className="site-container">
         {/* ════════════════════════════════════════════════════════════════
             TOP ROW: Eyebrow + Heading + Subtitle + "Browse all articles"
            ════════════════════════════════════════════════════════════════ */}
@@ -151,9 +151,8 @@ export const BlogResourcesSection: React.FC = () => {
             return (
               <article
                 key={article.id}
-                className={`group flex flex-col cursor-pointer ${
-                  isFeatured ? "sm:col-span-2 lg:col-span-1" : ""
-                }`}
+                className={`group flex flex-col cursor-pointer ${isFeatured ? "sm:col-span-2 lg:col-span-1" : ""
+                  }`}
               >
                 <Link href={article.slug} className="block overflow-hidden rounded-xl">
                   {/* Thumbnail Image with Aspect Ratio and Zoom on Hover */}
@@ -185,11 +184,10 @@ export const BlogResourcesSection: React.FC = () => {
 
                   {/* Title */}
                   <h3
-                    className={`text-[#041F49] font-normal leading-[1.35] transition-colors duration-200 group-hover:text-[#F2B329] ${
-                      isFeatured
+                    className={`text-[#041F49] font-normal leading-[1.35] transition-colors duration-200 group-hover:text-[#F2B329] ${isFeatured
                         ? "text-[19px] sm:text-[22px] lg:text-[24px]"
                         : "text-[16px] sm:text-[17.5px]"
-                    }`}
+                      }`}
                     style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
                   >
                     <Link href={article.slug}>{article.title}</Link>
@@ -231,11 +229,10 @@ export const BlogResourcesSection: React.FC = () => {
                   key={tag}
                   type="button"
                   onClick={() => handleTagClick(tag)}
-                  className={`rounded-full px-3.5 sm:px-4 py-1.5 text-[12px] sm:text-[13px] font-normal transition-all duration-200 cursor-pointer select-none ${
-                    isSelected
+                  className={`rounded-full px-3.5 sm:px-4 py-1.5 text-[12px] sm:text-[13px] font-normal transition-all duration-200 cursor-pointer select-none ${isSelected
                       ? "bg-[#041F49] text-white border border-[#041F49] shadow-sm"
                       : "bg-white text-[#4A5568] border border-gray-200 hover:border-[#041F49]/40 hover:text-[#041F49] hover:bg-gray-50/50"
-                  }`}
+                    }`}
                   style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
                 >
                   {tag}

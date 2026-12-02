@@ -40,19 +40,31 @@ const reviewsData: ReviewItem[] = [
   },
 ];
 
-export const CustomerReviewsSection: React.FC = () => {
+interface CustomerReviewsSectionProps {
+  compact?: boolean;
+}
+
+export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
+  compact = false,
+}) => {
   return (
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="w-full bg-[#FFFFFF] py-14 sm:py-18 lg:py-20 select-none"
+      className={`w-full bg-[#FFFFFF] ${
+        compact ? "py-8 sm:py-10 lg:py-12" : "py-14 sm:py-18 lg:py-20"
+      } select-none`}
     >
-      {/* Outer Container with comfortable margins */}
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12 xl:px-16">
+      {/* Outer Container aligned with site-container */}
+      <div className="site-container">
         {/* ════════════════════════════════════════════════════════════════
             TOP ROW: Section Heading & Trust Badges (Google + Trustpilot)
            ════════════════════════════════════════════════════════════════ */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 pb-6 sm:pb-8 border-b border-gray-100">
+        <div
+          className={`flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 ${
+            compact ? "pb-4 sm:pb-5" : "pb-6 sm:pb-8"
+          } border-b border-gray-100`}
+        >
           {/* Left: Heading & Subtitle */}
           <div>
             <h2
@@ -156,7 +168,11 @@ export const CustomerReviewsSection: React.FC = () => {
         {/* ════════════════════════════════════════════════════════════════
             MIDDLE ROW: Client / Brand Logos Bar
            ════════════════════════════════════════════════════════════════ */}
-        <div className="py-6 sm:py-9 overflow-x-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none]">
+        <div
+          className={`${
+            compact ? "py-4 sm:py-5" : "py-6 sm:py-9"
+          } overflow-x-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none]`}
+        >
           <div className="flex items-center justify-between gap-6 sm:gap-8 min-w-[760px] opacity-80 hover:opacity-100 transition-opacity px-1">
             {/* CVS Pharmacy */}
             <div className="flex items-center gap-1.5 text-[#CC0000] font-bold text-[14px] tracking-tight">
@@ -228,15 +244,17 @@ export const CustomerReviewsSection: React.FC = () => {
         {/* ════════════════════════════════════════════════════════════════
             BOTTOM ROW: Customer Review Cards (3-column Grid)
            ════════════════════════════════════════════════════════════════ */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ${compact ? "gap-4 lg:gap-6" : "gap-6 lg:gap-8"}`}>
           {reviewsData.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-[#E9EFF6] shadow-[0_4px_24px_-6px_rgba(4,31,73,0.06)] flex flex-col justify-between transition-all duration-300 hover:shadow-[0_8px_30px_-6px_rgba(4,31,73,0.12)] hover:-translate-y-1"
+              className={`bg-white rounded-2xl sm:rounded-3xl ${
+                compact ? "p-4 sm:p-5" : "p-6 sm:p-7"
+              } border border-[#E9EFF6] shadow-[0_4px_24px_-6px_rgba(4,31,73,0.06)] flex flex-col justify-between transition-all duration-300 hover:shadow-[0_8px_30px_-6px_rgba(4,31,73,0.12)] hover:-translate-y-1`}
             >
               {/* Card Top: 5 Gold Stars & Quote Mark Icon */}
               <div>
-                <div className="flex items-center justify-between mb-4">
+                <div className={`flex items-center justify-between ${compact ? "mb-2.5" : "mb-4"}`}>
                   <div className="flex text-[#F2B329] text-[15px] gap-0.5" aria-label="5 stars rating">
                     {"★★★★★"}
                   </div>
@@ -245,7 +263,9 @@ export const CustomerReviewsSection: React.FC = () => {
 
                 {/* Review Body */}
                 <p
-                  className="text-[#334155] text-[14px] sm:text-[14.5px] leading-[1.65] font-light"
+                  className={`text-[#334155] ${
+                    compact ? "text-[13px] sm:text-[13.5px] leading-[1.55]" : "text-[14px] sm:text-[14.5px] leading-[1.65]"
+                  } font-light`}
                   style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
                 >
                   {item.text}
@@ -253,7 +273,11 @@ export const CustomerReviewsSection: React.FC = () => {
               </div>
 
               {/* Card Footer: Customer Name & Google Reviews Badge */}
-              <div className="pt-6 mt-6 border-t border-gray-100 flex items-center justify-between">
+              <div
+                className={`${
+                  compact ? "pt-3.5 mt-3.5" : "pt-6 mt-6"
+                } border-t border-gray-100 flex items-center justify-between`}
+              >
                 <span
                   className="text-[#041F49] text-[13.5px] font-semibold"
                   style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}

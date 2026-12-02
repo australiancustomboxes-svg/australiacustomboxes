@@ -6,11 +6,9 @@ import Link from "next/link";
 import {
   Search,
   ChevronDown,
-  Star,
   ArrowRight,
   Pencil,
   RotateCcw,
-  Sparkles,
 } from "lucide-react";
 import { ProductItem } from "@/config/productsData";
 
@@ -23,7 +21,6 @@ interface CategoryProductGridProps {
 export default function CategoryProductGrid({
   initialProducts,
   categoryTitle,
-  categorySlug,
 }: CategoryProductGridProps) {
   const [activeTab, setActiveTab] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -158,7 +155,6 @@ export default function CategoryProductGrid({
   }, [filteredProducts, sortBy]);
 
   const displayedProducts = sortedProducts.slice(0, visibleCount);
-  const totalCategoryProducts = initialProducts.length;
   const hasMore = visibleCount < sortedProducts.length;
 
   return (
@@ -465,13 +461,19 @@ export default function CategoryProductGrid({
 
                       {/* Card Content (Figma: Clean Typography & Exact Layout) */}
                       <div className="p-4 pt-3.5 pb-2">
-                        {/* Meta Spec Bar (From 1 units | Delivery 7-10 business days) */}
+                        {/* Meta Spec Bar */}
                         <div className="flex items-center justify-between text-[11.5px] text-[#64748B] mb-2 font-normal">
                           <span>
-                            From <strong className="font-bold text-[#041F49]">1 units</strong>
+                            From{" "}
+                            <strong className="font-bold text-[#041F49]">
+                              {product.minQty.replace(/^From\s+/i, "")}
+                            </strong>
                           </span>
                           <span>
-                            Delivery <strong className="font-bold text-[#041F49]">7–10 business days</strong>
+                            Lead time{" "}
+                            <strong className="font-bold text-[#041F49]">
+                              {product.leadTime.replace(/^Delivery\s+/i, "")}
+                            </strong>
                           </span>
                         </div>
 

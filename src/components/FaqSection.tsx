@@ -86,9 +86,39 @@ const rightFaqItems: FaqItem[] = [
   },
 ];
 
-export const FaqSection: React.FC = () => {
+interface FaqSectionProps {
+  compact?: boolean;
+  customFaqs?: { question: string; answer: string }[];
+}
+
+export const FaqSection: React.FC<FaqSectionProps> = ({ compact = false, customFaqs }) => {
   // Item 1 is open by default as shown in the Figma design
   const [openIds, setOpenIds] = useState<number[]>([1]);
+
+  const activeLeftItems: FaqItem[] = customFaqs && customFaqs.length > 0
+    ? customFaqs
+        .slice(0, Math.ceil(customFaqs.length / 2))
+        .map((q, idx) => ({
+          id: idx + 1,
+          number: String(idx + 1).padStart(2, "0"),
+          question: q.question,
+          answer: q.answer,
+        }))
+    : leftFaqItems;
+
+  const activeRightItems: FaqItem[] = customFaqs && customFaqs.length > 0
+    ? customFaqs
+        .slice(Math.ceil(customFaqs.length / 2))
+        .map((q, idx) => {
+          const num = Math.ceil(customFaqs.length / 2) + idx + 1;
+          return {
+            id: num,
+            number: String(num).padStart(2, "0"),
+            question: q.question,
+            answer: q.answer,
+          };
+        })
+    : rightFaqItems;
 
   const toggleItem = (id: number) => {
     setOpenIds((prev) =>
@@ -103,7 +133,10 @@ export const FaqSection: React.FC = () => {
           const isOpen = openIds.includes(item.id);
 
           return (
-            <div key={item.id} className="py-5 sm:py-6 transition-colors">
+            <div
+              key={item.id}
+              className={`${compact ? "py-3 sm:py-3.5" : "py-5 sm:py-6"} transition-colors`}
+            >
               <button
                 type="button"
                 onClick={() => toggleItem(item.id)}
@@ -120,7 +153,9 @@ export const FaqSection: React.FC = () => {
                     {item.number}
                   </span>
                   <span
-                    className={`text-[16px] sm:text-[17.5px] leading-snug transition-colors duration-200 ${
+                    className={`${
+                      compact ? "text-[14.5px] sm:text-[15.5px]" : "text-[16px] sm:text-[17.5px]"
+                    } leading-snug transition-colors duration-200 ${
                       isOpen
                         ? "text-[#041F49] font-medium"
                         : "text-[#041F49] font-normal group-hover:text-[#F2B329]"
@@ -133,7 +168,9 @@ export const FaqSection: React.FC = () => {
 
                 {/* Circular Toggle Button (+ / -) */}
                 <div
-                  className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
+                  className={`${
+                    compact ? "w-7 h-7 sm:w-8 sm:h-8" : "w-9 h-9 sm:w-10 sm:h-10"
+                  } rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ${
                     isOpen
                       ? "bg-[#F2B329] text-white shadow-[0_3px_10px_rgba(242,179,41,0.35)] rotate-0"
                       : "border border-[#041F49]/15 text-[#041F49] bg-transparent group-hover:border-[#041F49]/40 group-hover:bg-[#041F49]/5"
@@ -179,12 +216,18 @@ export const FaqSection: React.FC = () => {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="w-full bg-white text-[#041F49] py-16 sm:py-20 lg:py-24"
+      className={`w-full bg-white text-[#041F49] ${
+        compact ? "py-9 sm:py-11 lg:py-12" : "py-16 sm:py-20 lg:py-24"
+      }`}
     >
-      {/* Outer Container with comfortable margins */}
-      <div className="mx-auto w-full max-w-[1240px] px-6 sm:px-10 lg:px-12 xl:px-16">
+      {/* Outer Container aligned with site-container */}
+      <div className="site-container">
         {/* Top Header Row */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 sm:pb-16">
+        <div
+          className={`flex flex-col md:flex-row md:items-end md:justify-between gap-6 ${
+            compact ? "pb-6 sm:pb-8" : "pb-12 sm:pb-16"
+          }`}
+        >
           {/* Left Column: Eyebrow + Heading */}
           <div>
             <div className="flex items-center gap-2.5 select-none mb-3 sm:mb-4">
@@ -238,11 +281,11 @@ export const FaqSection: React.FC = () => {
 
         {/* Two-Column FAQ Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 xl:gap-x-16 gap-y-0">
-          {/* Column 1: Items 01 - 05 */}
-          <div>{renderFaqColumn(leftFaqItems)}</div>
+          {/* Column 1 */}
+          <div>{renderFaqColumn(activeLeftItems)}</div>
 
-          {/* Column 2: Items 06 - 10 */}
-          <div className="mt-0 max-lg:-mt-[1px]">{renderFaqColumn(rightFaqItems)}</div>
+          {/* Column 2 */}
+          <div className="mt-0 max-lg:-mt-[1px]">{renderFaqColumn(activeRightItems)}</div>
         </div>
       </div>
     </section>

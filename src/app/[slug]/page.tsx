@@ -10,18 +10,18 @@ import {
   Printer,
   Pencil,
 } from "lucide-react";
-import { getAllMegaMenuSlugs, megaMenuData, MegaMenuColumn, MegaMenuItem } from "@/config/megaMenuData";
+import { getAllMegaMenuSlugs, megaMenuData, MegaMenuItem } from "@/config/megaMenuData";
 import {
-  mailerBoxesProducts,
-  foodBoxesProducts,
   allProducts,
   getProductBySlug,
   getProductsByCategory,
-  ProductItem,
 } from "@/config/productsData";
+import { CATEGORY_CONTENT_LIST, getCategoryContent } from "@/config/categoryContentData";
+import { getProductContentDoc } from "@/config/productContentData";
 import CategoryProductGrid from "@/components/category/CategoryProductGrid";
 import CategoryMaterialsSection from "@/components/category/CategoryMaterialsSection";
 import CategoryCustomSignatureSection from "@/components/category/CategoryCustomSignatureSection";
+import CategoryEditorialGuideSection from "@/components/category/CategoryEditorialGuideSection";
 import CategoryFaqSection from "@/components/category/CategoryFaqSection";
 import CategoryNextProductCtaSection from "@/components/category/CategoryNextProductCtaSection";
 import ProductDetailView from "@/components/product/ProductDetailView";
@@ -32,9 +32,10 @@ interface PageProps {
 
 export async function generateStaticParams() {
   const menuSlugs = getAllMegaMenuSlugs();
+  const categorySlugs = CATEGORY_CONTENT_LIST.flatMap((c) => [c.slug, ...c.aliases]);
   const productSlugs = allProducts.map((p) => p.slug);
   const productNormSlugs = allProducts.map((p) => p.slug.replace(/^custom-/, ""));
-  const all = Array.from(new Set([...menuSlugs, ...productSlugs, ...productNormSlugs]));
+  const all = Array.from(new Set([...menuSlugs, ...categorySlugs, ...productSlugs, ...productNormSlugs]));
   return all.map((slug) => ({ slug }));
 }
 
@@ -54,6 +55,20 @@ interface PageContext {
 function resolvePageContext(slug: string): PageContext {
   const norm = slug.replace(/^custom-/, "");
 
+  // 0. Check structured category content documents first
+  const catDoc = getCategoryContent(slug);
+  if (catDoc) {
+    return {
+      title: catDoc.title,
+      isCategoryPage: true,
+      isResourcePage: false,
+      description: catDoc.heroDescription,
+      startingPrice: catDoc.startingPrice,
+      minOrder: catDoc.minOrder,
+      heroImage: catDoc.heroImage,
+    };
+  }
+
   // 1. Check if it's a top-level category column
   for (const cat of Object.values(megaMenuData)) {
     for (const col of cat.cols) {
@@ -67,22 +82,10 @@ function resolvePageContext(slug: string): PageContext {
           relatedItems: col.items,
           isCategoryPage: true,
           isResourcePage: cat.key === "resources",
-          description: `Custom printed ${col.title.toLowerCase()} manufactured in Australia. Precision sized for retail, shipping, and food delivery with FSC® certified sustainable paperboard and low 50 unit minimums.`,
-          startingPrice: col.title.includes("Mailer")
-            ? "$1.65"
-            : col.title.includes("Food")
-            ? "$0.38"
-            : col.title.includes("Bakery")
-            ? "$0.50"
-            : col.title.includes("Rigid")
-            ? "$1.95"
-            : "$0.55",
+          description: `Custom printed ${col.title.toLowerCase()} manufactured in Australia. Precision sized for retail, shipping, and food delivery with no added PFAS food-grade board options and low 50 unit minimums.`,
+          startingPrice: "$0.55",
           minOrder: "50 units",
-          heroImage: col.title.toLowerCase().includes("food") || slug.includes("food")
-            ? "/images/category-hero/food-boxes-hero.webp"
-            : col.title.toLowerCase().includes("mailer") || slug.includes("mailer")
-            ? "/images/category-hero/mailer-boxes-hero.webp"
-            : "/images/category-hero/packaging-collection-hero-retina.webp",
+          heroImage: "/images/category-hero/packaging-collection-hero-retina.webp",
         };
       }
 
@@ -128,15 +131,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (product) {
+    const productDoc = getProductContentDoc(product.slug);
     return {
-      title: `${product.title} | Australian Custom Boxes`,
-      description: product.description,
+      title: productDoc?.metaTitle
+        ? { absolute: productDoc.metaTitle }
+        : product.title,
+      description: productDoc?.metaDescription || product.description,
+    };
+  }
+  const catDoc = getCategoryContent(slug);
+  if (catDoc) {
+    return {
+      title: { absolute: catDoc.metaTitle },
+      description: catDoc.metaDescription,
     };
   }
   const ctx = resolvePageContext(slug);
 
   return {
-    title: `${ctx.title} | Australian Custom Boxes`,
+    title: ctx.title,
     description: ctx.description,
   };
 }
@@ -147,42 +160,126 @@ export default async function CategoryPage({ params }: PageProps) {
   // 1. Check if this is an individual product page
   const product = getProductBySlug(slug);
   if (product) {
-    const categoryList = product.categorySlug.includes("food") ? foodBoxesProducts : mailerBoxesProducts;
+    const categoryList = getProductsByCategory(product.categorySlug);
     const related = categoryList.filter((p) => p.id !== product.id);
-    return (
-      <main className="w-full bg-white select-none">
-        <ProductDetailView product={product} relatedProducts={related} />
+    const productDoc = getProductContentDoc(product.slug);
 
-        {/* Bottom Conversion CTA Band */}
-        <section className="w-full bg-[#041F49] text-white pt-10 sm:pt-12 pb-6 sm:pb-8 border-b border-white/10">
-          <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8">
-            <div className="max-w-xl">
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold">
-                Ready to order your {product.title.toLowerCase()}?
-              </h2>
-              <p className="text-white/70 text-sm mt-1.5">
-                Send us your dimensions or artwork. We reply with a detailed quote within 2 working hours.
-              </p>
-            </div>
-            <Link
-              href="/get-a-quote"
-              className="w-fit inline-flex items-center gap-2 bg-[#F2B329] hover:bg-[#e0a424] text-[#041F49] font-bold text-sm h-11 px-6 rounded-full shrink-0 transition-transform active:scale-95 shadow-sm"
-            >
-              <span>Get a Free Quote</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </section>
-      </main>
+    const productSchema = productDoc
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Product",
+              name: productDoc.h1 || product.title,
+              description: productDoc.schemaProductDescription,
+              brand: { "@type": "Brand", name: "Australian Custom Boxes" },
+              material: productDoc.schemaMaterial || product.material,
+              category: productDoc.schemaCategory || product.categoryTitle,
+              url: `https://australiancustomboxes.com.au/${product.slug}/`,
+              offers: {
+                "@type": "Offer",
+                price: productDoc.schemaPrice || product.startingPrice.replace(/^\$/, ""),
+                priceCurrency: "AUD",
+                eligibleQuantity: { "@type": "QuantitativeValue", minValue: 1000 },
+                availability: "https://schema.org/MadeToOrder",
+                itemCondition: "https://schema.org/NewCondition",
+              },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://australiancustomboxes.com.au/" },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: product.categoryTitle,
+                  item: `https://australiancustomboxes.com.au/${product.categorySlug}/`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: productDoc.h1 || product.title,
+                  item: `https://australiancustomboxes.com.au/${product.slug}/`,
+                },
+              ],
+            },
+            ...(productDoc.faqs.length > 0
+              ? [
+                  {
+                    "@type": "FAQPage",
+                    mainEntity: productDoc.faqs.map((f) => ({
+                      "@type": "Question",
+                      name: f.question,
+                      acceptedAnswer: { "@type": "Answer", text: f.answer },
+                    })),
+                  },
+                ]
+              : []),
+          ],
+        }
+      : null;
+
+    return (
+      <div className="w-full bg-white select-none">
+        <ProductDetailView
+          key={product.id}
+          product={product}
+          relatedProducts={related}
+          contentDoc={productDoc}
+        />
+        {productSchema && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+          />
+        )}
+      </div>
     );
   }
 
   // 2. Category Page
+  const catDoc = getCategoryContent(slug);
   const ctx = resolvePageContext(slug);
   const categoryProducts = getProductsByCategory(slug);
 
+  const schemaPayload = catDoc
+    ? {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Product",
+            name: catDoc.title,
+            description: catDoc.atAGlance,
+            brand: { "@type": "Brand", name: "Australian Custom Boxes" },
+            material: catDoc.materialSummary,
+            url: `https://australiancustomboxes.com.au/${catDoc.slug}/`,
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://australiancustomboxes.com.au/" },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: catDoc.title,
+                item: `https://australiancustomboxes.com.au/${catDoc.slug}/`,
+              },
+            ],
+          },
+          {
+            "@type": "FAQPage",
+            mainEntity: catDoc.faqs.map((f) => ({
+              "@type": "Question",
+              name: f.question,
+              acceptedAnswer: { "@type": "Answer", text: f.answer },
+            })),
+          },
+        ],
+      }
+    : null;
+
   return (
-    <main className="w-full bg-white select-none">
+    <div className="w-full bg-white select-none">
       {/* ════════════════════════════════════════════════════════════════
           2. FIGMA HERO HEADER SECTION ("A better box. For every brand.")
          ════════════════════════════════════════════════════════════════ */}
@@ -229,36 +326,47 @@ export default async function CategoryPage({ params }: PageProps) {
               </div>
 
               {/* Main Heading H1 */}
-              <h1
-                className="text-white tracking-tight"
-                style={{
-                  fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
-                  fontSize: "clamp(38px, 4.2vw, 62px)",
-                  lineHeight: "1.1",
-                  fontWeight: 600,
-                }}
-              >
-                <span>A better box.</span>
-                <br />
-                <span>For every </span>
-                <span
-                  className="text-[#F2B329] italic"
-                  style={{
-                    fontFamily: "var(--font-libre-franklin), 'Libre Franklin', Georgia, serif",
-                    fontStyle: "italic",
-                    fontWeight: 400,
-                  }}
-                >
-                  brand.
-                </span>
-              </h1>
+              {(() => {
+                const titleWords = ctx.title.trim().split(/\s+/);
+                const leadText =
+                  titleWords.length > 1 ? titleWords.slice(0, -1).join(" ") : ctx.title;
+                const accentWord = titleWords.length > 1 ? titleWords[titleWords.length - 1] : "";
+                return (
+                  <h1
+                    className="text-white tracking-tight"
+                    style={{
+                      fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
+                      fontSize: "clamp(38px, 4.2vw, 62px)",
+                      lineHeight: "1.1",
+                      fontWeight: 600,
+                    }}
+                  >
+                    <span>{leadText}</span>
+                    {accentWord && (
+                      <>
+                        {" "}
+                        <span
+                          className="text-[#F2B329] italic"
+                          style={{
+                            fontFamily: "var(--font-libre-franklin), 'Libre Franklin', Georgia, serif",
+                            fontStyle: "italic",
+                            fontWeight: 400,
+                          }}
+                        >
+                          {accentWord}
+                        </span>
+                      </>
+                    )}
+                  </h1>
+                );
+              })()}
 
               {/* Subtitle Paragraph */}
               <p
                 className="mt-5 text-white/75 text-[15px] sm:text-[16px] lg:text-[16.5px] font-light leading-relaxed max-w-[490px]"
                 style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
               >
-                From the first impression to the final reveal. Explore custom {ctx.title.toLowerCase()} made around your product, your story and the way you sell.
+                {ctx.description}
               </p>
 
               {/* CTA Buttons Row */}
@@ -411,14 +519,29 @@ export default async function CategoryPage({ params }: PageProps) {
       <CategoryCustomSignatureSection />
 
       {/* ════════════════════════════════════════════════════════════════
+          6.5 CATEGORY SPEC GUIDE SECTION (Extracted Word Doc Content)
+         ════════════════════════════════════════════════════════════════ */}
+      {catDoc && <CategoryEditorialGuideSection categoryContent={catDoc} />}
+
+      {/* ════════════════════════════════════════════════════════════════
           7. FIGMA CLARITY FAQ SECTION ("Before you choose your box.")
          ════════════════════════════════════════════════════════════════ */}
-      <CategoryFaqSection />
+      <CategoryFaqSection faqs={catDoc?.faqs} />
 
       {/* ════════════════════════════════════════════════════════════════
           8. FIGMA NEXT PRODUCT CTA BANNER ("Your next great product deserves a great box.")
          ════════════════════════════════════════════════════════════════ */}
-      <CategoryNextProductCtaSection />
-    </main>
+      <CategoryNextProductCtaSection
+        secondaryLinkText={catDoc?.secondaryCta.text}
+        secondaryLinkHref={catDoc?.secondaryCta.href}
+      />
+
+      {schemaPayload && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaPayload) }}
+        />
+      )}
+    </div>
   );
 }

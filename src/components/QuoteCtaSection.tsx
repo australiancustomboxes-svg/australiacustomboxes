@@ -11,7 +11,7 @@ export const QuoteCtaSection: React.FC = () => {
       aria-labelledby="quote-cta-heading"
       className="w-full bg-[#F2B329] py-8 sm:py-10 lg:py-12 flex items-center select-none"
     >
-      <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8 xl:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10">
+      <div className="site-container flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-10">
         {/* ════════════════════════════════════════════════════════════════
             LEFT BLOCK (max-w-[1082px])
            ════════════════════════════════════════════════════════════════ */}

@@ -116,7 +116,7 @@ export const CustomisationSection: React.FC = () => {
       aria-labelledby="customisation-heading"
       className="w-full bg-[#F5F8FF] py-12 sm:py-16 lg:py-24"
     >
-      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-8 xl:px-12">
+      <div className="site-container">
         {/* ════════════════════════════════════════════════════════════════
             TOP ROW: Left Interactive Showcase vs Right Copy & Specs
            ════════════════════════════════════════════════════════════════ */}

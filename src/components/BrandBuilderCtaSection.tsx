@@ -5,12 +5,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-export const BrandBuilderCtaSection: React.FC = () => {
+interface BrandBuilderCtaSectionProps {
+  compact?: boolean;
+}
+
+export const BrandBuilderCtaSection: React.FC<BrandBuilderCtaSectionProps> = ({
+  compact = false,
+}) => {
   return (
     <section
       id="start-project"
       aria-labelledby="start-project-heading"
-      className="w-full bg-[#041F49] text-white py-16 sm:py-20 lg:py-24 select-none relative overflow-hidden"
+      className={`w-full bg-[#041F49] text-white ${
+        compact ? "py-7 sm:py-8 lg:py-9" : "py-16 sm:py-20 lg:py-24"
+      } select-none relative overflow-hidden`}
     >
       {/* Subtle background glow effect */}
       <div
@@ -22,9 +30,13 @@ export const BrandBuilderCtaSection: React.FC = () => {
         aria-hidden="true"
       />
 
-      {/* Outer Container with comfortable margins */}
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12 xl:px-16 relative z-10">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-12 lg:gap-14 xl:gap-16">
+      {/* Centered Content Container matching Figma compact proximity */}
+      <div
+        className={`mx-auto w-full px-6 sm:px-8 relative z-10 ${
+          compact ? "max-w-[980px]" : "max-w-[1120px]"
+        }`}
+      >
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-10 lg:gap-12 xl:gap-14">
           {/* ════════════════════════════════════════════════════════════════
               LEFT COLUMN: Copy, Heading & CTA Actions
              ════════════════════════════════════════════════════════════════ */}
@@ -52,7 +64,7 @@ export const BrandBuilderCtaSection: React.FC = () => {
               className="text-white tracking-[-0.035em] leading-[1.08]"
               style={{
                 fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
-                fontSize: "clamp(36px, 4vw, 62px)",
+                fontSize: compact ? "clamp(30px, 3.1vw, 46px)" : "clamp(36px, 4vw, 62px)",
                 letterSpacing: "-0.035em",
               }}
             >
@@ -69,7 +81,9 @@ export const BrandBuilderCtaSection: React.FC = () => {
 
             {/* 3. Subtitle / Description */}
             <p
-              className="mt-5 sm:mt-6 text-white/70 text-[15px] sm:text-[16px] leading-[1.6] font-light max-w-[490px]"
+              className={`${
+                compact ? "mt-2.5 sm:mt-3 text-[13.5px] sm:text-[14.5px]" : "mt-5 sm:mt-6 text-[15px] sm:text-[16px]"
+              } text-white/70 leading-[1.6] font-light max-w-[490px]`}
               style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
             >
               From your first sample to your next bulk order, we&apos;re here to help. No minimums,
@@ -77,7 +91,7 @@ export const BrandBuilderCtaSection: React.FC = () => {
             </p>
 
             {/* 4. Action Buttons */}
-            <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3.5 sm:gap-4">
+            <div className={`${compact ? "mt-4 sm:mt-5" : "mt-8 sm:mt-10"} flex flex-wrap items-center gap-3.5 sm:gap-4`}>
               {/* Button 1: "Get a Quote" */}
               <Link
                 href="/get-a-quote"
@@ -102,7 +116,9 @@ export const BrandBuilderCtaSection: React.FC = () => {
 
             {/* 5. Sub-caption */}
             <div
-              className="mt-6 sm:mt-7 text-white/50 text-[12px] sm:text-[12.5px] font-normal"
+              className={`${
+                compact ? "mt-4 sm:mt-5" : "mt-6 sm:mt-7"
+              } text-white/50 text-[12px] sm:text-[12.5px] font-normal`}
               style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
             >
               <span>Start your packaging enquiry</span>
@@ -115,7 +131,13 @@ export const BrandBuilderCtaSection: React.FC = () => {
               RIGHT COLUMN: Interactive 7-Tile Showcase Mosaic Grid
               (4x4 CSS Grid: 3 Large 2x2 Tiles + 4 Mini 1x1 Tiles in 2x2)
              ════════════════════════════════════════════════════════════════ */}
-          <div className="w-full max-w-[480px] lg:max-w-[500px] xl:max-w-[520px] shrink-0 mx-auto lg:mx-0">
+          <div
+            className={`w-full ${
+              compact
+                ? "max-w-[300px] lg:max-w-[320px] xl:max-w-[340px]"
+                : "max-w-[480px] lg:max-w-[500px] xl:max-w-[520px]"
+            } shrink-0 mx-auto lg:mx-0`}
+          >
             <div className="w-full aspect-square rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 bg-[#041F49] border border-white/15 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6)]">
               <div className="grid grid-cols-4 grid-rows-4 gap-1.5 sm:gap-2 w-full h-full">
                 {/* Tile 1: Top-Left (2x2 Large) with Instagram Badge */}

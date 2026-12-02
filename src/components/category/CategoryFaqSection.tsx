@@ -5,13 +5,17 @@ import Link from "next/link";
 import { ArrowRight, Minus, Plus } from "lucide-react";
 
 interface FaqItem {
-  id: string;
-  number: string;
+  id?: string;
+  number?: string;
   question: string;
   answer: string;
 }
 
-const faqs: FaqItem[] = [
+interface CategoryFaqSectionProps {
+  faqs?: { question: string; answer: string }[];
+}
+
+const defaultFaqs: FaqItem[] = [
   {
     id: "box-style",
     number: "01",
@@ -42,8 +46,18 @@ const faqs: FaqItem[] = [
   },
 ];
 
-export default function CategoryFaqSection() {
+export default function CategoryFaqSection({ faqs: propFaqs }: CategoryFaqSectionProps = {}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0); // 01 is open by default as in Figma
+
+  const displayFaqs: FaqItem[] =
+    propFaqs && propFaqs.length > 0
+      ? propFaqs.map((item, i) => ({
+          id: `faq-${i + 1}`,
+          number: String(i + 1).padStart(2, "0"),
+          question: item.question,
+          answer: item.answer,
+        }))
+      : defaultFaqs;
 
   const toggleItem = (idx: number) => {
     setOpenIndex((prev) => (prev === idx ? null : idx));
@@ -108,11 +122,11 @@ export default function CategoryFaqSection() {
               RIGHT COLUMN: Interactive Accordion FAQs List
              ════════════════════════════════════════════════════════════════ */}
           <div className="lg:col-span-8 border-t border-gray-200/90 divide-y divide-gray-100">
-            {faqs.map((faq, idx) => {
+            {displayFaqs.map((faq, idx) => {
               const isOpen = openIndex === idx;
 
               return (
-                <div key={faq.id} className="py-5 sm:py-6 transition-colors">
+                <div key={faq.id || idx} className="py-5 sm:py-6 transition-colors">
                   <button
                     onClick={() => toggleItem(idx)}
                     className="w-full flex items-center justify-between gap-4 text-left group cursor-pointer"

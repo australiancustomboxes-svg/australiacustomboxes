@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
       className="w-full bg-[#041F49] text-white select-none pb-20 lg:pb-0"
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
-      <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12 xl:px-16 pt-8 sm:pt-10">
+      <div className="site-container pt-8 sm:pt-10">
         {/* ════════════════════════════════════════════════════════════════
             TOP ROW: Brand Info + 4 Link Columns
            ════════════════════════════════════════════════════════════════ */}

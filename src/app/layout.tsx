@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import {
   Geist,
   Geist_Mono,
@@ -134,45 +135,14 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} ${figtree.variable} ${libreFranklin.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var obs = new MutationObserver(function(mutations) {
-                    for (var i = 0; i < mutations.length; i++) {
-                      var m = mutations[i];
-                      if (m.type === 'attributes' && m.attributeName && m.attributeName.indexOf('bis_') === 0) {
-                        m.target.removeAttribute(m.attributeName);
-                      }
-                    }
-                  });
-                  obs.observe(document.documentElement, {
-                    attributes: true,
-                    subtree: true,
-                    attributeFilter: ['bis_skin_checked', 'bis_register']
-                  });
-                  window.addEventListener('load', function() {
-                    setTimeout(function() { obs.disconnect(); }, 2500);
-                  });
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
         <MobileBottomNav />
+        <Script id="bis-attr-cleanup" strategy="afterInteractive">
+          {`(function(){try{var obs=new MutationObserver(function(mutations){for(var i=0;i<mutations.length;i++){var m=mutations[i];if(m.type==='attributes'&&m.attributeName&&m.attributeName.indexOf('bis_')===0){m.target.removeAttribute(m.attributeName);}}});obs.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['bis_skin_checked','bis_register']});window.addEventListener('load',function(){setTimeout(function(){obs.disconnect();},2500);});}catch(e){}})();`}
+        </Script>
       </body>
     </html>
   );
