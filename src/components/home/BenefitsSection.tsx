@@ -116,14 +116,14 @@ const BenefitIcons = {
 const benefitsData: BenefitItem[] = [
   {
     id: "no-minimums",
-    title: "No Minimums",
-    description: "Order exactly what you need.",
+    title: "50-Unit Minimum",
+    description: "Start small from 50 units.",
     icon: BenefitIcons.one,
   },
   {
     id: "fast-turnaround",
     title: "Fast Turnaround",
-    description: "Produced in 8–12 business days.",
+    description: "Produced in 8–10 business days.",
     icon: BenefitIcons.fast,
   },
   {
@@ -140,8 +140,8 @@ const benefitsData: BenefitItem[] = [
   },
   {
     id: "eco-friendly-materials",
-    title: "Eco-Friendly Materials",
-    description: "FSC-certified, recyclable options.",
+    title: "Recyclable Materials",
+    description: "Recyclable paperboard, kraft & PFAS-free options.",
     icon: BenefitIcons.leaf,
   },
 ];

@@ -14,14 +14,14 @@ import {
 import { HeroMobileSlider } from "./HeroMobileSlider";
 
 const mobileFeatures = [
-  { icon: Package, text: "From 10 boxes" },
+  { icon: Package, text: "From 50 units" },
   { icon: ShieldCheck, text: "No plates or setup fees" },
-  { icon: Zap, text: "10 to 20 day production" },
-  { icon: MapPin, text: "Made in Northern Australia" },
+  { icon: Zap, text: "8 to 10 day production" },
+  { icon: MapPin, text: "Made in Australia" },
 ];
 
 const mobileTrustChecks = [
-  "No minimum order",
+  "50-unit minimum",
   "Fast turnaround",
   "Free design support",
   "Free shipping",

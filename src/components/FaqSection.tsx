@@ -16,7 +16,7 @@ const leftFaqItems: FaqItem[] = [
     number: "01",
     question: "Is there a minimum order quantity?",
     answer:
-      "No. You can order a single custom box, which makes it easy to test a new product or size before a bigger run. Unit prices drop as your quantity grows.",
+      "Yes — our minimum order is 50 units across every box style, paper bag, and packaging accessory. Unit prices drop significantly as your quantity grows.",
   },
   {
     id: 2,
@@ -68,7 +68,7 @@ const rightFaqItems: FaqItem[] = [
     number: "08",
     question: "How long does delivery take?",
     answer:
-      "Standard production typically takes 8 to 12 business days following artwork approval. Express delivery across Australia (Sydney, Melbourne, Brisbane, Perth, Adelaide, etc.) usually takes 2 to 5 business days via tracked couriers.",
+      "Standard production takes 8 to 10 business days following proof approval. Free tracked courier delivery across Australia (Sydney, Melbourne, Brisbane, Perth, Adelaide, and regional postcodes) usually takes 2 to 5 business days.",
   },
   {
     id: 9,
@@ -80,9 +80,9 @@ const rightFaqItems: FaqItem[] = [
   {
     id: 10,
     number: "10",
-    question: "Do you offer eco-friendly materials?",
+    question: "What recyclable materials do you offer?",
     answer:
-      "Yes. All our corrugated boxes are manufactured in Australia from sustainably sourced, FSC®-certified recycled cardboard. We print using non-toxic soy-based inks, and our entire packaging range is 100% recyclable and biodegradable.",
+      "We make boxes from standard kerbside-recyclable paperboard, corrugated cardboard, and unbleached brown kraft, plus PFAS-free grease-resistant food-grade board for baked goods and takeaway. We do not currently claim FSC or APCO certification.",
   },
 ];
 

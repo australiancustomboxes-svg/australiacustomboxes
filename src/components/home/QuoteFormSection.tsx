@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Upload,
-  UploadCloud,
   ArrowUpRight,
   Phone,
   Mail,
@@ -12,6 +13,9 @@ import {
   FileCheck,
 } from "lucide-react";
 import { HoneypotField } from "@/components/security/HoneypotField";
+import { generateFormToken, verifySubmission } from "@/lib/security/anti-bot";
+import { sanitizePlainText } from "@/lib/security/sanitize";
+import { siteConfig } from "@/config/site";
 
 type DimensionUnit = "in" | "cm" | "mm";
 type PrintedSides = "Outside" | "Inside" | "Inside & Outside" | "No Print";
@@ -19,18 +23,18 @@ type PrintedSides = "Outside" | "Inside" | "Inside & Outside" | "No Print";
 const boxStyles = [
   "Select a style",
   "Custom Mailer Boxes",
-  "Heavy Duty Corrugated Mailer",
-  "Custom Boutique Mailer Carton",
-  "PureBloom Magnetic Packaging",
-  "Presentation Drawer Packaging",
-  "NatureBond Slide Drawer Box",
-  "Retail Countertop Display Tray",
-  "Custom Gable Boxes",
-  "Custom Donut Box Collection",
-  "Custom Candle Packaging Box",
-  "Custom Fries & Food Packaging",
+  "Custom Food Boxes",
+  "Custom Bakery Boxes",
+  "Custom Candle Boxes",
+  "Custom Retail Boxes",
+  "Custom Rigid Boxes",
+  "Custom Cosmetics Boxes",
+  "Custom Folding Cartons",
+  "Custom Gift Boxes",
+  "Packaging Accessories",
   "Custom Paper Bags",
-  "Custom Popcorn Boxes",
+  "Heavy Duty Corrugated Mailer",
+  "Magnetic Closure Boxes",
   "Other / Custom Style",
 ];
 
@@ -42,22 +46,42 @@ const finishOptions = [
   "Foil Stamping",
 ];
 
+interface QuoteFormSectionProps {
+  variant?: "homepage" | "page";
+  categoryTitle?: string;
+  defaultBoxStyle?: string;
+}
+
 /**
  * QuoteFormSection
  * "Get your custom packaging quote."
- * Positioned directly below the Product Types Section in page.tsx
- * - Desktop: 2-column layout (Left value proposition & steps, Right 3-step quote builder)
- * - Mobile (< 1024px): Fully responsive stack with touch-friendly segmented controls
- * - Built-in security honeypot and validation
+ * - homepage: White band placed below Product Types on homepage (or mid-category on category pages)
+ * - page: Dedicated /get-a-quote Figma split layout (deep navy left/top canvas + floating white form card)
  */
-export const QuoteFormSection: React.FC = () => {
+export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
+  variant = "homepage",
+  categoryTitle,
+  defaultBoxStyle,
+}) => {
+  const isStandalonePage = variant === "page";
+  const router = useRouter();
+  const formSessionRef = useRef<{ token: string; timestamp: number } | null>(
+    null
+  );
+
+  const styleOptions =
+    defaultBoxStyle && !boxStyles.includes(defaultBoxStyle)
+      ? [boxStyles[0], defaultBoxStyle, ...boxStyles.slice(1)]
+      : boxStyles;
+
   // Form State
   const [name, setName] = useState("");
   const [company, setCompany] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [honeypot, setHoneypot] = useState("");
 
-  const [boxType, setBoxType] = useState(boxStyles[0]);
+  const [boxType, setBoxType] = useState(defaultBoxStyle || boxStyles[0]);
   const [quantity, setQuantity] = useState("");
   const [length, setLength] = useState("");
   const [width, setWidth] = useState("");
@@ -69,8 +93,13 @@ export const QuoteFormSection: React.FC = () => {
   const [artworkFile, setArtworkFile] = useState<File | null>(null);
   const [message, setMessage] = useState("");
 
+  const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    formSessionRef.current = generateFormToken();
+  }, []);
 
   const toggleFinish = (finish: string) => {
     setSelectedFinishes((prev) =>
@@ -88,59 +117,129 @@ export const QuoteFormSection: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError(null);
+
+    const cleanName = sanitizePlainText(name);
+    const cleanEmail = sanitizePlainText(email);
+    const cleanPhone = sanitizePlainText(phone);
+    const cleanQuantity = sanitizePlainText(quantity);
+    const cleanMessage = sanitizePlainText(message);
+
+    if (!cleanName || !cleanEmail || !cleanPhone) {
+      setFormError("Please fill in your name, email, and phone number.");
+      return;
+    }
+
+    const antiBot = verifySubmission({
+      honeypot,
+      loadedAt: formSessionRef.current?.timestamp,
+      token: formSessionRef.current?.token,
+      message: cleanMessage,
+    });
+
+    if (antiBot.isSpam) {
+      setFormError(
+        antiBot.reason || "Unable to verify submission. Please try again."
+      );
+      return;
+    }
+
     setIsSubmitting(true);
 
-    // Simulate safe client-side submission with preview feedback
+    const referenceId = `ACB-${Math.floor(100000 + Math.random() * 900000)}`;
+    try {
+      sessionStorage.setItem(
+        "acb_last_quote",
+        JSON.stringify({
+          name: cleanName,
+          boxType,
+          quantity: cleanQuantity,
+          referenceId,
+        })
+      );
+    } catch {
+      // Ignore storage errors if disabled
+    }
+
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
-    }, 600);
+      router.push("/thank-you");
+    }, 350);
   };
+
+  const HeadingTag = isStandalonePage ? "h1" : "h2";
+
+  const isCategoryEmbedded = Boolean(categoryTitle) && !isStandalonePage;
 
   return (
     <section
       id="get-a-quote"
       aria-labelledby="quote-heading"
-      className="w-full bg-white py-14 sm:py-20 lg:py-24 border-t border-b border-[#E5EBF5] shadow-[0_24px_48px_-8px_rgba(4,31,73,0.16),0_12px_24px_-4px_rgba(4,31,73,0.10)] relative z-20"
+      className={
+        isStandalonePage
+          ? "w-full bg-white pb-14 sm:pb-20 lg:py-16 relative z-20 overflow-hidden"
+          : isCategoryEmbedded
+          ? "w-full bg-[#F4F7FB] py-14 sm:py-20 lg:py-24 border-t border-b border-[#E2E8F0] relative z-20"
+          : "w-full bg-white py-14 sm:py-20 lg:py-24 border-t border-b border-[#E5EBF5] shadow-[0_24px_48px_-8px_rgba(4,31,73,0.16),0_12px_24px_-4px_rgba(4,31,73,0.10)] relative z-20"
+      }
     >
-      {/* Bottom Ambient Shadow Drop matching Figma screenshot */}
-      <div
-        className="absolute top-full left-0 right-0 h-14 bg-gradient-to-b from-[#041F49]/[0.10] via-[#041F49]/[0.03] to-transparent pointer-events-none"
-        aria-hidden="true"
-      />
-      <div className="site-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+      {isStandalonePage ? (
+        /* Desktop Dark Navy Split Backdrop extending behind left column & upper-left of floating form card */
+        <div
+          aria-hidden="true"
+          className="hidden lg:block absolute top-0 left-0 w-[56%] xl:w-[54%] h-[80%] bg-[#041F49] pointer-events-none"
+        />
+      ) : (
+        /* Bottom Ambient Shadow Drop matching Homepage Figma section */
+        <div
+          className="absolute top-full left-0 right-0 h-14 bg-gradient-to-b from-[#041F49]/[0.10] via-[#041F49]/[0.03] to-transparent pointer-events-none"
+          aria-hidden="true"
+        />
+      )}
+      <div className="site-container relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-14 items-start">
           {/* =========================================================
               LEFT COLUMN: Brand Value Proposition, Steps & Contacts
               100% Faithful to Figma Screenshot
              ========================================================= */}
-          <div className="lg:col-span-5 flex flex-col pt-1">
+          <div
+            className={`lg:col-span-5 flex flex-col ${
+              isStandalonePage
+                ? "bg-[#041F49] lg:bg-transparent -mx-6 px-6 py-10 sm:-mx-8 sm:px-8 sm:py-12 md:-mx-11 md:px-11 lg:mx-0 lg:px-0 lg:py-8"
+                : "pt-1"
+            }`}
+          >
             {/* Eyebrow */}
-            <div className="flex items-center gap-2 mb-3.5 select-none">
+            <div className="flex items-center gap-2 mb-3.5">
               <div
                 className="w-[6px] h-[6px] bg-[#F2B329] rotate-45 shrink-0"
                 aria-hidden="true"
               />
               <span
-                className="text-[11px] font-bold uppercase tracking-[2.6px] text-[#082E63]/75"
+                className={`text-[11px] font-bold uppercase tracking-[2.6px] ${
+                  isStandalonePage ? "text-white/80" : "text-[#082E63]/75"
+                }`}
                 style={{
                   fontFamily:
                     "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
                 }}
               >
-                FREE QUOTE
+                FREE {categoryTitle ? `${categoryTitle.toUpperCase()} QUOTE` : "QUOTE"}
               </span>
             </div>
 
             {/* Headline: 3-line Figtree typographic lockup matching Figma */}
-            <h2
+            <HeadingTag
               id="quote-heading"
-              className="text-[36px] sm:text-[44px] lg:text-[48px] xl:text-[52px] font-normal text-[#082E63] tracking-[-0.02em] leading-[1.08] mb-6"
+              className={`text-[36px] sm:text-[44px] lg:text-[48px] xl:text-[52px] font-normal tracking-[-0.02em] leading-[1.08] mb-6 ${
+                isStandalonePage ? "text-white" : "text-[#082E63]"
+              }`}
               style={{
                 fontFamily: "var(--font-figtree), 'Figtree', sans-serif",
               }}
             >
-              Get your custom
+              {categoryTitle ? "Get your custom" : "Get your custom"}
               <br />
               <span
                 className="italic text-[#F2B329]"
@@ -148,7 +247,7 @@ export const QuoteFormSection: React.FC = () => {
                   fontFamily: "var(--font-figtree), 'Figtree', sans-serif",
                 }}
               >
-                packaging
+                {categoryTitle ? categoryTitle.replace(/^Custom\s+/i, "").toLowerCase() : "packaging"}
               </span>
               <br />
               <span
@@ -159,11 +258,13 @@ export const QuoteFormSection: React.FC = () => {
               >
                 quote.
               </span>
-            </h2>
+            </HeadingTag>
 
             {/* Subtitle */}
             <p
-              className="text-[14px] sm:text-[15px] lg:text-[15.5px] text-[#082E63]/75 leading-[1.62] font-normal mb-8 sm:mb-9 max-w-[430px]"
+              className={`text-[14px] sm:text-[15px] lg:text-[15.5px] leading-[1.62] font-normal mb-8 sm:mb-9 max-w-[430px] ${
+                isStandalonePage ? "text-white/80" : "text-[#082E63]/75"
+              }`}
               style={{
                 fontFamily: "var(--font-figtree), 'Figtree', sans-serif",
               }}
@@ -173,7 +274,7 @@ export const QuoteFormSection: React.FC = () => {
             </p>
 
             {/* Numbered Steps: 01, 02, 03 (Stacked vertically as in Figma) */}
-            <div className="space-y-6 sm:space-y-7 mb-8 sm:mb-9 select-none max-w-[420px]">
+            <div className="space-y-6 sm:space-y-7 mb-8 sm:mb-9 max-w-[420px]">
               {/* Step 01 */}
               <div>
                 <span
@@ -184,7 +285,11 @@ export const QuoteFormSection: React.FC = () => {
                 >
                   01
                 </span>
-                <p className="text-[13.5px] sm:text-[14px] text-[#082E63]/85 leading-[1.5] font-normal">
+                <p
+                  className={`text-[13.5px] sm:text-[14px] leading-[1.5] font-normal ${
+                    isStandalonePage ? "text-white/85" : "text-[#082E63]/85"
+                  }`}
+                >
                   We review your specs and suggest the best board, style and
                   print.
                 </p>
@@ -200,7 +305,11 @@ export const QuoteFormSection: React.FC = () => {
                 >
                   02
                 </span>
-                <p className="text-[13.5px] sm:text-[14px] text-[#082E63]/85 leading-[1.5] font-normal">
+                <p
+                  className={`text-[13.5px] sm:text-[14px] leading-[1.5] font-normal ${
+                    isStandalonePage ? "text-white/85" : "text-[#082E63]/85"
+                  }`}
+                >
                   You get a clear quote, with bulk pricing tiers if you need
                   them.
                 </p>
@@ -216,32 +325,56 @@ export const QuoteFormSection: React.FC = () => {
                 >
                   03
                 </span>
-                <p className="text-[13.5px] sm:text-[14px] text-[#082E63]/85 leading-[1.5] font-normal">
+                <p
+                  className={`text-[13.5px] sm:text-[14px] leading-[1.5] font-normal ${
+                    isStandalonePage ? "text-white/85" : "text-[#082E63]/85"
+                  }`}
+                >
                   Approve your 3D mockup and proof, and production begins.
                 </p>
               </div>
             </div>
 
             {/* Direct Contact Links (Sitting directly below Step 03 with exact Figma spacing) */}
-            <div className="space-y-3.5 text-[#082E63] text-[13.5px] font-medium">
-              <a
-                href="tel:0280000000"
+            <div
+              className={`space-y-3.5 text-[13.5px] font-medium ${
+                isStandalonePage ? "text-white" : "text-[#082E63]"
+              }`}
+            >
+              <Link
+                href="/contact-us"
                 className="flex items-center gap-2.5 hover:text-[#F2B329] transition-colors font-semibold"
               >
-                <Phone className="w-4 h-4 text-[#082E63]/80 stroke-[2]" />
+                <Phone
+                  className={`w-4 h-4 stroke-[2] ${
+                    isStandalonePage ? "text-white/85" : "text-[#082E63]/80"
+                  }`}
+                />
                 <span>Contact our team</span>
-              </a>
+              </Link>
 
               <a
-                href="mailto:info@australiancustomboxes.com.au"
+                href={`mailto:${siteConfig.contact.email}`}
                 className="flex items-center gap-2.5 hover:text-[#F2B329] transition-colors font-semibold"
               >
-                <Mail className="w-4 h-4 text-[#082E63]/80 stroke-[2]" />
+                <Mail
+                  className={`w-4 h-4 stroke-[2] ${
+                    isStandalonePage ? "text-white/85" : "text-[#082E63]/80"
+                  }`}
+                />
                 <span>Request a quote</span>
               </a>
 
-              <div className="flex items-center gap-2.5 text-[#082E63]/75 font-normal">
-                <MapPin className="w-4 h-4 text-[#082E63]/80 stroke-[2]" />
+              <div
+                className={`flex items-center gap-2.5 font-normal ${
+                  isStandalonePage ? "text-white/75" : "text-[#082E63]/75"
+                }`}
+              >
+                <MapPin
+                  className={`w-4 h-4 stroke-[2] ${
+                    isStandalonePage ? "text-white/85" : "text-[#082E63]/80"
+                  }`}
+                />
                 <span>Packaging for Australian brands</span>
               </div>
             </div>
@@ -251,9 +384,17 @@ export const QuoteFormSection: React.FC = () => {
               RIGHT COLUMN: 3-Step Interactive Quote Request Form
               100% Faithful to Figma Screenshot
              ========================================================= */}
-          <div className="lg:col-span-7 w-full">
-            {/* Top Gold Accent Bar */}
-            <div className="w-full h-[3px] bg-[#F2B329] rounded-full mb-8 lg:mb-9" />
+          <div
+            className={`lg:col-span-7 w-full ${
+              isStandalonePage
+                ? "bg-white rounded-[8px] sm:rounded-[10px] border border-[#E5EBF5] border-t-[3px] border-t-[#F2B329] p-6 sm:p-8 lg:p-10 shadow-[0_24px_60px_-15px_rgba(4,31,73,0.18)] lg:mt-4"
+                : ""
+            }`}
+          >
+            {/* Top Gold Accent Bar (rendered on homepage flat layout; standalone page uses card top border) */}
+            {!isStandalonePage && (
+              <div className="w-full h-[3px] bg-[#F2B329] rounded-full mb-8 lg:mb-9" />
+            )}
 
             {isSubmitted ? (
               <div className="p-8 sm:p-10 rounded-[18px] bg-[#F8FAFD] border border-[#DCE4EF] text-center flex flex-col items-center justify-center animate-fadeIn">
@@ -285,7 +426,19 @@ export const QuoteFormSection: React.FC = () => {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-8">
                 {/* Anti-Bot Honeypot Security Field */}
-                <HoneypotField />
+                <HoneypotField
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+
+                {formError && (
+                  <div
+                    role="alert"
+                    className="rounded-[8px] border border-red-200 bg-red-50 px-4 py-3 text-[13px] font-medium text-red-700"
+                  >
+                    {formError}
+                  </div>
+                )}
 
                 {/* ----------------------------------------------------
                     STEP 1: Your details
@@ -402,7 +555,7 @@ export const QuoteFormSection: React.FC = () => {
                         onChange={(e) => setBoxType(e.target.value)}
                         className="w-full h-[42px] px-3 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all"
                       >
-                        {boxStyles.map((style) => (
+                        {styleOptions.map((style) => (
                           <option key={style} value={style}>
                             {style}
                           </option>
@@ -422,15 +575,15 @@ export const QuoteFormSection: React.FC = () => {
                         type="text"
                         value={quantity}
                         onChange={(e) => setQuantity(e.target.value)}
-                        placeholder="e.g. 1, 250 or 5,000"
+                        placeholder="e.g. 50, 250 or 5,000"
                         className="w-full h-[42px] px-3.5 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all placeholder:text-gray-400"
                       />
                     </div>
                   </div>
 
                   {/* Dimensions (L, W, H) & Unit Segmented Control */}
-                  <div className="grid grid-cols-12 gap-2.5 sm:gap-3 items-end">
-                    <div className="col-span-3">
+                  <div className="grid grid-cols-3 sm:grid-cols-12 gap-2.5 sm:gap-3 items-end">
+                    <div className="col-span-1 sm:col-span-3">
                       <label
                         htmlFor="quote-length"
                         className="block text-[10px] font-bold uppercase tracking-wider text-[#082E63] mb-1.5"
@@ -448,7 +601,7 @@ export const QuoteFormSection: React.FC = () => {
                       />
                     </div>
 
-                    <div className="col-span-3">
+                    <div className="col-span-1 sm:col-span-3">
                       <label
                         htmlFor="quote-width"
                         className="block text-[10px] font-bold uppercase tracking-wider text-[#082E63] mb-1.5"
@@ -466,7 +619,7 @@ export const QuoteFormSection: React.FC = () => {
                       />
                     </div>
 
-                    <div className="col-span-3">
+                    <div className="col-span-1 sm:col-span-3">
                       <label
                         htmlFor="quote-height"
                         className="block text-[10px] font-bold uppercase tracking-wider text-[#082E63] mb-1.5"
@@ -649,10 +802,7 @@ export const QuoteFormSection: React.FC = () => {
                    ---------------------------------------------------- */}
                 <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="text-[11px] text-[#082E63]/65 font-medium leading-tight">
-                    <p>We reply within one business day. No obligation, no spam.</p>
-                    <p className="text-[#082E63]/50 text-[10px] mt-0.5">
-                      Preview only; no details are sent.
-                    </p>
+                    <p>We reply within 2 working hours. No obligation, no spam.</p>
                   </div>
 
                   <button

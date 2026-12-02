@@ -1,0 +1,91 @@
+# Australian Custom Boxes - Search Engine & AI Crawler Policy
+# Website: https://australiancustomboxes.com.au/
+# XML Sitemap: https://australiancustomboxes.com.au/sitemap.xml
+# LLMs Context: https://australiancustomboxes.com.au/llms.txt
+# Markdown Pricing Guide: https://australiancustomboxes.com.au/pricing.md
+
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /pricing.md
+Allow: /_next/static/
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /thank-you
+Disallow: /thank-you/
+
+# Search Engine Crawlers
+User-agent: Googlebot
+Allow: /
+Allow: /llms.txt
+Allow: /pricing.md
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /thank-you
+Disallow: /thank-you/
+
+User-agent: Googlebot-Image
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+
+User-agent: Bingbot
+Allow: /
+Allow: /llms.txt
+Allow: /pricing.md
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /thank-you
+Disallow: /thank-you/
+
+User-agent: Applebot
+Allow: /
+Allow: /llms.txt
+Allow: /pricing.md
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /thank-you
+Disallow: /thank-you/
+
+# AI Search & LLM Crawlers (see /llms.txt for structured brand & pricing directory)
+User-agent: OAI-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /pricing.md
+
+User-agent: GPTBot
+Allow: /
+Allow: /llms.txt
+Allow: /pricing.md
+
+User-agent: ChatGPT-User
+Allow: /
+Allow: /llms.txt
+Allow: /pricing.md
+
+User-agent: PerplexityBot
+Allow: /
+Allow: /llms.txt
+Allow: /pricing.md
+
+User-agent: ClaudeBot
+Allow: /
+Allow: /llms.txt
+Allow: /pricing.md
+
+User-agent: Anthropic-AI
+Allow: /
+Allow: /llms.txt
+Allow: /pricing.md
+
+User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+Allow: /pricing.md
+
+# LLMs-Txt: https://australiancustomboxes.com.au/llms.txt
+Sitemap: https://australiancustomboxes.com.au/sitemap.xml

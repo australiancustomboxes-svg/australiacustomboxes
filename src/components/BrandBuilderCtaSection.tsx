@@ -86,8 +86,8 @@ export const BrandBuilderCtaSection: React.FC<BrandBuilderCtaSectionProps> = ({
               } text-white/70 leading-[1.6] font-light max-w-[490px]`}
               style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
             >
-              From your first sample to your next bulk order, we&apos;re here to help. No minimums,
-              free design and a 3D mockup on every order.
+              From your first 50-unit order to your next bulk run, we&apos;re here to help. Free
+              dieline, digital proof and a 3D mockup on every order.
             </p>
 
             {/* 4. Action Buttons */}

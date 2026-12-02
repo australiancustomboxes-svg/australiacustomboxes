@@ -22,13 +22,15 @@ import { megaMenuData } from "@/config/megaMenuData";
 export const MobileBottomNav: React.FC = () => {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [activeCategoryKey, setActiveCategoryKey] = useState<string>("shop");
   const [expandedCol, setExpandedCol] = useState<string | null>(null);
 
-  // Close drawer whenever route changes
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+  // Close drawer cleanly whenever route changes
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    if (menuOpen) setMenuOpen(false);
+  }
 
   // Lock body scroll when menu drawer is open
   useEffect(() => {
@@ -201,35 +203,75 @@ export const MobileBottomNav: React.FC = () => {
                 </span>
                 <div className="grid grid-cols-2 gap-2 text-xs font-medium">
                   <Link
-                    href="/eco-packaging"
+                    href="/how-it-works"
                     onClick={() => setMenuOpen(false)}
                     className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
                   >
-                    <span>Eco Packaging</span>
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>How It Works</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
+                  </Link>
+                  <Link
+                    href="/free-sample"
+                    onClick={() => setMenuOpen(false)}
+                    className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
+                  >
+                    <span>Free Sample</span>
+                    <Sparkles className="w-3.5 h-3.5 text-[#B88B32]" />
+                  </Link>
+                  <Link
+                    href="/materials-and-sustainability"
+                    onClick={() => setMenuOpen(false)}
+                    className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
+                  >
+                    <span>Materials</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
+                  </Link>
+                  <Link
+                    href="/artwork-guidelines"
+                    onClick={() => setMenuOpen(false)}
+                    className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
+                  >
+                    <span>Artwork Guide</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
+                  </Link>
+                  <Link
+                    href="/industries"
+                    onClick={() => setMenuOpen(false)}
+                    className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
+                  >
+                    <span>Industries</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
+                  </Link>
+                  <Link
+                    href="/testimonials"
+                    onClick={() => setMenuOpen(false)}
+                    className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
+                  >
+                    <span>Testimonials</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
+                  </Link>
+                  <Link
+                    href="/faq"
+                    onClick={() => setMenuOpen(false)}
+                    className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
+                  >
+                    <span>FAQ</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
                   </Link>
                   <Link
                     href="/about-us"
                     onClick={() => setMenuOpen(false)}
                     className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
                   >
-                    <span>About ACB</span>
+                    <span>About Us</span>
                     <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
                   </Link>
                   <Link
                     href="/contact-us"
                     onClick={() => setMenuOpen(false)}
-                    className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
+                    className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between col-span-2"
                   >
                     <span>Contact Us</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
-                  </Link>
-                  <Link
-                    href="/blogs"
-                    onClick={() => setMenuOpen(false)}
-                    className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
-                  >
-                    <span>Blogs & Guides</span>
                     <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
                   </Link>
                 </div>

@@ -46,7 +46,7 @@ export const Footer: React.FC = () => {
             {/* Brand Mission Statement */}
             <p className="text-white/70 text-[13.5px] sm:text-[14px] leading-[1.65] font-light">
               Australian Custom Boxes makes custom printed packaging for brands of every size. Made in
-              Australia since 2019, with no minimum order, free design support and delivery
+              Australia since 2019, starting from 50 units with free design support and delivery
               Australia-wide.
             </p>
           </div>
@@ -70,18 +70,18 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#how-it-works" className="hover:text-[#F2B329] transition-colors">
+                  <Link href="/how-it-works" className="hover:text-[#F2B329] transition-colors">
                     How It Works
                   </Link>
                 </li>
                 <li>
-                  <Link href="/materials-library" className="hover:text-[#F2B329] transition-colors">
+                  <Link href="/materials-and-sustainability" className="hover:text-[#F2B329] transition-colors">
                     Materials
                   </Link>
                 </li>
                 <li>
-                  <Link href="/free-samples" className="hover:text-[#F2B329] transition-colors">
-                    Sample Kits
+                  <Link href="/free-sample" className="hover:text-[#F2B329] transition-colors">
+                    Free Samples
                   </Link>
                 </li>
               </ul>
@@ -133,28 +133,28 @@ export const Footer: React.FC = () => {
               </h3>
               <ul className="space-y-2.5 text-[13.5px] text-white/70 font-light">
                 <li>
-                  <Link href="/blog" className="hover:text-[#F2B329] transition-colors">
-                    Blogs
+                  <Link href="/industries" className="hover:text-[#F2B329] transition-colors">
+                    Industries We Serve
                   </Link>
                 </li>
                 <li>
-                  <Link href="/how-to-order" className="hover:text-[#F2B329] transition-colors">
-                    How to Order
+                  <Link href="/artwork-guidelines" className="hover:text-[#F2B329] transition-colors">
+                    Artwork Guidelines
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#faq" className="hover:text-[#F2B329] transition-colors">
+                  <Link href="/faq" className="hover:text-[#F2B329] transition-colors">
                     FAQs
                   </Link>
                 </li>
                 <li>
-                  <Link href="/track-order" className="hover:text-[#F2B329] transition-colors">
-                    Track Your Order
+                  <Link href="/testimonials" className="hover:text-[#F2B329] transition-colors">
+                    Testimonials
                   </Link>
                 </li>
                 <li>
-                  <Link href="/dieline-templates" className="hover:text-[#F2B329] transition-colors">
-                    Dieline Templates
+                  <Link href="/get-a-quote" className="hover:text-[#F2B329] transition-colors">
+                    Get a Quote
                   </Link>
                 </li>
               </ul>
@@ -177,12 +177,12 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/returns" className="hover:text-[#F2B329] transition-colors">
-                    Returns & Refunds
+                  <Link href="/return-policy" className="hover:text-[#F2B329] transition-colors">
+                    Return Policy
                   </Link>
                 </li>
                 <li>
-                  <Link href="/shipping-delivery" className="hover:text-[#F2B329] transition-colors">
+                  <Link href="/shipping-policy" className="hover:text-[#F2B329] transition-colors">
                     Shipping Policy
                   </Link>
                 </li>

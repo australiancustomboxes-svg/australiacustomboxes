@@ -20,7 +20,7 @@ export const HeroNoMinimumBadge: React.FC<{ className?: string }> = ({
       style={{
         boxShadow: "0 14px 28px rgba(4, 31, 73, 0.45)",
       }}
-      aria-label="1 Box Minimum Packaging Guarantee"
+      aria-label="50 Units Minimum Packaging Guarantee"
     >
       {/* 1. Perimeter Text via Symmetrical Top and Bottom Arcs */}
       <svg
@@ -56,7 +56,7 @@ export const HeroNoMinimumBadge: React.FC<{ className?: string }> = ({
           }}
         >
           <textPath href="#badgeTopArc" startOffset="50%" textAnchor="middle">
-            NO MINIMUMS ·
+            LOW MINIMUMS ·
           </textPath>
         </text>
 
@@ -72,32 +72,32 @@ export const HeroNoMinimumBadge: React.FC<{ className?: string }> = ({
           }}
         >
           <textPath href="#badgeBotArc" startOffset="50%" textAnchor="middle">
-            NO MINIMUMS ·
+            LOW MINIMUMS ·
           </textPath>
         </text>
       </svg>
 
-      {/* 2. Center Content: "1 box" and "MINIMUM" mathematically centered via Flexbox */}
+      {/* 2. Center Content: "50 units" and "MINIMUM" mathematically centered via Flexbox */}
       <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none z-10">
-        {/* Headline: "1 box" */}
+        {/* Headline: "50 units" */}
         <div className="flex items-baseline justify-center text-[#041F49] leading-none">
           <span
-            className="text-[26px] lg:text-[28px] font-black tracking-tight"
+            className="text-[24px] lg:text-[26px] font-black tracking-tight"
             style={{
               fontFamily: "var(--font-archivo), 'Archivo', sans-serif",
               fontWeight: 900,
             }}
           >
-            1
+            50
           </span>
           <span
-            className="text-[20px] lg:text-[22px] font-extrabold ml-1 tracking-tight"
+            className="text-[16px] lg:text-[18px] font-extrabold ml-1 tracking-tight"
             style={{
               fontFamily: "var(--font-archivo), 'Archivo', sans-serif",
               fontWeight: 800,
             }}
           >
-            box
+            units
           </span>
         </div>
 

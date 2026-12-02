@@ -40,7 +40,8 @@ describe("SEO & Sitemap Route Integrity", () => {
     const generated = sitemap();
     const baseUrl = siteConfig.url.replace(/\/$/, "");
 
-    expect(generated.length).toBe(staticRoutes.length);
+    expect(generated.length).toBe(getAllRoutes().length);
+    expect(generated.length).toBeGreaterThanOrEqual(staticRoutes.length);
     generated.forEach((entry) => {
       expect(entry.url.startsWith(baseUrl)).toBe(true);
       expect(entry.lastModified).toBeDefined();

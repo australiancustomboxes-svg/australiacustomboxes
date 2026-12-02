@@ -18,24 +18,44 @@ import {
 } from "@/config/productsData";
 import { CATEGORY_CONTENT_LIST, getCategoryContent } from "@/config/categoryContentData";
 import { getProductContentDoc } from "@/config/productContentData";
+import { getAllInfoPageSlugs, getInfoPageDoc } from "@/config/infoPagesData";
+import PolicyPageLayout from "@/components/policy/PolicyPageLayout";
 import CategoryProductGrid from "@/components/category/CategoryProductGrid";
 import CategoryMaterialsSection from "@/components/category/CategoryMaterialsSection";
 import CategoryCustomSignatureSection from "@/components/category/CategoryCustomSignatureSection";
 import CategoryEditorialGuideSection from "@/components/category/CategoryEditorialGuideSection";
 import CategoryFaqSection from "@/components/category/CategoryFaqSection";
 import CategoryNextProductCtaSection from "@/components/category/CategoryNextProductCtaSection";
+import { QuoteFormSection } from "@/components/home/QuoteFormSection";
 import ProductDetailView from "@/components/product/ProductDetailView";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
+  const dedicatedRoutes = new Set([
+    "about-us",
+    "get-a-quote",
+    "thank-you",
+    "contact-us",
+    "privacy-policy",
+    "terms-and-conditions",
+    "return-policy",
+    "returns",
+    "shipping-policy",
+    "shipping-delivery",
+  ]);
   const menuSlugs = getAllMegaMenuSlugs();
   const categorySlugs = CATEGORY_CONTENT_LIST.flatMap((c) => [c.slug, ...c.aliases]);
+  const infoSlugs = getAllInfoPageSlugs();
   const productSlugs = allProducts.map((p) => p.slug);
   const productNormSlugs = allProducts.map((p) => p.slug.replace(/^custom-/, ""));
-  const all = Array.from(new Set([...menuSlugs, ...categorySlugs, ...productSlugs, ...productNormSlugs]));
+  const all = Array.from(
+    new Set([...menuSlugs, ...categorySlugs, ...infoSlugs, ...productSlugs, ...productNormSlugs])
+  ).filter((slug) => !dedicatedRoutes.has(slug));
   return all.map((slug) => ({ slug }));
 }
 
@@ -146,6 +166,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: catDoc.metaDescription,
     };
   }
+  const infoDoc = getInfoPageDoc(slug);
+  if (infoDoc) {
+    return {
+      title: { absolute: infoDoc.metaTitle },
+      description: infoDoc.metaDescription,
+      alternates: { canonical: infoDoc.canonicalUrl },
+    };
+  }
   const ctx = resolvePageContext(slug);
 
   return {
@@ -237,7 +265,13 @@ export default async function CategoryPage({ params }: PageProps) {
     );
   }
 
-  // 2. Category Page
+  // 2. Resource / Editorial Page Content Document
+  const infoDoc = getInfoPageDoc(slug);
+  if (infoDoc) {
+    return <PolicyPageLayout policy={infoDoc} />;
+  }
+
+  // 3. Category Page
   const catDoc = getCategoryContent(slug);
   const ctx = resolvePageContext(slug);
   const categoryProducts = getProductsByCategory(slug);
@@ -512,6 +546,15 @@ export default async function CategoryPage({ params }: PageProps) {
           5. FIGMA MATERIALS SECTION ("The material makes the difference.")
          ════════════════════════════════════════════════════════════════ */}
       <CategoryMaterialsSection />
+
+      {/* ════════════════════════════════════════════════════════════════
+          5.5 CATEGORY CUSTOM QUOTE FORM SECTION (Homepage Quote Form)
+         ════════════════════════════════════════════════════════════════ */}
+      <QuoteFormSection
+        key={`quote-${slug}`}
+        categoryTitle={ctx.title}
+        defaultBoxStyle={ctx.title}
+      />
 
       {/* ════════════════════════════════════════════════════════════════
           6. FIGMA SIGNATURE SECTION ("Make it unmistakably yours.")

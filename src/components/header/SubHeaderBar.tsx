@@ -8,7 +8,7 @@ interface FeatureItem {
 }
 
 const features: FeatureItem[] = [
-  { label: "No Minimum Order Quantity" },
+  { label: "50-Unit Minimum Orders" },
   { label: "Fast Turnaround & Free Shipping" },
   { label: "Friendly Customer Support" },
   { label: "Easy Online Payment" },

@@ -31,8 +31,8 @@ const navItems: NavItem[] = [
     megaKey: "resources",
   },
   {
-    label: "Eco Packaging",
-    href: "/eco-packaging",
+    label: "Materials",
+    href: "/materials-and-sustainability",
   },
   {
     label: "About Us",

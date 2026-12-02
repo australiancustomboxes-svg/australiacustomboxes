@@ -1,3 +1,7 @@
+import { CATEGORY_CONTENT_LIST } from "./categoryContentData";
+import { INFO_PAGE_DOCS } from "./infoPagesData";
+import { allProducts } from "./productsData";
+
 export interface RouteItem {
   path: string;
   changeFrequency: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
@@ -7,10 +11,20 @@ export interface RouteItem {
   category?: string;
 }
 
+const INFO_PRIORITY_MAP: Record<string, number> = {
+  "how-it-works": 0.8,
+  "free-sample": 0.8,
+  "materials-and-sustainability": 0.7,
+  "artwork-guidelines": 0.7,
+  industries: 0.7,
+  faq: 0.7,
+  testimonials: 0.6,
+};
+
 /**
- * Static & Core Marketing Routes
- * As new pages are added to the website, add them here to automatically
- * include them in sitemap.xml and robots.txt.
+ * Static & Core Canonical Routes
+ * Note: /thank-you is intentionally excluded (noindex), and alias routes
+ * (/returns, /shipping-delivery, etc.) are omitted in favour of canonicals.
  */
 export const staticRoutes: RouteItem[] = [
   {
@@ -18,6 +32,12 @@ export const staticRoutes: RouteItem[] = [
     changeFrequency: "weekly",
     priority: 1.0,
     title: "Home",
+  },
+  {
+    path: "/get-a-quote",
+    changeFrequency: "weekly",
+    priority: 0.9,
+    title: "Get a Free Quote",
   },
   {
     path: "/about-us",
@@ -32,18 +52,6 @@ export const staticRoutes: RouteItem[] = [
     title: "Contact Us",
   },
   {
-    path: "/get-a-quote",
-    changeFrequency: "weekly",
-    priority: 0.9,
-    title: "Get an Instant Quote",
-  },
-  {
-    path: "/products",
-    changeFrequency: "weekly",
-    priority: 0.9,
-    title: "All Custom Packaging Products",
-  },
-  {
     path: "/privacy-policy",
     changeFrequency: "yearly",
     priority: 0.3,
@@ -55,15 +63,48 @@ export const staticRoutes: RouteItem[] = [
     priority: 0.3,
     title: "Terms & Conditions",
   },
+  {
+    path: "/return-policy",
+    changeFrequency: "yearly",
+    priority: 0.3,
+    title: "Return Policy",
+  },
+  {
+    path: "/shipping-policy",
+    changeFrequency: "yearly",
+    priority: 0.3,
+    title: "Shipping Policy",
+  },
 ];
 
 /**
- * Dynamic Categories / Product Routes helper.
- * When product catalog or dynamic pages are created, this function
- * can pull from JSON/database/CMS and combine with static routes.
+ * All canonical indexable routes for sitemap.xml:
+ * Core pages + Info guides + 11 Category pages + 71 Product pages.
  */
 export function getAllRoutes(): RouteItem[] {
-  // Can be extended with dynamic products list
-  return [...staticRoutes];
-}
+  const infoRoutes: RouteItem[] = INFO_PAGE_DOCS.map((doc) => ({
+    path: `/${doc.slug}`,
+    changeFrequency: "monthly",
+    priority: INFO_PRIORITY_MAP[doc.slug] ?? 0.7,
+    title: doc.breadcrumbLabel,
+    category: "guides",
+  }));
 
+  const categoryRoutes: RouteItem[] = CATEGORY_CONTENT_LIST.map((cat) => ({
+    path: `/${cat.slug}`,
+    changeFrequency: "weekly",
+    priority: 0.9,
+    title: cat.title || cat.metaTitle,
+    category: "categories",
+  }));
+
+  const productRoutes: RouteItem[] = allProducts.map((product) => ({
+    path: `/${product.slug}`,
+    changeFrequency: "weekly",
+    priority: 0.8,
+    title: product.title,
+    category: product.categorySlug,
+  }));
+
+  return [...staticRoutes, ...infoRoutes, ...categoryRoutes, ...productRoutes];
+}
