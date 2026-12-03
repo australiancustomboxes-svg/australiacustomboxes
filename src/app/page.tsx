@@ -2,6 +2,7 @@ import {
   HeroSection,
   BenefitsSection,
   ProductTypesSection,
+  BusinessAudienceSection,
   QuoteFormSection,
   BoxStylesSection,
   IndustriesSection,
@@ -28,6 +29,9 @@ export default function Home() {
 
       {/* 3. Product Types Section: "Custom box types for every product" */}
       <ProductTypesSection />
+
+      {/* 3.5 Business Audience Section: "Custom Printed Boxes for Small Businesses, Brands and Entrepreneurs" */}
+      <BusinessAudienceSection />
 
       {/* 4. Free Quote Request Form Section: "Get your custom packaging quote." */}
       <QuoteFormSection />

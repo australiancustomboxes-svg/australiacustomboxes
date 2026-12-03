@@ -8,6 +8,7 @@ export * from "./BenefitsSection";
 export * from "./HeroMobileSlider";
 export * from "./HeroMobileView";
 export * from "./ProductTypesSection";
+export * from "./BusinessAudienceSection";
 export * from "./QuoteFormSection";
 export * from "./BoxStylesSection";
 export * from "./IndustriesSection";
