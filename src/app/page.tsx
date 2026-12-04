@@ -8,6 +8,7 @@ import {
   IndustriesSection,
   WhyACBSection,
   SustainabilitySection,
+  BetterPackagingSection,
   PortfolioSection,
   QuoteCtaSection,
   CustomisationSection,
@@ -47,6 +48,9 @@ export default function Home() {
 
       {/* 8. Trusted manufacturer: "Trusted Custom Box Manufacturer in Australia" */}
       <SustainabilitySection />
+
+      {/* 8.5 Materials: "Better packaging. Better future." */}
+      <BetterPackagingSection />
 
       {/* 9. Portfolio Section: "Packaging made for brands like yours." */}
       <PortfolioSection />
