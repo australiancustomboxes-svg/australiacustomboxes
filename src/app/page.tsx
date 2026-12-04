@@ -45,7 +45,7 @@ export default function Home() {
       {/* 7. Why ACB Section: "We don't just make boxes. We make brands look better." */}
       <WhyACBSection />
 
-      {/* 8. Sustainability Section: "Better packaging. Better future." */}
+      {/* 8. Trusted manufacturer: "Trusted Custom Box Manufacturer in Australia" */}
       <SustainabilitySection />
 
       {/* 9. Portfolio Section: "Packaging made for brands like yours." */}
