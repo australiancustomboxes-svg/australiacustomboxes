@@ -28,7 +28,7 @@ export async function generateMetadata({
   const title = productDoc?.metaTitle || `${product.title} | Australian Custom Boxes`;
   const description =
     productDoc?.metaDescription ||
-    `Order ${product.title.toLowerCase()} printed with your branding in Australia. Minimum order ${product.minOrder}, starting from ${product.startingPrice} per unit.`;
+    `Order ${product.title.toLowerCase()} printed with your branding in Australia. Minimum order ${product.minQty}, starting from ${product.startingPrice} per unit.`;
   const canonical = `https://australiancustomboxes.com.au/product/${product.slug}/`;
 
   return {
