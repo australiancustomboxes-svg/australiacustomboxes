@@ -151,7 +151,7 @@ export const WhyACBSection: React.FC = () => {
     <section
       id="why-acb"
       aria-labelledby="why-acb-heading"
-      className="w-full bg-white py-16 sm:py-20 lg:py-24 relative z-10"
+      className="w-full bg-white py-10 sm:py-14 lg:py-16 relative z-10"
     >
       <div className="site-container">
         {/* ════════════════════════════════════════════════════════════════

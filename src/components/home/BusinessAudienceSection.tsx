@@ -28,7 +28,7 @@ export const BusinessAudienceSection: React.FC = () => {
     <section
       id="custom-boxes-for-businesses"
       aria-labelledby="business-audience-heading"
-      className="w-full bg-white py-14 sm:py-18 lg:py-24 relative z-10"
+      className="w-full bg-white py-10 sm:py-12 lg:py-14 relative z-10"
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
       <div className="site-container">

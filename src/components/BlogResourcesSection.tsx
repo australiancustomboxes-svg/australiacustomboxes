@@ -68,7 +68,7 @@ export const BlogResourcesSection: React.FC = () => {
     <section
       id="resources"
       aria-labelledby="resources-heading"
-      className="w-full bg-white text-[#041F49] py-14 sm:py-18 lg:py-24 select-none"
+      className="w-full bg-white text-[#041F49] py-10 sm:py-14 lg:py-16 select-none"
     >
       {/* Outer Container aligned with site-container */}
       <div className="site-container">

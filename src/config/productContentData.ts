@@ -6067,7 +6067,7 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
     "schemaCategory": "Packaging > Food Boxes > Fried Chicken Boxes",
     "schemaPrice": "0.42"
   },
-  "custom-full-colour-mailer-boxes": {
+  "custom-full-color-mailer-boxes": {
     "slug": "custom-full-colour-mailer-boxes",
     "metaTitle": "Custom Full Color Mailer Boxes, Printed Inside & Out | ACB",
     "metaDescription": "Full colour mailer boxes printed edge to edge in CMYK with Pantone matching, inside and out. Made in Australia from 50 boxes. Free proof and sample.",

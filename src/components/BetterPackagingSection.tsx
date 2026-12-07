@@ -41,26 +41,24 @@ export const BetterPackagingSection: React.FC = () => {
       className="w-full bg-white py-8 sm:py-10 lg:py-12"
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
-      {/* Contained Navy Banner (matches sleek Figma margins & top-left curve) */}
-      <div className="mx-auto w-full max-w-[1760px] px-3 sm:px-5 lg:px-8">
-        <div className="bg-[#0A3974] rounded-tl-[64px] sm:rounded-tl-[120px] lg:rounded-tl-[185px] pt-9 pb-24 sm:pt-11 sm:pb-28 lg:pt-12 lg:pb-32 px-5 sm:px-10">
-          <div className="mx-auto max-w-[820px] text-center">
-            <h2
-              id="better-packaging-heading"
-              className="text-white font-light tracking-[-0.025em] text-[26px] sm:text-[32px] lg:text-[38px] leading-[1.15]"
-            >
-              Better packaging.{" "}
-              <span className="italic text-[#F2BE44] font-normal">
-                Better future.
-              </span>
-            </h2>
-            <p className="mx-auto mt-3 max-w-[740px] text-[12.5px] sm:text-[13.5px] lg:text-[14px] leading-[1.6] text-white/85 font-light">
-              Good packaging shouldn&apos;t cost the planet. Our custom cardboard boxes are made in
-              Australia from recyclable corrugated cardboard, natural kraft and paperboard, printed
-              with soy-based inks, so your boxes look premium and still go in the kerbside recycling
-              bin.
-            </p>
-          </div>
+      {/* Full-Width Navy Banner with Top-Left Curve */}
+      <div className="w-full bg-[#0A3974] rounded-tl-[64px] sm:rounded-tl-[120px] lg:rounded-tl-[185px] pt-9 pb-24 sm:pt-11 sm:pb-28 lg:pt-12 lg:pb-32 px-5 sm:px-10">
+        <div className="mx-auto max-w-[820px] text-center">
+          <h2
+            id="better-packaging-heading"
+            className="text-white font-light tracking-[-0.025em] text-[26px] sm:text-[32px] lg:text-[38px] leading-[1.15]"
+          >
+            Better packaging.{" "}
+            <span className="italic text-[#F2BE44] font-normal">
+              Better future.
+            </span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-[740px] text-[12.5px] sm:text-[13.5px] lg:text-[14px] leading-[1.6] text-white/85 font-light">
+            Good packaging shouldn&apos;t cost the planet. Our custom cardboard boxes are made in
+            Australia from recyclable corrugated cardboard, natural kraft and paperboard, printed
+            with soy-based inks, so your boxes look premium and still go in the kerbside recycling
+            bin.
+          </p>
         </div>
       </div>
 

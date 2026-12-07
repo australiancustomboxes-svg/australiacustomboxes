@@ -13,12 +13,13 @@ export interface RouteItem {
 
 const INFO_PRIORITY_MAP: Record<string, number> = {
   "how-it-works": 0.8,
-  "free-sample": 0.8,
-  "materials-and-sustainability": 0.7,
+  samples: 0.8,
+  materials: 0.7,
   "artwork-guidelines": 0.7,
-  industries: 0.7,
+  "dieline-templates": 0.7,
+  portfolio: 0.7,
   faq: 0.7,
-  testimonials: 0.6,
+  reviews: 0.6,
 };
 
 /**
@@ -99,7 +100,7 @@ export function getAllRoutes(): RouteItem[] {
   }));
 
   const productRoutes: RouteItem[] = allProducts.map((product) => ({
-    path: `/${product.slug}`,
+    path: `/product/${product.slug}`,
     changeFrequency: "weekly",
     priority: 0.8,
     title: product.title,

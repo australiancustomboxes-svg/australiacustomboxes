@@ -11,6 +11,7 @@ import {
   BetterPackagingSection,
   PortfolioSection,
   QuoteCtaSection,
+  LogoPrintingSection,
   CustomisationSection,
   HowItWorksSection,
   FaqSection,
@@ -58,6 +59,9 @@ export default function Home() {
       {/* 10. Quote CTA Section: "Ready to create packaging your customers will remember?" */}
       <QuoteCtaSection />
 
+      {/* 10.5 Logo Printing Section: "Design Your Custom Boxes With Logo Printing" */}
+      <LogoPrintingSection />
+
       {/* 11. Customisation Section: "Make Your Paperboard Boxes uniquely Yours." */}
       <CustomisationSection />
 
@@ -74,7 +78,7 @@ export default function Home() {
       <BlogResourcesSection />
 
       {/* 16. Brand Builder CTA Section: "Let's build packaging that builds your brand." */}
-      <BrandBuilderCtaSection />
+      <BrandBuilderCtaSection compact />
     </>
   );
 }

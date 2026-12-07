@@ -33,7 +33,7 @@ export const SustainabilitySection: React.FC = () => {
     <section
       id="sustainability"
       aria-labelledby="sustainability-heading"
-      className="w-full bg-white py-14 sm:py-16 lg:py-20"
+      className="w-full bg-white py-10 sm:py-12 lg:py-14"
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
       <div className="site-container">

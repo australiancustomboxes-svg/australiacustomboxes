@@ -287,11 +287,10 @@ export default function ProductDetailView({
                       onMouseEnter={() => setSelectedIndex(idx)}
                       onClick={() => setSelectedIndex(idx)}
                       aria-label={`View ${product.title} image ${idx + 1}`}
-                      className={`relative w-[64px] h-[64px] sm:w-[70px] sm:h-[70px] shrink-0 rounded-[8px] bg-[#F4F2EE] overflow-hidden transition-all cursor-pointer ${
-                        isActive
+                      className={`relative w-[64px] h-[64px] sm:w-[70px] sm:h-[70px] shrink-0 rounded-[8px] bg-[#F4F2EE] overflow-hidden transition-all cursor-pointer ${isActive
                           ? "border-[1.5px] border-[#F2B329] shadow-sm"
                           : "border border-[#E2E8F0] hover:border-[#F2B329]/70 opacity-85 hover:opacity-100"
-                      }`}
+                        }`}
                     >
                       <Image
                         src={img}
@@ -482,276 +481,275 @@ export default function ProductDetailView({
                   </p>
                 </div>
 
-              {isSubmitted ? (
-                <div className="py-8 px-4 text-center bg-[#F8FAFD] rounded-lg border border-[#DCE4EF]">
-                  <div className="w-12 h-12 rounded-full bg-[#4CAF50]/15 text-[#4CAF50] flex items-center justify-center mx-auto mb-3">
-                    <CheckCircle2 className="w-7 h-7" />
-                  </div>
-                  <h3 className="text-[17px] font-bold text-[#041F49] mb-1.5">
-                    Quote Request Received!
-                  </h3>
-                  <p className="text-[12.5px] text-[#556987] max-w-md mx-auto mb-5 leading-relaxed">
-                    Thank you, <strong className="text-[#041F49]">{name}</strong>. Our Melbourne packaging specialists will prepare pricing and a free 3D mockup for{" "}
-                    <strong className="text-[#041F49]">{product.title}</strong> within 2 working hours.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsSubmitted(false);
-                      formSessionRef.current = generateFormToken();
-                    }}
-                    className="h-10 px-5 rounded-full bg-[#041F49] hover:bg-[#082E63] text-white text-xs font-bold transition-colors cursor-pointer"
-                  >
-                    Submit Another Quote
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleQuoteSubmit} className="space-y-2.5">
-                  <HoneypotField
-                    value={honeypot}
-                    onChange={(e) => setHoneypot(e.target.value)}
-                  />
-
-                  {/* Row 1: NAME *, EMAIL *, PHONE * */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                      <label htmlFor="pdp-name" className={labelBaseClass}>
-                        NAME<span className="text-[#041F49]">*</span>
-                      </label>
-                      <input
-                        id="pdp-name"
-                        type="text"
-                        required
-                        placeholder="Name"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        className={inputBaseClass}
-                      />
+                {isSubmitted ? (
+                  <div className="py-8 px-4 text-center bg-[#F8FAFD] rounded-lg border border-[#DCE4EF]">
+                    <div className="w-12 h-12 rounded-full bg-[#4CAF50]/15 text-[#4CAF50] flex items-center justify-center mx-auto mb-3">
+                      <CheckCircle2 className="w-7 h-7" />
                     </div>
-                    <div>
-                      <label htmlFor="pdp-email" className={labelBaseClass}>
-                        EMAIL<span className="text-[#041F49]">*</span>
-                      </label>
-                      <input
-                        id="pdp-email"
-                        type="email"
-                        required
-                        placeholder="Email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className={inputBaseClass}
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="pdp-phone" className={labelBaseClass}>
-                        PHONE<span className="text-[#041F49]">*</span>
-                      </label>
-                      <input
-                        id="pdp-phone"
-                        type="tel"
-                        required
-                        placeholder="Phone"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        className={inputBaseClass}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Row 2: LENGTH, WIDTH, DEPTH, UNIT */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div>
-                      <label htmlFor="pdp-length" className={labelBaseClass}>
-                        LENGTH
-                      </label>
-                      <input
-                        id="pdp-length"
-                        type="number"
-                        min="1"
-                        step="any"
-                        placeholder="Length"
-                        value={length}
-                        onChange={(e) => setLength(e.target.value)}
-                        className={inputBaseClass}
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="pdp-width" className={labelBaseClass}>
-                        WIDTH
-                      </label>
-                      <input
-                        id="pdp-width"
-                        type="number"
-                        min="1"
-                        step="any"
-                        placeholder="Width"
-                        value={width}
-                        onChange={(e) => setWidth(e.target.value)}
-                        className={inputBaseClass}
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="pdp-depth" className={labelBaseClass}>
-                        DEPTH
-                      </label>
-                      <input
-                        id="pdp-depth"
-                        type="number"
-                        min="1"
-                        step="any"
-                        placeholder="Depth"
-                        value={depth}
-                        onChange={(e) => setDepth(e.target.value)}
-                        className={inputBaseClass}
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="pdp-unit" className={labelBaseClass}>
-                        UNIT
-                      </label>
-                      <select
-                        id="pdp-unit"
-                        value={unit}
-                        onChange={(e) => setUnit(e.target.value)}
-                        className={`${selectBaseClass} ${!unit ? "text-[#B4BECB]" : "text-[#041F49]"}`}
-                      >
-                        <option value="">Unit</option>
-                        <option value="mm" className="text-[#041F49]">mm</option>
-                        <option value="cm" className="text-[#041F49]">cm</option>
-                        <option value="in" className="text-[#041F49]">in</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Row 3: MATERIALS, QUANTITY RANGE, PRINTED SIDE */}
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                      <label htmlFor="pdp-materials" className={labelBaseClass}>
-                        MATERIALS
-                      </label>
-                      <select
-                        id="pdp-materials"
-                        value={material}
-                        onChange={(e) => setMaterial(e.target.value)}
-                        className={`${selectBaseClass} ${!material ? "text-[#B4BECB]" : "text-[#041F49]"}`}
-                      >
-                        <option value="">Materials</option>
-                        {MATERIAL_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt} className="text-[#041F49]">
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="pdp-quantity" className={labelBaseClass}>
-                        QUANTITY RANGE
-                      </label>
-                      <select
-                        id="pdp-quantity"
-                        value={quantityRange}
-                        onChange={(e) => setQuantityRange(e.target.value)}
-                        className={`${selectBaseClass} ${!quantityRange ? "text-[#B4BECB]" : "text-[#041F49]"}`}
-                      >
-                        <option value="">Quantity Range</option>
-                        {QUANTITY_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt} className="text-[#041F49]">
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label htmlFor="pdp-printed-side" className={labelBaseClass}>
-                        PRINTED SIDE
-                      </label>
-                      <select
-                        id="pdp-printed-side"
-                        value={printedSide}
-                        onChange={(e) => setPrintedSide(e.target.value)}
-                        className={`${selectBaseClass} ${!printedSide ? "text-[#B4BECB]" : "text-[#041F49]"}`}
-                      >
-                        <option value="">Printed Side</option>
-                        {PRINTED_SIDE_OPTIONS.map((opt) => (
-                          <option key={opt} value={opt} className="text-[#041F49]">
-                            {opt}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-
-                  {/* Row 4: UPLOAD ARTWORK */}
-                  <div>
-                    <label htmlFor="pdp-artwork" className={labelBaseClass}>
-                      UPLOAD ARTWORK
-                    </label>
-                    <div className="relative h-[38px] rounded-[2px] border border-[#2B4368]/65 bg-white px-3 flex items-center justify-between hover:border-[#041F49] transition-colors">
-                      <input
-                        id="pdp-artwork"
-                        type="file"
-                        accept=".pdf,.ai,.eps,.psd,.png,.jpg,.jpeg"
-                        onChange={handleFileChange}
-                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
-                      />
-                      <span
-                        className={`text-[12px] truncate pr-3 ${
-                          artworkFile ? "text-[#041F49] font-medium" : "text-[#B4BECB]"
-                        }`}
-                      >
-                        {artworkFile ? artworkFile.name : "Upload Artwork"}
-                      </span>
-                      {artworkFile ? (
-                        <FileCheck className="w-4 h-4 text-[#4CAF50] shrink-0" />
-                      ) : (
-                        <Upload className="w-4 h-4 text-[#D9A126] stroke-[2] shrink-0" />
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Row 5: MESSAGE */}
-                  <div>
-                    <label htmlFor="pdp-message" className={labelBaseClass}>
-                      MESSAGE
-                    </label>
-                    <textarea
-                      id="pdp-message"
-                      rows={3}
-                      placeholder="Message"
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      className="w-full h-[70px] p-2.5 px-3 rounded-[4px] border border-[#2B4368]/65 bg-white text-[12px] text-[#041F49] placeholder:text-[#B4BECB] focus:outline-none focus:border-[#041F49] focus:ring-1 focus:ring-[#041F49] transition-colors resize-none"
-                    />
-                  </div>
-
-                  {formError && (
-                    <p className="text-[11.5px] text-[#FF3D00] font-medium" role="alert">
-                      {formError}
+                    <h3 className="text-[17px] font-bold text-[#041F49] mb-1.5">
+                      Quote Request Received!
+                    </h3>
+                    <p className="text-[12.5px] text-[#556987] max-w-md mx-auto mb-5 leading-relaxed">
+                      Thank you, <strong className="text-[#041F49]">{name}</strong>. Our Melbourne packaging specialists will prepare pricing and a free 3D mockup for{" "}
+                      <strong className="text-[#041F49]">{product.title}</strong> within 2 working hours.
                     </p>
-                  )}
-
-                  {/* Row 6: Action Buttons */}
-                  <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                     <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="flex-1 h-[44px] pl-6 pr-1.5 rounded-full bg-[#F2B329] hover:bg-[#e3a51f] text-[#041F49] font-bold text-[12.5px] flex items-center justify-between shadow-[0_10px_24px_-4px_rgba(242,179,41,0.5)] transition-all active:scale-98 cursor-pointer disabled:opacity-70 group"
+                      type="button"
+                      onClick={() => {
+                        setIsSubmitted(false);
+                        formSessionRef.current = generateFormToken();
+                      }}
+                      className="h-10 px-5 rounded-full bg-[#041F49] hover:bg-[#082E63] text-white text-xs font-bold transition-colors cursor-pointer"
                     >
-                      <span>{isSubmitting ? "Submitting..." : "Get My Quote"}</span>
-                      <span className="w-8.5 h-8.5 rounded-full bg-[#041F49] text-[#F2B329] flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                        <ArrowUpRight className="w-4 h-4 stroke-[2.3]" />
-                      </span>
+                      Submit Another Quote
                     </button>
-
-                    <Link
-                      href="/free-samples"
-                      className="flex-1 h-[44px] px-6 rounded-full bg-[#ECEFF4] hover:bg-[#E2E6ED] border border-[#041F49] text-[#041F49] font-bold text-[12.5px] flex items-center justify-center transition-colors active:scale-98"
-                    >
-                      Order a Sample
-                    </Link>
                   </div>
-                </form>
-              )}
+                ) : (
+                  <form onSubmit={handleQuoteSubmit} className="space-y-2.5">
+                    <HoneypotField
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+
+                    {/* Row 1: NAME *, EMAIL *, PHONE * */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label htmlFor="pdp-name" className={labelBaseClass}>
+                          NAME<span className="text-[#041F49]">*</span>
+                        </label>
+                        <input
+                          id="pdp-name"
+                          type="text"
+                          required
+                          placeholder="Name"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          className={inputBaseClass}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="pdp-email" className={labelBaseClass}>
+                          EMAIL<span className="text-[#041F49]">*</span>
+                        </label>
+                        <input
+                          id="pdp-email"
+                          type="email"
+                          required
+                          placeholder="Email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          className={inputBaseClass}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="pdp-phone" className={labelBaseClass}>
+                          PHONE<span className="text-[#041F49]">*</span>
+                        </label>
+                        <input
+                          id="pdp-phone"
+                          type="tel"
+                          required
+                          placeholder="Phone"
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value)}
+                          className={inputBaseClass}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Row 2: LENGTH, WIDTH, DEPTH, UNIT */}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      <div>
+                        <label htmlFor="pdp-length" className={labelBaseClass}>
+                          LENGTH
+                        </label>
+                        <input
+                          id="pdp-length"
+                          type="number"
+                          min="1"
+                          step="any"
+                          placeholder="Length"
+                          value={length}
+                          onChange={(e) => setLength(e.target.value)}
+                          className={inputBaseClass}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="pdp-width" className={labelBaseClass}>
+                          WIDTH
+                        </label>
+                        <input
+                          id="pdp-width"
+                          type="number"
+                          min="1"
+                          step="any"
+                          placeholder="Width"
+                          value={width}
+                          onChange={(e) => setWidth(e.target.value)}
+                          className={inputBaseClass}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="pdp-depth" className={labelBaseClass}>
+                          DEPTH
+                        </label>
+                        <input
+                          id="pdp-depth"
+                          type="number"
+                          min="1"
+                          step="any"
+                          placeholder="Depth"
+                          value={depth}
+                          onChange={(e) => setDepth(e.target.value)}
+                          className={inputBaseClass}
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="pdp-unit" className={labelBaseClass}>
+                          UNIT
+                        </label>
+                        <select
+                          id="pdp-unit"
+                          value={unit}
+                          onChange={(e) => setUnit(e.target.value)}
+                          className={`${selectBaseClass} ${!unit ? "text-[#B4BECB]" : "text-[#041F49]"}`}
+                        >
+                          <option value="">Unit</option>
+                          <option value="mm" className="text-[#041F49]">mm</option>
+                          <option value="cm" className="text-[#041F49]">cm</option>
+                          <option value="in" className="text-[#041F49]">in</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    {/* Row 3: MATERIALS, QUANTITY RANGE, PRINTED SIDE */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label htmlFor="pdp-materials" className={labelBaseClass}>
+                          MATERIALS
+                        </label>
+                        <select
+                          id="pdp-materials"
+                          value={material}
+                          onChange={(e) => setMaterial(e.target.value)}
+                          className={`${selectBaseClass} ${!material ? "text-[#B4BECB]" : "text-[#041F49]"}`}
+                        >
+                          <option value="">Materials</option>
+                          {MATERIAL_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt} className="text-[#041F49]">
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="pdp-quantity" className={labelBaseClass}>
+                          QUANTITY RANGE
+                        </label>
+                        <select
+                          id="pdp-quantity"
+                          value={quantityRange}
+                          onChange={(e) => setQuantityRange(e.target.value)}
+                          className={`${selectBaseClass} ${!quantityRange ? "text-[#B4BECB]" : "text-[#041F49]"}`}
+                        >
+                          <option value="">Quantity Range</option>
+                          {QUANTITY_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt} className="text-[#041F49]">
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="pdp-printed-side" className={labelBaseClass}>
+                          PRINTED SIDE
+                        </label>
+                        <select
+                          id="pdp-printed-side"
+                          value={printedSide}
+                          onChange={(e) => setPrintedSide(e.target.value)}
+                          className={`${selectBaseClass} ${!printedSide ? "text-[#B4BECB]" : "text-[#041F49]"}`}
+                        >
+                          <option value="">Printed Side</option>
+                          {PRINTED_SIDE_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt} className="text-[#041F49]">
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    {/* Row 4: UPLOAD ARTWORK */}
+                    <div>
+                      <label htmlFor="pdp-artwork" className={labelBaseClass}>
+                        UPLOAD ARTWORK
+                      </label>
+                      <div className="relative h-[38px] rounded-[2px] border border-[#2B4368]/65 bg-white px-3 flex items-center justify-between hover:border-[#041F49] transition-colors">
+                        <input
+                          id="pdp-artwork"
+                          type="file"
+                          accept=".pdf,.ai,.eps,.psd,.png,.jpg,.jpeg"
+                          onChange={handleFileChange}
+                          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                        />
+                        <span
+                          className={`text-[12px] truncate pr-3 ${artworkFile ? "text-[#041F49] font-medium" : "text-[#B4BECB]"
+                            }`}
+                        >
+                          {artworkFile ? artworkFile.name : "Upload Artwork"}
+                        </span>
+                        {artworkFile ? (
+                          <FileCheck className="w-4 h-4 text-[#4CAF50] shrink-0" />
+                        ) : (
+                          <Upload className="w-4 h-4 text-[#D9A126] stroke-[2] shrink-0" />
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Row 5: MESSAGE */}
+                    <div>
+                      <label htmlFor="pdp-message" className={labelBaseClass}>
+                        MESSAGE
+                      </label>
+                      <textarea
+                        id="pdp-message"
+                        rows={3}
+                        placeholder="Message"
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        className="w-full h-[70px] p-2.5 px-3 rounded-[4px] border border-[#2B4368]/65 bg-white text-[12px] text-[#041F49] placeholder:text-[#B4BECB] focus:outline-none focus:border-[#041F49] focus:ring-1 focus:ring-[#041F49] transition-colors resize-none"
+                      />
+                    </div>
+
+                    {formError && (
+                      <p className="text-[11.5px] text-[#FF3D00] font-medium" role="alert">
+                        {formError}
+                      </p>
+                    )}
+
+                    {/* Row 6: Action Buttons */}
+                    <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="flex-1 h-[44px] pl-6 pr-1.5 rounded-full bg-[#F2B329] hover:bg-[#e3a51f] text-[#041F49] font-bold text-[12.5px] flex items-center justify-between shadow-[0_10px_24px_-4px_rgba(242,179,41,0.5)] transition-all active:scale-98 cursor-pointer disabled:opacity-70 group"
+                      >
+                        <span>{isSubmitting ? "Submitting..." : "Get My Quote"}</span>
+                        <span className="w-8.5 h-8.5 rounded-full bg-[#041F49] text-[#F2B329] flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                          <ArrowUpRight className="w-4 h-4 stroke-[2.3]" />
+                        </span>
+                      </button>
+
+                      <Link
+                        href="/free-samples"
+                        className="flex-1 h-[44px] px-6 rounded-full bg-[#ECEFF4] hover:bg-[#E2E6ED] border border-[#041F49] text-[#041F49] font-bold text-[12.5px] flex items-center justify-center transition-colors active:scale-98"
+                      >
+                        Order a Sample
+                      </Link>
+                    </div>
+                  </form>
+                )}
               </div>
 
               {/* Bottom Help Note */}
@@ -855,7 +853,7 @@ export default function ProductDetailView({
               {relatedProducts.slice(0, 4).map((item) => (
                 <Link
                   key={item.id}
-                  href={`/${item.slug}`}
+                  href={`/product/${item.slug}`}
                   className="group relative w-full aspect-square rounded-[12px] overflow-hidden bg-[#F4F2EE] block shadow-sm hover:shadow-md transition-shadow"
                 >
                   <Image

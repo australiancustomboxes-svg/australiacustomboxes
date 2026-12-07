@@ -217,7 +217,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ compact = false, customF
       id="faq"
       aria-labelledby="faq-heading"
       className={`w-full bg-white text-[#041F49] ${
-        compact ? "py-9 sm:py-11 lg:py-12" : "py-16 sm:py-20 lg:py-24"
+        compact ? "py-9 sm:py-11 lg:py-12" : "py-10 sm:py-14 lg:py-16"
       }`}
     >
       {/* Outer Container aligned with site-container */}
@@ -225,7 +225,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ compact = false, customF
         {/* Top Header Row */}
         <div
           className={`flex flex-col md:flex-row md:items-end md:justify-between gap-6 ${
-            compact ? "pb-6 sm:pb-8" : "pb-12 sm:pb-16"
+            compact ? "pb-6 sm:pb-8" : "pb-8 sm:pb-10"
           }`}
         >
           {/* Left Column: Eyebrow + Heading */}

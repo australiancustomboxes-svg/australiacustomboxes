@@ -28,7 +28,7 @@ export interface ProductItem {
 export const mailerBoxesProducts: ProductItem[] = [
   {
     id: "mailer-full-colour",
-    slug: "custom-full-colour-mailer-boxes",
+    slug: "custom-full-color-mailer-boxes",
     title: "Custom Full Colour Mailer Boxes",
     categorySlug: "custom-mailer-boxes",
     categoryTitle: "Mailer Boxes",

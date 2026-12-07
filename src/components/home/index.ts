@@ -17,6 +17,7 @@ export * from "./SustainabilitySection";
 export * from "../BetterPackagingSection";
 export * from "../PortfolioSection";
 export * from "../QuoteCtaSection";
+export * from "./LogoPrintingSection";
 export * from "../CustomisationSection";
 export * from "../HowItWorksSection";
 export * from "../FaqSection";

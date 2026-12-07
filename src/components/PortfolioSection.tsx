@@ -77,7 +77,7 @@ export const PortfolioSection: React.FC = () => {
     <section
       id="portfolio"
       aria-labelledby="portfolio-heading"
-      className="w-full bg-white py-14 sm:py-18 lg:py-24"
+      className="w-full bg-white py-10 sm:py-14 lg:py-16"
     >
       {/* 
         Responsive container matching Figma 1920 spec with 260px side margins at 1920px

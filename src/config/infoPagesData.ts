@@ -163,15 +163,15 @@ const FAQ_SECTIONS_LIST = [
 
 export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
   {
-    slug: "materials-and-sustainability",
-    aliases: ["materials-library", "eco-packaging"],
+    slug: "materials",
+    aliases: ["materials-and-sustainability", "materials-library", "eco-packaging"],
     breadcrumbLabel: "Materials & Sustainability",
     badgeLabel: "Materials & Recycling Guide",
     metaTitle: "Packaging Materials | Paperboard, Kraft, Rigid, Corrugated",
     metaDescription:
       "Compare the paperboard, kraft, corrugated, rigid and paper bag materials we use, with thicknesses, best uses and honest notes on recycling.",
     canonicalUrl:
-      "https://australiancustomboxes.com.au/materials-and-sustainability/",
+      "https://australiancustomboxes.com.au/materials/",
     h1: "Our Packaging Materials",
     atAGlance: [
       "We make packaging from paperboard, cardstock, kraft, corrugated board, rigid greyboard and paper, all made in Australia. Food board is grease-resistant with no added PFAS. Most paper-based packaging can go in kerbside recycling when clean.",
@@ -267,7 +267,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
 
   {
     slug: "artwork-guidelines",
-    aliases: ["dieline-templates"],
+    aliases: [],
     breadcrumbLabel: "Artwork Guidelines",
     badgeLabel: "Print-Ready Preparation Guide",
     metaTitle: "Packaging Artwork Guidelines | Dieline, Bleed, CMYK",
@@ -415,14 +415,14 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
   },
 
   {
-    slug: "free-sample",
-    aliases: ["free-samples"],
+    slug: "samples",
+    aliases: ["free-sample", "free-samples"],
     breadcrumbLabel: "Free Sample Request",
     badgeLabel: "Pre-Production Quality Check",
     metaTitle: "Free Printed Packaging Sample | Australian Custom Boxes",
     metaDescription:
       "Hold a printed sample of your custom box before the full run. The sample is free; you only cover sample shipping. Check size, colour and fit first.",
-    canonicalUrl: "https://australiancustomboxes.com.au/free-sample/",
+    canonicalUrl: "https://australiancustomboxes.com.au/samples/",
     h1: "Request a Free Printed Sample",
     atAGlance: [
       "Get a free printed sample of your custom box, printed with your artwork, before the full run. You only cover sample shipping. Check the size, colour, board strength and fit before you commit.",
@@ -757,14 +757,14 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
   },
 
   {
-    slug: "testimonials",
-    aliases: ["reviews"],
+    slug: "reviews",
+    aliases: ["testimonials"],
     breadcrumbLabel: "Customer Reviews",
     badgeLabel: "Verified Customer Feedback",
     metaTitle: "Customer Reviews | Australian Custom Boxes Melbourne",
     metaDescription:
       "Read reviews from Australian businesses using our custom printed boxes, or leave your own. Every review is from a real, verified customer order.",
-    canonicalUrl: "https://australiancustomboxes.com.au/testimonials/",
+    canonicalUrl: "https://australiancustomboxes.com.au/reviews/",
     h1: "What Our Customers Say",
     atAGlance: [
       "This page shows reviews from real Australian Custom Boxes customers, published as written. We don't pay for reviews, edit their meaning or hide negative ones.",
@@ -812,7 +812,70 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
         ],
         relatedLinks: [
           { label: "Get a Free Quote", href: "/get-a-quote" },
-          { label: "Request a Free Sample", href: "/free-sample" },
+          { label: "Request a Free Sample", href: "/samples" },
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "portfolio",
+    aliases: [],
+    breadcrumbLabel: "Portfolio",
+    badgeLabel: "Australian Packaging Showcase",
+    metaTitle: "Custom Packaging Portfolio | Australian Custom Boxes",
+    metaDescription:
+      "Explore custom printed mailer boxes, rigid gift boxes, food packaging, and retail cartons crafted for Australian brands.",
+    canonicalUrl: "https://australiancustomboxes.com.au/portfolio/",
+    h1: "Packaging Made for Australian Brands",
+    atAGlance: [
+      "See real packaging formats we manufacture in Australia — from 50-unit ecommerce mailers and food-grade takeaway cartons to rigid gift presentation boxes.",
+    ],
+    sidebarLinksTitle: "Helpful Guides",
+    sidebarLinks: INFO_SIDEBAR_LINKS,
+    sections: [
+      {
+        id: "featured-formats",
+        heading: "Packaging Styles We Manufacture",
+        bullets: [
+          "E-flute and B-flute corrugated mailer boxes printed inside and out.",
+          "Grease-resistant, no-added-PFAS food and bakery cartons.",
+          "Rigid magnetic closure, drawer, and lid-and-base presentation boxes.",
+          "Retail folding cartons, display boxes, and custom paper bags.",
+        ],
+        relatedLinks: [
+          { label: "Get a Free Quote", href: "/get-a-quote" },
+          { label: "Request a Free Sample", href: "/samples" },
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "dieline-templates",
+    aliases: [],
+    breadcrumbLabel: "Dieline Templates",
+    badgeLabel: "Free Print-Ready Templates",
+    metaTitle: "Free Custom Box Dieline Templates | Australian Custom Boxes",
+    metaDescription:
+      "Request a free custom dieline template sized to your exact product dimensions in millimetres, ready for Adobe Illustrator or PDF artwork.",
+    canonicalUrl: "https://australiancustomboxes.com.au/dieline-templates/",
+    h1: "Free Custom Dieline Templates",
+    atAGlance: [
+      "Every quote and order includes a free custom dieline sized to your product's exact internal dimensions in millimetres, plus a free digital proof before printing.",
+    ],
+    sidebarLinksTitle: "Helpful Guides",
+    sidebarLinks: INFO_SIDEBAR_LINKS,
+    sections: [
+      {
+        id: "how-to-get-dieline",
+        heading: "Get Your Custom Dieline",
+        paragraphs: [
+          "Send us your product's length, width, and height in millimetres along with your preferred box style, and our team will prepare a print-ready AI/PDF dieline template at no cost.",
+        ],
+        relatedLinks: [
+          { label: "Request a Dieline via Quote Form", href: "/get-a-quote" },
+          { label: "Read Artwork Guidelines", href: "/artwork-guidelines" },
         ],
       },
     ],

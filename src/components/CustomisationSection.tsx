@@ -114,7 +114,7 @@ export const CustomisationSection: React.FC = () => {
     <section
       id="customisation"
       aria-labelledby="customisation-heading"
-      className="w-full bg-[#F5F8FF] py-12 sm:py-16 lg:py-24"
+      className="w-full bg-[#F5F8FF] py-10 sm:py-12 lg:py-16"
     >
       <div className="site-container">
         {/* ════════════════════════════════════════════════════════════════

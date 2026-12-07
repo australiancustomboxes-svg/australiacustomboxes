@@ -52,7 +52,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
       id="reviews"
       aria-labelledby="reviews-heading"
       className={`w-full bg-[#FFFFFF] ${
-        compact ? "py-8 sm:py-10 lg:py-12" : "py-14 sm:py-18 lg:py-20"
+        compact ? "py-8 sm:py-10 lg:py-12" : "py-10 sm:py-12 lg:py-14"
       } select-none`}
     >
       {/* Outer Container aligned with site-container */}

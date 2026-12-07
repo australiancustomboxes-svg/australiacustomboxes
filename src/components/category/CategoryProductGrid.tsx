@@ -448,7 +448,7 @@ export default function CategoryProductGrid({
                           <span>{product.badge || "BEST FOR BULKY ITEMS"}</span>
                         </div>
 
-                        <Link href={`/${product.slug}`} className="block relative w-full h-full cursor-pointer">
+                        <Link href={`/product/${product.slug}`} className="block relative w-full h-full cursor-pointer">
                           <Image
                             src={product.image}
                             alt={product.title}
@@ -479,7 +479,7 @@ export default function CategoryProductGrid({
 
                         {/* Title */}
                         <h3 className="text-[17px] sm:text-[18px] font-bold text-[#041F49] group-hover:text-[#082E63] transition-colors line-clamp-1 mb-1 tracking-tight">
-                          <Link href={`/${product.slug}`}>{product.title}</Link>
+                          <Link href={`/product/${product.slug}`}>{product.title}</Link>
                         </h3>
 
                         {/* Description */}
@@ -514,7 +514,7 @@ export default function CategoryProductGrid({
 
                       {/* Customized Now Button (Figma Deep Navy Pill) */}
                       <Link
-                        href={`/${product.slug}`}
+                        href={`/product/${product.slug}`}
                         className="inline-flex items-center gap-1.5 justify-center bg-[#0D2653] hover:bg-[#071d42] active:scale-95 text-white text-[12px] font-bold px-4 py-2 rounded-full shadow-sm transition-all duration-150 whitespace-nowrap group/btn"
                       >
                         <span>Customized Now</span>

@@ -181,7 +181,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
           ? "w-full bg-white pb-14 sm:pb-20 lg:py-16 relative z-20 overflow-hidden"
           : isCategoryEmbedded
           ? "w-full bg-[#F4F7FB] py-14 sm:py-20 lg:py-24 border-t border-b border-[#E2E8F0] relative z-20"
-          : "w-full bg-white py-14 sm:py-20 lg:py-24 border-t border-b border-[#E5EBF5] shadow-[0_24px_48px_-8px_rgba(4,31,73,0.16),0_12px_24px_-4px_rgba(4,31,73,0.10)] relative z-20"
+          : "w-full bg-white py-10 sm:py-14 lg:py-16 border-t border-b border-[#E5EBF5] shadow-[0_24px_48px_-8px_rgba(4,31,73,0.16),0_12px_24px_-4px_rgba(4,31,73,0.10)] relative z-20"
       }
     >
       {isStandalonePage ? (
