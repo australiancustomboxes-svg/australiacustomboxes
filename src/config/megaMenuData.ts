@@ -40,15 +40,15 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/custom-mailer-boxes",
         showAll: true,
         items: [
-          { label: "Full Colour Mailer Boxes", href: "/custom-full-colour-mailer-boxes" },
-          { label: "Kraft Mailer Boxes", href: "/custom-kraft-mailer-boxes", isNew: true },
-          { label: "White Mailer Boxes", href: "/custom-white-mailer-boxes" },
-          { label: "Black Mailer Boxes", href: "/custom-black-mailer-boxes" },
-          { label: "Mailer Shipping Boxes", href: "/custom-mailer-shipping-boxes" },
-          { label: "One Piece Mailer Boxes", href: "/custom-one-piece-mailer-boxes" },
-          { label: "Mailer Boxes with Inserts", href: "/custom-mailer-boxes-with-inserts" },
-          { label: "Mailer Boxes with Sleeves", href: "/custom-mailer-boxes-with-sleeves" },
-          { label: "Subscription Boxes", href: "/custom-subscription-boxes" },
+          { label: "Full Colour Mailer Boxes", href: "/product/custom-full-colour-mailer-boxes" },
+          { label: "Kraft Mailer Boxes", href: "/product/custom-kraft-mailer-boxes", isNew: true },
+          { label: "White Mailer Boxes", href: "/product/custom-white-mailer-boxes" },
+          { label: "Black Mailer Boxes", href: "/product/custom-black-mailer-boxes" },
+          { label: "Mailer Shipping Boxes", href: "/product/custom-mailer-shipping-boxes" },
+          { label: "One Piece Mailer Boxes", href: "/product/custom-one-piece-mailer-boxes" },
+          { label: "Mailer Boxes with Inserts", href: "/product/custom-mailer-boxes-with-inserts" },
+          { label: "Mailer Boxes with Sleeves", href: "/product/custom-mailer-boxes-with-sleeves" },
+          { label: "Subscription Boxes", href: "/product/custom-subscription-boxes" },
         ],
       },
       {
@@ -57,11 +57,11 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/custom-rigid-boxes",
         showAll: true,
         items: [
-          { label: "Magnetic Closure Boxes", href: "/custom-magnetic-closure-boxes" },
-          { label: "Luxury Boxes with Lids", href: "/custom-luxury-boxes-with-lids" },
-          { label: "Sliding Drawer Boxes", href: "/custom-sliding-drawer-boxes" },
-          { label: "Presentation Boxes", href: "/custom-presentation-boxes" },
-          { label: "Collapsible Rigid Boxes", href: "/custom-collapsible-rigid-boxes" },
+          { label: "Magnetic Closure Boxes", href: "/product/custom-magnetic-closure-boxes" },
+          { label: "Luxury Boxes with Lids", href: "/product/custom-luxury-boxes-with-lids" },
+          { label: "Sliding Drawer Boxes", href: "/product/custom-sliding-drawer-boxes" },
+          { label: "Presentation Boxes", href: "/product/custom-presentation-boxes" },
+          { label: "Collapsible Rigid Boxes", href: "/product/custom-collapsible-rigid-boxes" },
         ],
       },
       {
@@ -70,11 +70,11 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/custom-folding-cartons",
         showAll: true,
         items: [
-          { label: "Tuck End Boxes", href: "/custom-tuck-end-boxes" },
-          { label: "Reverse Tuck End Boxes", href: "/custom-reverse-tuck-end-boxes" },
-          { label: "Auto Lock Bottom Boxes", href: "/custom-auto-lock-bottom-boxes" },
-          { label: "Tuck Top Auto Lock Boxes", href: "/custom-tuck-top-auto-lock-boxes" },
-          { label: "Hang Tab Boxes", href: "/custom-hang-tab-boxes" },
+          { label: "Tuck End Boxes", href: "/product/custom-tuck-end-boxes" },
+          { label: "Reverse Tuck End Boxes", href: "/product/custom-reverse-tuck-end-boxes" },
+          { label: "Auto Lock Bottom Boxes", href: "/product/custom-auto-lock-bottom-boxes" },
+          { label: "Tuck Top Auto Lock Boxes", href: "/product/custom-tuck-top-auto-lock-boxes" },
+          { label: "Hang Tab Boxes", href: "/product/custom-hang-tab-boxes" },
         ],
       },
       {
@@ -83,13 +83,13 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/custom-paper-bags",
         showAll: true,
         items: [
-          { label: "Kraft Paper Bags", href: "/custom-kraft-paper-bags" },
-          { label: "Paper Bags with Handles", href: "/custom-paper-bags-with-handles" },
-          { label: "Luxury Paper Bags", href: "/custom-luxury-paper-bags" },
-          { label: "Retail Paper Bags", href: "/custom-retail-paper-bags" },
-          { label: "Gift Paper Bags", href: "/custom-gift-paper-bags" },
-          { label: "Food Paper Bags", href: "/custom-food-paper-bags" },
-          { label: "Paper Bags with Strings", href: "/custom-paper-bags-with-strings" },
+          { label: "Kraft Paper Bags", href: "/product/custom-kraft-paper-bags" },
+          { label: "Paper Bags with Handles", href: "/product/custom-paper-bags-with-handles" },
+          { label: "Luxury Paper Bags", href: "/product/custom-luxury-paper-bags" },
+          { label: "Retail Paper Bags", href: "/product/custom-retail-paper-bags" },
+          { label: "Gift Paper Bags", href: "/product/custom-gift-paper-bags" },
+          { label: "Food Paper Bags", href: "/product/custom-food-paper-bags" },
+          { label: "Paper Bags with Strings", href: "/product/custom-paper-bags-with-strings" },
         ],
       },
       {
@@ -98,10 +98,10 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/packaging-accessories",
         showAll: true,
         items: [
-          { label: "Custom Tissue Paper", href: "/custom-tissue-paper" },
-          { label: "Custom Labels & Stickers", href: "/custom-labels-stickers" },
-          { label: "Greaseproof Paper", href: "/custom-greaseproof-paper" },
-          { label: "Baking Paper", href: "/custom-baking-paper" },
+          { label: "Custom Tissue Paper", href: "/product/custom-tissue-paper" },
+          { label: "Custom Labels & Stickers", href: "/product/custom-labels-stickers" },
+          { label: "Greaseproof Paper", href: "/product/custom-greaseproof-paper" },
+          { label: "Baking Paper", href: "/product/custom-baking-paper" },
         ],
       },
     ],
@@ -110,7 +110,7 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
       title: "Christmas gift & hamper boxes",
       body: "Order early for December delivery Australia-wide.",
       cta: "Shop Christmas boxes",
-      href: "/custom-christmas-gift-boxes",
+      href: "/product/custom-christmas-gift-boxes",
     },
   },
   industries: {
@@ -124,15 +124,15 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/custom-food-boxes",
         showAll: true,
         items: [
-          { label: "Burger Boxes", href: "/custom-burger-boxes" },
-          { label: "Pizza Boxes", href: "/custom-pizza-boxes" },
-          { label: "Hot Chip Boxes", href: "/custom-hot-chip-boxes" },
-          { label: "Fried Chicken Boxes", href: "/custom-fried-chicken-boxes" },
-          { label: "Sandwich Boxes", href: "/custom-sandwich-boxes" },
-          { label: "Coffee Boxes", href: "/custom-coffee-boxes" },
-          { label: "Tea Boxes", href: "/custom-tea-boxes" },
-          { label: "Popcorn Boxes", href: "/custom-popcorn-boxes" },
-          { label: "Pet Food & Treat Boxes", href: "/custom-pet-food-boxes" },
+          { label: "Burger Boxes", href: "/product/custom-burger-boxes" },
+          { label: "Pizza Boxes", href: "/product/custom-pizza-boxes" },
+          { label: "Hot Chip Boxes", href: "/product/custom-hot-chip-boxes" },
+          { label: "Fried Chicken Boxes", href: "/product/custom-fried-chicken-boxes" },
+          { label: "Sandwich Boxes", href: "/product/custom-sandwich-boxes" },
+          { label: "Coffee Boxes", href: "/product/custom-coffee-boxes" },
+          { label: "Tea Boxes", href: "/product/custom-tea-boxes" },
+          { label: "Popcorn Boxes", href: "/product/custom-popcorn-boxes" },
+          { label: "Pet Food & Treat Boxes", href: "/product/custom-pet-food-boxes" },
         ],
       },
       {
@@ -141,13 +141,13 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/custom-bakery-boxes",
         showAll: true,
         items: [
-          { label: "Cake Boxes", href: "/custom-cake-boxes" },
-          { label: "Cupcake Boxes", href: "/custom-cupcake-boxes" },
-          { label: "Donut Boxes", href: "/custom-donut-boxes" },
-          { label: "Cookie & Biscuit Boxes", href: "/custom-cookie-boxes" },
-          { label: "Pastry Boxes", href: "/custom-pastry-boxes" },
-          { label: "Dessert Boxes", href: "/custom-dessert-boxes" },
-          { label: "Chocolate Boxes", href: "/custom-chocolate-boxes" },
+          { label: "Cake Boxes", href: "/product/custom-cake-boxes" },
+          { label: "Cupcake Boxes", href: "/product/custom-cupcake-boxes" },
+          { label: "Donut Boxes", href: "/product/custom-donut-boxes" },
+          { label: "Cookie & Biscuit Boxes", href: "/product/custom-cookie-boxes" },
+          { label: "Pastry Boxes", href: "/product/custom-pastry-boxes" },
+          { label: "Dessert Boxes", href: "/product/custom-dessert-boxes" },
+          { label: "Chocolate Boxes", href: "/product/custom-chocolate-boxes" },
         ],
       },
       {
@@ -156,13 +156,13 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/custom-cosmetic-boxes",
         showAll: true,
         items: [
-          { label: "Skincare Boxes", href: "/custom-skincare-boxes" },
-          { label: "Soap Boxes", href: "/custom-soap-boxes" },
-          { label: "Perfume Boxes", href: "/custom-perfume-boxes" },
-          { label: "Lipstick Boxes", href: "/custom-lipstick-boxes" },
-          { label: "Bath Bomb Boxes", href: "/custom-bath-bomb-boxes" },
-          { label: "Foundation Boxes", href: "/custom-foundation-boxes" },
-          { label: "Hair Extension Boxes", href: "/custom-hair-extension-boxes" },
+          { label: "Skincare Boxes", href: "/product/custom-skincare-boxes" },
+          { label: "Soap Boxes", href: "/product/custom-soap-boxes" },
+          { label: "Perfume Boxes", href: "/product/custom-perfume-boxes" },
+          { label: "Lipstick Boxes", href: "/product/custom-lipstick-boxes" },
+          { label: "Bath Bomb Boxes", href: "/product/custom-bath-bomb-boxes" },
+          { label: "Foundation Boxes", href: "/product/custom-foundation-boxes" },
+          { label: "Hair Extension Boxes", href: "/product/custom-hair-extension-boxes" },
         ],
       },
       {
@@ -171,11 +171,11 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/custom-candle-boxes",
         showAll: true,
         items: [
-          { label: "Candle Jar Boxes", href: "/custom-candle-jar-boxes" },
-          { label: "Candle Gift Boxes", href: "/custom-candle-gift-boxes" },
-          { label: "Candle Shipping Boxes", href: "/custom-candle-shipping-boxes" },
-          { label: "Pillar Candle Boxes", href: "/custom-pillar-candle-boxes" },
-          { label: "Votive Candle Boxes", href: "/custom-votive-candle-boxes" },
+          { label: "Candle Jar Boxes", href: "/product/custom-candle-jar-boxes" },
+          { label: "Candle Gift Boxes", href: "/product/custom-candle-gift-boxes" },
+          { label: "Candle Shipping Boxes", href: "/product/custom-candle-shipping-boxes" },
+          { label: "Pillar Candle Boxes", href: "/product/custom-pillar-candle-boxes" },
+          { label: "Votive Candle Boxes", href: "/product/custom-votive-candle-boxes" },
         ],
       },
       {
@@ -184,11 +184,11 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/custom-gift-boxes",
         showAll: true,
         items: [
-          { label: "Christmas Gift Boxes", href: "/custom-christmas-gift-boxes" },
-          { label: "Corporate Gift Boxes", href: "/custom-corporate-gift-boxes" },
-          { label: "Hamper Boxes", href: "/custom-hamper-boxes", isNew: true },
-          { label: "Wine Boxes", href: "/custom-wine-boxes", isNew: true },
-          { label: "Favour Boxes", href: "/custom-favour-boxes" },
+          { label: "Christmas Gift Boxes", href: "/product/custom-christmas-gift-boxes" },
+          { label: "Corporate Gift Boxes", href: "/product/custom-corporate-gift-boxes" },
+          { label: "Hamper Boxes", href: "/product/custom-hamper-boxes", isNew: true },
+          { label: "Wine Boxes", href: "/product/custom-wine-boxes", isNew: true },
+          { label: "Favour Boxes", href: "/product/custom-favour-boxes" },
         ],
       },
       {
@@ -197,10 +197,10 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/custom-retail-boxes",
         showAll: true,
         items: [
-          { label: "Display Boxes", href: "/custom-display-boxes" },
-          { label: "Toy Boxes", href: "/custom-toy-boxes" },
-          { label: "Game Boxes", href: "/custom-game-boxes" },
-          { label: "Gable Boxes", href: "/custom-gable-boxes" },
+          { label: "Display Boxes", href: "/product/custom-display-boxes" },
+          { label: "Toy Boxes", href: "/product/custom-toy-boxes" },
+          { label: "Game Boxes", href: "/product/custom-game-boxes" },
+          { label: "Gable Boxes", href: "/product/custom-gable-boxes" },
         ],
       },
     ],
@@ -302,6 +302,7 @@ export function getAllMegaMenuSlugs(): string[] {
 
       // Add item hrefs
       col.items.forEach((item) => {
+        if (item.href.startsWith("/product/")) return;
         const itemSlug = item.href.replace(/^\//, "").replace(/\/$/, "");
         if (itemSlug) slugs.add(itemSlug);
       });
@@ -309,6 +310,7 @@ export function getAllMegaMenuSlugs(): string[] {
 
     // Add promo href
     if (cat.promo?.href) {
+      if (cat.promo.href.startsWith("/product/")) return;
       const promoSlug = cat.promo.href.replace(/^\//, "").replace(/\/$/, "");
       if (promoSlug) slugs.add(promoSlug);
     }

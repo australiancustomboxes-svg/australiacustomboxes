@@ -33,20 +33,20 @@ export const SustainabilitySection: React.FC = () => {
     <section
       id="sustainability"
       aria-labelledby="sustainability-heading"
-      className="w-full bg-white py-10 sm:py-12 lg:py-14"
+      className="w-full bg-white py-10 sm:py-12 lg:py-8"
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
       <div className="site-container">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,730px)] lg:gap-12 xl:gap-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,650px)] lg:gap-10 xl:gap-12">
           <div className="min-w-0">
             <h2
               id="sustainability-heading"
-              className="max-w-[16ch] text-[#041F49] font-extrabold tracking-[-0.02em] text-[30px] sm:text-[36px] lg:text-[40px] xl:text-[44px] leading-[1.12]"
+              className="max-w-[16ch] text-[#041F49] font-extrabold tracking-[-0.02em] text-[30px] sm:text-[36px] lg:text-[36px] xl:text-[40px] leading-[1.08]"
             >
               Trusted Custom Box Manufacturer in Australia
             </h2>
 
-            <div className="mt-5 max-w-[540px] space-y-4 text-[14.5px] sm:text-[15.5px] leading-[1.65] text-[#5B677A] font-normal">
+            <div className="mt-5 lg:mt-4 max-w-[540px] space-y-4 lg:space-y-3 text-[14.5px] sm:text-[15.5px] lg:text-[14px] leading-[1.65] lg:leading-[1.5] text-[#5B677A] font-normal">
               <p>
                 Australian Custom Boxes has made custom packaging for Australian businesses since 2019. Our team
                 handles every step, from sizing and artwork to proofing, printing and delivery. The box you approve on
@@ -57,13 +57,13 @@ export const SustainabilitySection: React.FC = () => {
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7 sm:gap-y-8 max-w-[640px]">
+            <div className="mt-8 lg:mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-8 lg:gap-x-6 gap-y-7 sm:gap-y-8 lg:gap-y-4 max-w-[640px]">
               {features.map((feature) => (
                 <div key={feature.title}>
-                  <h3 className="text-[#041F49] font-bold text-[16px] sm:text-[17px] leading-snug tracking-tight">
+                  <h3 className="text-[#041F49] font-bold text-[16px] sm:text-[17px] lg:text-[15px] leading-snug tracking-tight">
                     {feature.title}
                   </h3>
-                  <p className="mt-2 text-[13.5px] sm:text-[14px] leading-[1.6] text-[#5B677A]">
+                  <p className="mt-2 lg:mt-1.5 text-[13.5px] sm:text-[14px] lg:text-[13px] leading-[1.6] lg:leading-[1.45] text-[#5B677A]">
                     {feature.description}
                   </p>
                 </div>

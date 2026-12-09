@@ -171,6 +171,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
   const HeadingTag = isStandalonePage ? "h1" : "h2";
 
   const isCategoryEmbedded = Boolean(categoryTitle) && !isStandalonePage;
+  const isHomepage = !isStandalonePage && !isCategoryEmbedded;
 
   return (
     <section
@@ -181,7 +182,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
           ? "w-full bg-white pb-14 sm:pb-20 lg:py-16 relative z-20 overflow-hidden"
           : isCategoryEmbedded
           ? "w-full bg-[#F4F7FB] py-14 sm:py-20 lg:py-24 border-t border-b border-[#E2E8F0] relative z-20"
-          : "w-full bg-white py-10 sm:py-14 lg:py-16 border-t border-b border-[#E5EBF5] shadow-[0_24px_48px_-8px_rgba(4,31,73,0.16),0_12px_24px_-4px_rgba(4,31,73,0.10)] relative z-20"
+          : "w-full bg-white py-10 sm:py-14 lg:py-8 border-t border-b border-[#E5EBF5] shadow-[0_24px_48px_-8px_rgba(4,31,73,0.16),0_12px_24px_-4px_rgba(4,31,73,0.10)] relative z-20"
       }
     >
       {isStandalonePage ? (
@@ -232,7 +233,9 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
             {/* Headline: 3-line Figtree typographic lockup matching Figma */}
             <HeadingTag
               id="quote-heading"
-              className={`text-[36px] sm:text-[44px] lg:text-[48px] xl:text-[52px] font-normal tracking-[-0.02em] leading-[1.08] mb-6 ${
+              className={`text-[36px] sm:text-[44px] lg:text-[48px] xl:text-[52px] font-normal tracking-[-0.02em] leading-[1.08] ${
+                isHomepage ? "mb-6 lg:mb-4" : "mb-6"
+              } ${
                 isStandalonePage ? "text-white" : "text-[#082E63]"
               }`}
               style={{
@@ -262,7 +265,9 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
 
             {/* Subtitle */}
             <p
-              className={`text-[14px] sm:text-[15px] lg:text-[15.5px] leading-[1.62] font-normal mb-8 sm:mb-9 max-w-[430px] ${
+              className={`text-[14px] sm:text-[15px] lg:text-[15.5px] leading-[1.62] font-normal ${
+                isHomepage ? "mb-8 sm:mb-9 lg:mb-5" : "mb-8 sm:mb-9"
+              } max-w-[430px] ${
                 isStandalonePage ? "text-white/80" : "text-[#082E63]/75"
               }`}
               style={{
@@ -274,7 +279,13 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
             </p>
 
             {/* Numbered Steps: 01, 02, 03 (Stacked vertically as in Figma) */}
-            <div className="space-y-6 sm:space-y-7 mb-8 sm:mb-9 max-w-[420px]">
+            <div
+              className={`${
+                isHomepage
+                  ? "space-y-6 sm:space-y-7 lg:space-y-4 mb-8 sm:mb-9 lg:mb-5"
+                  : "space-y-6 sm:space-y-7 mb-8 sm:mb-9"
+              } max-w-[420px]`}
+            >
               {/* Step 01 */}
               <div>
                 <span
@@ -337,7 +348,9 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
 
             {/* Direct Contact Links (Sitting directly below Step 03 with exact Figma spacing) */}
             <div
-              className={`space-y-3.5 text-[13.5px] font-medium ${
+              className={`${
+                isHomepage ? "space-y-3.5 lg:space-y-2" : "space-y-3.5"
+              } text-[13.5px] font-medium ${
                 isStandalonePage ? "text-white" : "text-[#082E63]"
               }`}
             >
@@ -393,7 +406,11 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
           >
             {/* Top Gold Accent Bar (rendered on homepage flat layout; standalone page uses card top border) */}
             {!isStandalonePage && (
-              <div className="w-full h-[3px] bg-[#F2B329] rounded-full mb-8 lg:mb-9" />
+              <div
+                className={`w-full h-[3px] bg-[#F2B329] rounded-full ${
+                  isHomepage ? "mb-8 lg:mb-5" : "mb-8 lg:mb-9"
+                }`}
+              />
             )}
 
             {isSubmitted ? (
@@ -424,7 +441,10 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-8">
+              <form
+                onSubmit={handleSubmit}
+                className={isHomepage ? "space-y-8 lg:space-y-4" : "space-y-8"}
+              >
                 {/* Anti-Bot Honeypot Security Field */}
                 <HoneypotField
                   value={honeypot}
@@ -443,8 +463,12 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                 {/* ----------------------------------------------------
                     STEP 1: Your details
                    ---------------------------------------------------- */}
-                <fieldset className="space-y-4">
-                  <div className="flex items-center gap-2.5 mb-3.5">
+                <fieldset className={isHomepage ? "space-y-4 lg:space-y-2" : "space-y-4"}>
+                  <div
+                    className={`flex items-center gap-2.5 ${
+                      isHomepage ? "mb-3.5 lg:mb-2" : "mb-3.5"
+                    }`}
+                  >
                     <span className="w-5 h-5 rounded-full bg-[#041F49] text-white text-[11px] font-bold flex items-center justify-center shrink-0">
                       1
                     </span>
@@ -453,7 +477,11 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                     </legend>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                  <div
+                    className={`grid grid-cols-1 sm:grid-cols-2 ${
+                      isHomepage ? "gap-3.5 sm:gap-4 lg:gap-2.5" : "gap-3.5 sm:gap-4"
+                    }`}
+                  >
                     {/* Name */}
                     <div>
                       <label
@@ -468,7 +496,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full h-[42px] px-3.5 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all"
+                        className={`w-full h-[42px] ${isHomepage ? "lg:h-[38px]" : ""} px-3.5 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all`}
                       />
                     </div>
 
@@ -485,7 +513,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                         type="text"
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
-                        className="w-full h-[42px] px-3.5 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all"
+                        className={`w-full h-[42px] ${isHomepage ? "lg:h-[38px]" : ""} px-3.5 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all`}
                       />
                     </div>
 
@@ -503,7 +531,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full h-[42px] px-3.5 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all"
+                        className={`w-full h-[42px] ${isHomepage ? "lg:h-[38px]" : ""} px-3.5 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all`}
                       />
                     </div>
 
@@ -521,7 +549,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full h-[42px] px-3.5 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all"
+                        className={`w-full h-[42px] ${isHomepage ? "lg:h-[38px]" : ""} px-3.5 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all`}
                       />
                     </div>
                   </div>
@@ -530,8 +558,12 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                 {/* ----------------------------------------------------
                     STEP 2: Your box
                    ---------------------------------------------------- */}
-                <fieldset className="space-y-4">
-                  <div className="flex items-center gap-2 mb-3">
+                <fieldset className={isHomepage ? "space-y-4 lg:space-y-2" : "space-y-4"}>
+                  <div
+                    className={`flex items-center gap-2 ${
+                      isHomepage ? "mb-3 lg:mb-2" : "mb-3"
+                    }`}
+                  >
                     <span className="w-5 h-5 rounded-full bg-[#041F49] text-white text-[11px] font-bold flex items-center justify-center shrink-0">
                       2
                     </span>
@@ -541,7 +573,11 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                   </div>
 
                   {/* Box Type & Quantity */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                  <div
+                    className={`grid grid-cols-1 sm:grid-cols-2 ${
+                      isHomepage ? "gap-3.5 sm:gap-4 lg:gap-2.5" : "gap-3.5 sm:gap-4"
+                    }`}
+                  >
                     <div>
                       <label
                         htmlFor="quote-boxtype"
@@ -553,7 +589,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                         id="quote-boxtype"
                         value={boxType}
                         onChange={(e) => setBoxType(e.target.value)}
-                        className="w-full h-[42px] px-3 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all"
+                        className={`w-full h-[42px] ${isHomepage ? "lg:h-[38px]" : ""} px-3 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all`}
                       >
                         {styleOptions.map((style) => (
                           <option key={style} value={style}>
@@ -576,7 +612,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                         value={quantity}
                         onChange={(e) => setQuantity(e.target.value)}
                         placeholder="e.g. 50, 250 or 5,000"
-                        className="w-full h-[42px] px-3.5 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all placeholder:text-gray-400"
+                        className={`w-full h-[42px] ${isHomepage ? "lg:h-[38px]" : ""} px-3.5 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13.5px] focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all placeholder:text-gray-400`}
                       />
                     </div>
                   </div>
@@ -597,7 +633,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                         value={length}
                         onChange={(e) => setLength(e.target.value)}
                         placeholder="L"
-                        className="w-full h-[40px] px-3 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13px] text-center focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all"
+                        className={`w-full h-[40px] ${isHomepage ? "lg:h-[36px]" : ""} px-3 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13px] text-center focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all`}
                       />
                     </div>
 
@@ -615,7 +651,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                         value={width}
                         onChange={(e) => setWidth(e.target.value)}
                         placeholder="W"
-                        className="w-full h-[40px] px-3 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13px] text-center focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all"
+                        className={`w-full h-[40px] ${isHomepage ? "lg:h-[36px]" : ""} px-3 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13px] text-center focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all`}
                       />
                     </div>
 
@@ -633,7 +669,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                         value={height}
                         onChange={(e) => setHeight(e.target.value)}
                         placeholder="H"
-                        className="w-full h-[40px] px-3 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13px] text-center focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all"
+                        className={`w-full h-[40px] ${isHomepage ? "lg:h-[36px]" : ""} px-3 rounded-[6px] border border-[#CBD5E1] bg-white text-[#082E63] text-[13px] text-center focus:outline-none focus:ring-1 focus:ring-[#082E63] focus:border-[#082E63] transition-all`}
                       />
                     </div>
 
@@ -642,7 +678,11 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                       <span className="block text-[10px] font-bold uppercase tracking-wider text-[#082E63] mb-1.5">
                         Unit
                       </span>
-                      <div className="flex h-[40px] rounded-[6px] border border-[#CBD5E1] overflow-hidden bg-[#F8FAFD]">
+                      <div
+                        className={`flex ${
+                          isHomepage ? "h-[40px] lg:h-[36px]" : "h-[40px]"
+                        } rounded-[6px] border border-[#CBD5E1] overflow-hidden bg-[#F8FAFD]`}
+                      >
                         {(["in", "cm", "mm"] as DimensionUnit[]).map((u) => {
                           const isActive = unit === u;
                           return (
@@ -665,7 +705,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                   </div>
 
                   {/* Printed Sides Segmented Pills */}
-                  <div className="pt-2">
+                  <div className={isHomepage ? "pt-2 lg:pt-1" : "pt-2"}>
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-[#082E63] mb-2">
                       Printed Sides
                     </span>
@@ -684,7 +724,9 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                             key={side}
                             type="button"
                             onClick={() => setPrintedSides(side)}
-                            className={`inline-flex items-center gap-1.5 h-[34px] px-3.5 rounded-full text-[12px] font-semibold transition-all duration-150 select-none ${
+                            className={`inline-flex items-center gap-1.5 ${
+                              isHomepage ? "h-[34px] lg:h-[30px]" : "h-[34px]"
+                            } px-3.5 rounded-full text-[12px] font-semibold transition-all duration-150 select-none ${
                               isSelected
                                 ? "bg-[#041F49] text-white border border-[#041F49] shadow-xs"
                                 : "bg-white text-[#082E63]/85 border border-[#CBD5E1] hover:border-[#082E63]/40"
@@ -703,7 +745,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                   </div>
 
                   {/* Finishes (Optional Multi-Select Pills) */}
-                  <div className="pt-2">
+                  <div className={isHomepage ? "pt-2 lg:pt-1" : "pt-2"}>
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-[#082E63] mb-2">
                       Finishes (Optional)
                     </span>
@@ -715,7 +757,9 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                             key={finish}
                             type="button"
                             onClick={() => toggleFinish(finish)}
-                            className={`inline-flex items-center gap-1.5 h-[34px] px-3.5 rounded-full text-[12px] font-medium transition-all duration-150 select-none ${
+                            className={`inline-flex items-center gap-1.5 ${
+                              isHomepage ? "h-[34px] lg:h-[30px]" : "h-[34px]"
+                            } px-3.5 rounded-full text-[12px] font-medium transition-all duration-150 select-none ${
                               isSelected
                                 ? "bg-[#041F49] text-white border border-[#041F49] shadow-xs"
                                 : "bg-white text-[#082E63]/85 border border-[#CBD5E1] hover:border-[#082E63]/40"
@@ -737,8 +781,12 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                 {/* ----------------------------------------------------
                     STEP 3: Artwork & notes
                    ---------------------------------------------------- */}
-                <fieldset className="space-y-4">
-                  <div className="flex items-center gap-2 mb-3">
+                <fieldset className={isHomepage ? "space-y-4 lg:space-y-2" : "space-y-4"}>
+                  <div
+                    className={`flex items-center gap-2 ${
+                      isHomepage ? "mb-3 lg:mb-2" : "mb-3"
+                    }`}
+                  >
                     <span className="w-5 h-5 rounded-full bg-[#041F49] text-white text-[11px] font-bold flex items-center justify-center shrink-0">
                       3
                     </span>
@@ -748,7 +796,11 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                   </div>
 
                   {/* File Upload Box */}
-                  <div className="relative border border-dashed border-[#CBD5E1] rounded-[8px] p-5 sm:p-6 bg-white hover:border-[#082E63] transition-all">
+                  <div
+                    className={`relative border border-dashed border-[#CBD5E1] rounded-[8px] ${
+                      isHomepage ? "p-5 sm:p-6 lg:p-3 xl:p-4" : "p-5 sm:p-6"
+                    } bg-white hover:border-[#082E63] transition-all`}
+                  >
                     <input
                       id="artwork-upload"
                       type="file"
@@ -800,7 +852,11 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                 {/* ----------------------------------------------------
                     FORM ACTION FOOTER: Disclaimer & Submit Button
                    ---------------------------------------------------- */}
-                <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div
+                  className={`${
+                    isHomepage ? "pt-2 lg:pt-1" : "pt-2"
+                  } flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}
+                >
                   <div className="text-[11px] text-[#082E63]/65 font-medium leading-tight">
                     <p>We reply within 2 working hours. No obligation, no spam.</p>
                   </div>

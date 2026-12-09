@@ -77,7 +77,7 @@ export const PortfolioSection: React.FC = () => {
     <section
       id="portfolio"
       aria-labelledby="portfolio-heading"
-      className="w-full bg-white py-10 sm:py-14 lg:py-16"
+      className="w-full bg-white py-10 sm:py-14 lg:py-6"
     >
       {/* 
         Responsive container matching Figma 1920 spec with 260px side margins at 1920px
@@ -110,7 +110,7 @@ export const PortfolioSection: React.FC = () => {
             {/* H2 Heading: exact line break "Packaging made for" / "brands like yours." */}
             <h2
               id="portfolio-heading"
-              className="mt-4 sm:mt-5 text-[#082E63] font-light max-w-[560px]"
+              className="mt-4 sm:mt-5 lg:mt-3 text-[#082E63] font-light max-w-[560px]"
               style={{
                 fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
                 fontSize: "clamp(30px, 3.33vw, 64px)",
@@ -137,7 +137,7 @@ export const PortfolioSection: React.FC = () => {
 
             {/* Paragraph: exactly wraps to 2 lines at desktop */}
             <p
-              className="mt-4 sm:mt-[25px] max-w-[747px] text-[#082E63]/66"
+              className="mt-4 sm:mt-[25px] lg:mt-4 max-w-[747px] text-[#082E63]/66"
               style={{
                 fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
                 fontSize: "clamp(15px, 1.015vw, 19.5px)",
@@ -172,9 +172,9 @@ export const PortfolioSection: React.FC = () => {
         {/* ════════════════════════════════════════════════════════════════
             2. GRID: Responsive across Desktop, Tablet, and Mobile
            ════════════════════════════════════════════════════════════════ */}
-        <div className="mt-10 sm:mt-14 lg:mt-[76px]">
-          {/* Desktop Grid (≥1024px): 4 cols x 3 rows with exact 1400/932 aspect */}
-          <div className="hidden lg:grid lg:grid-cols-4 lg:grid-rows-3 gap-4 lg:aspect-[1400/932] w-full">
+        <div className="mt-10 sm:mt-14 lg:mt-8">
+          {/* Desktop Grid (≥1024px): compact 4-column mosaic */}
+          <div className="hidden lg:grid lg:grid-cols-4 lg:grid-rows-3 gap-4 lg:aspect-[1400/620] w-full">
             {portfolioTiles.map((tile) => (
               <div
                 key={tile.id}
@@ -185,7 +185,7 @@ export const PortfolioSection: React.FC = () => {
                   alt={tile.alt}
                   fill
                   sizes="(max-width: 1280px) 25vw, (max-width: 1536px) 30vw, 450px"
-                  className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                  className="object-cover object-center"
                 />
               </div>
             ))}

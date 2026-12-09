@@ -83,9 +83,9 @@ export const BoxStylesSection: React.FC = () => {
       <div
         className="hidden lg:flex relative w-full overflow-hidden"
         style={{
-          minHeight: "clamp(800px, 60.31vw, 1158px)",
-          paddingTop: "clamp(50px, 4.9vw, 94px)",
-          paddingBottom: "clamp(40px, 4.5vw, 86px)",
+          minHeight: "clamp(680px, 50vw, 960px)",
+          paddingTop: "clamp(40px, 3.8vw, 72px)",
+          paddingBottom: "clamp(32px, 3vw, 58px)",
         }}
       >
         {/* Navy bleed layer: screen-left to 48.49vw (931px at 1920px) */}
@@ -126,7 +126,7 @@ export const BoxStylesSection: React.FC = () => {
           <div
             className="w-full overflow-hidden bg-[#F2F0EB] relative shadow-[0_20px_60px_-10px_rgba(4,31,73,0.18)]"
             style={{
-              aspectRatio: "775.11 / 860",
+              aspectRatio: "775.11 / 760",
               borderRadius: "clamp(18px, 1.56vw, 30px)",
             }}
           >
@@ -243,7 +243,7 @@ function BoxStyleTabs({
             className={`w-full border-b border-[rgba(245,248,255,0.14)] flex items-center justify-between text-left transition-colors duration-200 cursor-pointer group ${
               isActive ? "text-white" : "text-[rgba(245,248,255,0.66)] hover:text-white"
             }`}
-            style={{ height: "clamp(46px, 3.78vw, 72.7px)" }}
+            style={{ height: "clamp(42px, 3.1vw, 60px)" }}
           >
             <div className="flex items-center min-w-0 pr-2">
               <span
@@ -328,8 +328,15 @@ function SpecsBlock() {
           { label: "BOARD", value: "Rigid greyboard, paper wrapped" },
           { label: "BEST FOR", value: "Jewellery, watches, gift sets" },
           { label: "ADD", value: "Foil, insert, ribbon" },
-        ].map(({ label, value }) => (
-          <div key={label} className="flex items-baseline gap-3 xl:gap-4">
+        ].map(({ label, value }, index) => (
+          <div
+            key={label}
+            className={`relative flex items-baseline gap-3 xl:gap-4 ${
+              index < 2
+                ? "after:absolute after:left-0 after:right-0 after:-bottom-[5px] after:border-b after:border-[#D1D5DB]"
+                : ""
+            }`}
+          >
             <span
               className="font-semibold text-[#F2B329] uppercase flex-shrink-0"
               style={{

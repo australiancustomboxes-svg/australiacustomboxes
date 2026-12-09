@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import { getAllRoutes, staticRoutes } from "@/config/routes";
 import sitemap from "@/app/sitemap";
 import { siteConfig } from "@/config/site";
+import { getAllMegaMenuSlugs, megaMenuData } from "@/config/megaMenuData";
+import { allProducts, getProductBySlug } from "@/config/productsData";
 
 describe("SEO & Sitemap Route Integrity", () => {
   it("verifies all registered routes have proper formatting and valid paths", () => {
@@ -45,6 +47,25 @@ describe("SEO & Sitemap Route Integrity", () => {
     generated.forEach((entry) => {
       expect(entry.url.startsWith(baseUrl)).toBe(true);
       expect(entry.lastModified).toBeDefined();
+    });
+  });
+
+  it("uses canonical product routes in the mega menu", () => {
+    const canonicalProductSlugs = new Set(allProducts.map((product) => product.slug));
+
+    Object.values(megaMenuData).forEach((category) => {
+      category.cols.forEach((column) => {
+        column.items.forEach((item) => {
+          if (!item.href.startsWith("/product/")) return;
+
+          const slug = item.href.replace(/^\/product\//, "");
+          expect(canonicalProductSlugs.has(slug) || getProductBySlug(slug)?.slug).toBeTruthy();
+        });
+      });
+
+      getAllMegaMenuSlugs().forEach((slug) => {
+        expect(slug).not.toContain("product/");
+      });
     });
   });
 });

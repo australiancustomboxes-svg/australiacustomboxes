@@ -152,11 +152,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const product = getProductBySlug(slug);
   if (product) {
     const productDoc = getProductContentDoc(product.slug);
+    const canonical = `https://australiancustomboxes.com.au/product/${product.slug}/`;
     return {
       title: productDoc?.metaTitle
         ? { absolute: productDoc.metaTitle }
         : product.title,
       description: productDoc?.metaDescription || product.description,
+      alternates: { canonical },
+      openGraph: {
+        title: productDoc?.metaTitle || product.title,
+        description: productDoc?.metaDescription || product.description,
+        url: canonical,
+        type: "website",
+      },
     };
   }
   const catDoc = getCategoryContent(slug);
