@@ -11,7 +11,7 @@ const TRUST_HIGHLIGHTS = [
   },
   {
     icon: ShieldCheck,
-    line1: "8–10 Days",
+    line1: "6–8 Days",
     line2: "Fast Production",
   },
   {

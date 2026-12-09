@@ -22,7 +22,7 @@ Most packaging suppliers push offshore MOQs of 300–1,000+ units, hide setup fe
 | Brand Promise | What Customers Get |
 | :--- | :--- |
 | **50-Unit Minimum** | Order from **50 units** across every box style, paper bag, and packaging accessory. |
-| **8–10 Business Day Turnaround** | Fast local production after proof approval, shipped with tracked couriers. |
+| **6–8 Business Day Turnaround** | Fast local production after proof approval, shipped with tracked couriers. |
 | **Free Australia-Wide Shipping** | Free delivery on every order across metro and regional Australia — no minimum spend. |
 | **2-Hour Quote Reply** | Tailored pricing across multiple quantity tiers within **2 working hours** (Mon–Fri, AEST/AEDT). |
 | **Zero Risk Before Print** | Free custom dieline, free digital proof & 3D mockup view, and free physical sample (customer covers sample postage only). |

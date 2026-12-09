@@ -18,7 +18,7 @@ const STATS_ITEMS = [
   },
   {
     id: "turnaround",
-    value: "8–10 Days",
+    value: "6–8 Days",
     label: "After Proof Approval",
     icon: "award",
   },

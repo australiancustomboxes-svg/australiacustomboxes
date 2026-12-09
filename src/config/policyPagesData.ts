@@ -302,12 +302,12 @@ export const POLICY_DOCUMENTS: Record<
     breadcrumbLabel: "Shipping Policy",
     metaTitle: "Shipping Policy | Free Delivery Australia-Wide | Australian Custom Boxes",
     metaDescription:
-      "Free shipping on every custom packaging order, Australia-wide. Production 8–10 business days, tracked delivery, transit damage reprinted. Read our policy.",
+      "Free shipping on every custom packaging order, Australia-wide. Production 6–8 business days, tracked delivery, transit damage reprinted. Read our policy.",
     canonicalUrl: "https://australiancustomboxes.com.au/shipping-policy/",
     h1: "Shipping and Delivery Policy",
     lastUpdated: "December 2026",
     atAGlance: [
-      "Australian Custom Boxes ships every custom packaging order free, Australia-wide, from Melbourne. Production takes 8–10 business days after proof approval, orders travel tracked with trusted carriers, and transit damage reported within 48 hours is reprinted.",
+      "Australian Custom Boxes ships every custom packaging order free, Australia-wide, from Melbourne. Production takes 6–8 business days after proof approval, orders travel tracked with trusted carriers, and transit damage reported within 48 hours is reprinted.",
       "At Australian Custom Boxes, every product is custom-made to order in Australia. This Shipping and Delivery Policy explains how and when your order is produced and delivered anywhere in Australia.",
     ],
     sections: [
@@ -320,7 +320,7 @@ export const POLICY_DOCUMENTS: Record<
           "Payment has been received as set out in your quote.",
         ],
         afterParagraphs: [
-          "Standard production time: 8–10 business days. Business days are Monday to Friday, excluding Victorian public holidays. If you have a firm deadline, such as a launch, event or market day, tell us when you request your quote and we will confirm whether we can meet it before you order.",
+          "Standard production time: 6–8 business days. Business days are Monday to Friday, excluding Victorian public holidays. If you have a firm deadline, such as a launch, event or market day, tell us when you request your quote and we will confirm whether we can meet it before you order.",
         ],
       },
       {
@@ -511,7 +511,7 @@ export const POLICY_DOCUMENTS: Record<
         id: "production-and-delivery",
         heading: "7. Production and Delivery",
         bullets: [
-          "Production takes 8 to 10 business days after proof approval. Business days are Monday to Friday, excluding Victorian public holidays.",
+          "Production takes 6 to 8 business days after proof approval. Business days are Monday to Friday, excluding Victorian public holidays.",
           "Delivery estimates are given in your quote. Carriers sometimes run late, and we're not responsible for carrier delays outside our control, but we'll help you chase any late delivery.",
           "Our shipping policy has full delivery details.",
         ],

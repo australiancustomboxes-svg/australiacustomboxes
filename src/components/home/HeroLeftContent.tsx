@@ -21,7 +21,7 @@ const featureItems = [
   },
   {
     icon: Zap,
-    text: "8 to 10 day production",
+    text: "6 to 8 day production",
   },
   {
     icon: MapPin,

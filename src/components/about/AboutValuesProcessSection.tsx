@@ -75,7 +75,7 @@ const ORDER_INCLUDES_ROWS = [
   },
   {
     feature: "Production time",
-    detail: "8 to 10 business days after proof approval",
+    detail: "6 to 8 business days after proof approval",
   },
   {
     feature: "Shipping",

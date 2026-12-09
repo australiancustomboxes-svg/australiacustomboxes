@@ -446,7 +446,7 @@ export default function ProductTabsSection({
                     },
                     {
                       step: "04 / PRINT & FREE DELIVERY",
-                      text: "Produced in 8–10 business days after proof approval and delivered across Sydney, Melbourne, Brisbane, Perth, and regional Australia.",
+                      text: "Produced in 6–8 business days after proof approval and delivered across Sydney, Melbourne, Brisbane, Perth, and regional Australia.",
                     },
                   ].map((s) => (
                     <div key={s.step} className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
@@ -630,7 +630,7 @@ export default function ProductTabsSection({
                         },
                         {
                           q: "How long does production and shipping take across Australia?",
-                          a: "Standard production takes 8–10 business days after final proof approval, with Australia-wide courier delivery on top.",
+                          a: "Standard production takes 6–8 business days after final proof approval, with Australia-wide courier delivery on top.",
                         },
                       ]
                   ).map((item, idx) => {

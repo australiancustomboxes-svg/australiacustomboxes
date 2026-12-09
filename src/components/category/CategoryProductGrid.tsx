@@ -442,12 +442,6 @@ export default function CategoryProductGrid({
                     <div>
                       {/* Product Image Area (Figma: Aspect-Square Edge-to-Edge) */}
                       <div className="relative w-full aspect-square bg-[#F7F8FA] overflow-hidden rounded-t-2xl">
-                        {/* Gold Badge (Figma "↔ BEST FOR BULKY ITEMS") */}
-                        <div className="absolute top-3 left-3 z-10 bg-[#EAA928] text-[#041F49] text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-1.5 select-none">
-                          <span className="font-mono text-xs">↔</span>
-                          <span>{product.badge || "BEST FOR BULKY ITEMS"}</span>
-                        </div>
-
                         <Link href={`/product/${product.slug}`} className="block relative w-full h-full cursor-pointer">
                           <Image
                             src={product.image}

@@ -1,6 +1,6 @@
 # Australian Custom Boxes - Pricing Guide
 
-Starting prices for custom printed packaging made in Australia. All prices in AUD and include GST. Free shipping on every order, Australia-wide. Minimum order 50 units. Production 8-10 business days after proof approval.
+Starting prices for custom printed packaging made in Australia. All prices in AUD and include GST. Free shipping on every order, Australia-wide. Minimum order 50 units. Production 6-8 business days after proof approval.
 
 **What a starting price covers:** standard size, basic print (one colour or simple full colour), no extra finishes. Lamination, foil, spot UV, embossing, inserts, windows and larger sizes cost more. Your final price is confirmed in a free quote, usually within 2 working hours.
 

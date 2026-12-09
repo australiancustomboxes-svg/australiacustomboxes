@@ -52,7 +52,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
     "startingPrice": "$1.65",
     "starting50Total": "$325.00",
     "minOrder": "50 units",
-    "leadTime": "8–10 business days",
+    "leadTime": "6–8 business days",
     "materialSummary": "E-flute (~1.6 mm) & B-flute (~3 mm) corrugated board in white or brown kraft",
     "secondaryCta": {
       "text": "Or explore rigid boxes",
@@ -68,7 +68,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Sized for postage. We size to the millimetre and check the box against Australia Post cubic weight, so you don't pay to ship air.",
           "Two board strengths. E-flute (about 1.6 mm) for light, slim products. B-flute (about 3 mm) for heavier or fragile ones.",
           "Free dieline, digital proof and printed sample. You see where your artwork sits on every panel, and can hold a printed sample, before you pay for the run. You only cover sample shipping.",
-          "8 to 10 business days. Production starts as soon as you approve your proof.",
+          "6 to 8 business days. Production starts as soon as you approve your proof.",
           "Australia-wide delivery. Boxes arrive flat-packed and ready to fold.",
           "Send us your product size, weight and quantity. We reply with a price and a recommended box within 2 working hours."
         ]
@@ -209,7 +209,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Dieline. We send a free template sized to your product.",
           "Artwork. You send your design, or we lay it out for you.",
           "Proof. You check and approve a free digital proof. Want to hold one first? Printed samples are free, and you only pay shipping.",
-          "Production. Printing, cutting and creasing take 8 to 10 business days after you approve the proof.",
+          "Production. Printing, cutting and creasing take 6 to 8 business days after you approve the proof.",
           "Delivery. Boxes ship flat in cartons Australia-wide. Metro areas usually arrive sooner than regional areas and WA.",
           "Peak season, October to December, books up fast. If you need boxes for a Black Friday or Christmas launch, approve your proof at least four weeks ahead."
         ]
@@ -229,7 +229,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
       },
       {
         "question": "How Long Do Custom Mailer Boxes Take in Australia?",
-        "answer": "Production takes 8 to 10 business days after you approve your proof, then delivery time depends on where you are. Before October to December, plan at least four weeks ahead."
+        "answer": "Production takes 6 to 8 business days after you approve your proof, then delivery time depends on where you are. Before October to December, plan at least four weeks ahead."
       },
       {
         "question": "What Size Mailer Box Do I Need?",
@@ -271,7 +271,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
     "startingPrice": "$0.38",
     "starting50Total": "$95.00",
     "minOrder": "50 units",
-    "leadTime": "8–10 business days",
+    "leadTime": "6–8 business days",
     "materialSummary": "Food-grade SBS paperboard, kraft board, E/B-flute corrugated (no added PFAS)",
     "secondaryCta": {
       "text": "Explore custom bakery boxes",
@@ -287,7 +287,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Food-grade board. Grease-resistant paperboard with no added PFAS, in white SBS or brown, white and black kraft.",
           "Corrugated where it counts. E-flute or B-flute for pizza and heavier meals.",
           "Free dieline, digital proof and printed sample. You only pay sample shipping.",
-          "8 to 10 business days. Production starts when you approve your proof. Made in Australia, delivered Australia-wide.",
+          "6 to 8 business days. Production starts when you approve your proof. Made in Australia, delivered Australia-wide.",
           "Send us your menu item, its size and your quantity. We reply with a recommended box and price within 2 working hours."
         ]
       },
@@ -408,7 +408,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
             [
               "Australian Custom Boxes",
               "50 units, all food box types",
-              "8 to 10 business days after proof"
+              "6 to 8 business days after proof"
             ]
           ]
         }
@@ -441,7 +441,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Dieline. We send a free flat template sized to your food.",
           "Artwork. Place your design on the dieline, or send your logo and colours and we'll lay it out. Use 3 mm bleed and 300 dpi images.",
           "Proof and sample. Approve a free digital proof. Want to test a burger in it first? The printed sample is free; you pay shipping.",
-          "Production. 8 to 10 business days after proof approval, made in Australia.",
+          "Production. 6 to 8 business days after proof approval, made in Australia.",
           "Delivery. Boxes ship flat-packed Australia-wide. Regional areas and WA take longer than metro.",
           "Planning a launch or a summer event season? Approve your proof at least three to four weeks before you need boxes on the counter."
         ]
@@ -464,7 +464,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
       },
       {
         "question": "How Long Does Production Take?",
-        "answer": "8 to 10 business days after you approve your digital proof, then delivery time on top depending on your location."
+        "answer": "6 to 8 business days after you approve your digital proof, then delivery time on top depending on your location."
       },
       {
         "question": "Do You Use PFAS in Grease-Resistant Food Packaging?",
@@ -502,7 +502,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
     "startingPrice": "$0.50",
     "starting50Total": "$125.00",
     "minOrder": "50 units",
-    "leadTime": "8–10 business days",
+    "leadTime": "6–8 business days",
     "materialSummary": "300–400 gsm food-grade SBS & brown kraft paperboard (no added PFAS)",
     "secondaryCta": {
       "text": "Explore custom food boxes",
@@ -512,7 +512,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
       {
         "heading": "Custom Printed Bakery Boxes",
         "paragraphs": [
-          "We print custom bakery boxes in Australia, starting at 50 boxes per design. Production runs 8 to 10 business days after you approve your proof, and delivery goes Australia-wide on top of that.",
+          "We print custom bakery boxes in Australia, starting at 50 boxes per design. Production runs 6 to 8 business days after you approve your proof, and delivery goes Australia-wide on top of that.",
           "50-box minimum on every style. Try a cake box, a cupcake box and a cookie box in the same month without tying up cash in 3,000 boxes.",
           "Food-grade paperboard, grease resistant, no added PFAS. Board suited to butter, cream and fried dough sitting against it.",
           "Sized to your board and tallest decoration. Cake boxes are sized from the cake board, not the tin, so cakes don't slide and toppers clear the lid.",
@@ -686,7 +686,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Dieline. We send a free flat template for each box, sized to your product.",
           "Artwork. Place your design on the dieline in CMYK, with Pantone codes if colours must match, or send your logo and we'll lay it out.",
           "Proof. Approve a free digital proof. Want to hold it first? The printed sample is free, and you pay shipping only.",
-          "Production. Digital printing for short runs, offset for larger ones. 8 to 10 business days after approval.",
+          "Production. Digital printing for short runs, offset for larger ones. 6 to 8 business days after approval.",
           "Delivery. Boxes arrive flat-packed, anywhere in Australia.",
           "Mother's Day, Easter and Christmas are the busiest weeks for bakery packaging across the market. For December cake and hamper orders, approve your proof in early November."
         ]
@@ -708,7 +708,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
       },
       {
         "question": "How Long Do Custom Bakery Boxes Take in Australia?",
-        "answer": "Production takes 8 to 10 business days after you approve your proof, then delivery time depends on your location. For Christmas, Easter or Mother's Day, approve your proof three to four weeks before you need the boxes."
+        "answer": "Production takes 6 to 8 business days after you approve your proof, then delivery time depends on your location. For Christmas, Easter or Mother's Day, approve your proof three to four weeks before you need the boxes."
       },
       {
         "question": "Are Your Bakery Boxes Food Safe?",
@@ -750,7 +750,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
     "startingPrice": "$0.55",
     "starting50Total": "$145.00",
     "minOrder": "50 units",
-    "leadTime": "8–10 business days",
+    "leadTime": "6–8 business days",
     "materialSummary": "300–350 gsm SBS/kraft cartons, 1.5–3 mm rigid greyboard, E/B-flute corrugated",
     "secondaryCta": {
       "text": "Explore custom rigid boxes",
@@ -766,7 +766,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Three build types. Paperboard cartons for the shelf, rigid boxes for gifts, corrugated boxes for the courier.",
           "Inserts that stop glass moving. Cardstock or corrugated inserts hold each jar and keep two jars from touching.",
           "Free dieline, digital proof and printed sample. You test the fit with your own jar before you pay for the run. You only cover sample shipping.",
-          "8 to 10 business days. Production starts when you approve the proof. Delivery is on top.",
+          "6 to 8 business days. Production starts when you approve the proof. Delivery is on top.",
           "Send us your jar size, lid height, weight and quantity. We reply with a recommended box and a price within 2 working hours."
         ]
       },
@@ -940,7 +940,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
         "heading": "Candle Boxes in 50 Units vs Offshore Minimums",
         "paragraphs": [
           "Small candle brands often get stuck on minimums. Of the candle box suppliers we checked in November 2026, Vivo Packaging listed a 1,000-unit MOQ with about 3 to 4 weeks by air or about 8 weeks by sea after sign-off. QinPrinting listed 500 units, 10 to 20 days of production, then 7 to 10 weeks by ocean freight to Australia.",
-          "Our minimum is 50 boxes for every box type, with 8 to 10 business days of production in Australia after you approve the proof. That suits a new scent, a test with one stockist, or a Christmas or Mother's Day range you don't want to over-order.",
+          "Our minimum is 50 boxes for every box type, with 6 to 8 business days of production in Australia after you approve the proof. That suits a new scent, a test with one stockist, or a Christmas or Mother's Day range you don't want to over-order.",
           "The honest trade-off: at several thousand boxes, the unit price from a large offshore run can be lower. If you know your volumes and can plan two to three months ahead, compare both."
         ]
       },
@@ -951,7 +951,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Dieline. We send a free flat template sized to your candle.",
           "Artwork. You place your design, or send your logo and we lay it out. Use CMYK, 3 mm bleed and 300 dpi images, or give Pantone codes.",
           "Proof and sample. Approve a free digital proof. Order a free printed sample (you pay shipping) and test it with a filled jar, lid on.",
-          "Production. 8 to 10 business days after approval.",
+          "Production. 6 to 8 business days after approval.",
           "Delivery. Boxes ship Australia-wide. Cartons and corrugated boxes arrive flat, ready to fold.",
           "For Christmas markets, approve your proof by early November at the latest. For Mother's Day in May, aim for early April."
         ]
@@ -986,7 +986,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
       },
       {
         "question": "How Long Do Custom Candle Boxes Take?",
-        "answer": "Production takes 8 to 10 business days after you approve the proof, then delivery time depends on your location. Plan more time before Christmas and Mother's Day."
+        "answer": "Production takes 6 to 8 business days after you approve the proof, then delivery time depends on your location. Plan more time before Christmas and Mother's Day."
       },
       {
         "question": "Can You Make Candle Boxes With Inserts for Gift Sets?",
@@ -1014,7 +1014,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
     "startingPrice": "$0.55",
     "starting50Total": "$145.00",
     "minOrder": "50 units",
-    "leadTime": "8–10 business days",
+    "leadTime": "6–8 business days",
     "materialSummary": "300–400 gsm SBS paperboard, kraft paperboard & 1.5–3 mm rigid greyboard",
     "secondaryCta": {
       "text": "Compare custom rigid boxes",
@@ -1030,7 +1030,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Board matched to the product. SBS card for cartons, cardstock for inserts, kraft for natural-look ranges, greyboard for rigid.",
           "Room for the rules. Your free dieline is sized to your product, so you can plan a panel for the ingredient list, net quantity and barcode before artwork starts.",
           "Free dieline, digital proof and printed sample. You only pay sample shipping.",
-          "8 to 10 business days of production after you approve the proof, made in Australia and delivered Australia-wide.",
+          "6 to 8 business days of production after you approve the proof, made in Australia and delivered Australia-wide.",
           "Send us the size of your bottle, jar or bullet and the quantity. We reply with a price and a recommended format within 2 working hours."
         ]
       },
@@ -1174,7 +1174,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Dieline. You get a free flat template sized to your primary container, the actual production bottle or jar. Measure the real container, not the supplier's nominal size, because caps and pumps vary.",
           "Artwork. Add 3 mm bleed, keep text 3 mm inside folds, use 300 dpi images and outline fonts. Mark foil and spot UV on separate layers.",
           "Proof. Check spelling, INCI names, shade names and barcode on the free digital proof. Want to hold it first? The printed sample is free; you pay shipping.",
-          "Production. Printing, finishing, cutting and gluing take 8 to 10 business days after approval.",
+          "Production. Printing, finishing, cutting and gluing take 6 to 8 business days after approval.",
           "Delivery. Cartons ship flat-packed Australia-wide. Rigid boxes ship assembled or collapsed, depending on style.",
           "Planning Christmas gift sets? Approve your proof at least four weeks before you need stock, since October to December books up fast."
         ]
@@ -1203,7 +1203,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
       },
       {
         "question": "How Long Do Custom Cosmetic Boxes Take?",
-        "answer": "Production is 8 to 10 business days after you approve the proof, with delivery time on top. For Christmas and Mother's Day ranges, plan at least four weeks ahead."
+        "answer": "Production is 6 to 8 business days after you approve the proof, with delivery time on top. For Christmas and Mother's Day ranges, plan at least four weeks ahead."
       },
       {
         "question": "Can You Print a White Logo on Kraft Cosmetic Boxes?",
@@ -1229,7 +1229,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
     "startingPrice": "$0.55",
     "starting50Total": "$145.00",
     "minOrder": "50 units",
-    "leadTime": "8–10 business days",
+    "leadTime": "6–8 business days",
     "materialSummary": "250–400 gsm white SBS or brown/white/black kraft paperboard",
     "secondaryCta": {
       "text": "Explore custom retail boxes",
@@ -1248,7 +1248,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Your size, to the millimetre. We build the dieline around your product's inside dimensions, not a stock size.",
           "Board from 250 to 400 gsm. White SBS for sharp colour, or brown, white or black kraft.",
           "Free dieline, digital proof and printed sample. You only pay sample shipping.",
-          "8 to 10 business days. Production starts when you approve the proof, with delivery Australia-wide on top.",
+          "6 to 8 business days. Production starts when you approve the proof, with delivery Australia-wide on top.",
           "Send your product size, weight and quantity. We reply with a price and a recommended closure within 2 working hours."
         ]
       },
@@ -1408,7 +1408,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
         "paragraphs": [
           "Overseas carton printers often look cheaper per box. Check the full picture first. One large overseas printer we checked in November 2026 lists a 500-piece minimum for its tuck top auto bottom cartons and quotes 10 to 20 days after proof approval. Its prices are ex-works Shanghai, so freight, import costs and transit time come on top.",
           "That can make sense for a proven product at volume. For a launch, a new size or a seasonal run, it ties up cash in cartons you may change after the first batch.",
-          "Our minimum is 50 cartons, production is 8 to 10 business days after you approve the proof, and cartons are made in Australia and delivered Australia-wide. Order 50 or 100, check them on the shelf, then scale."
+          "Our minimum is 50 cartons, production is 6 to 8 business days after you approve the proof, and cartons are made in Australia and delivered Australia-wide. Order 50 or 100, check them on the shelf, then scale."
         ]
       },
       {
@@ -1443,7 +1443,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Dieline. We send a free template sized to your product.",
           "Artwork. You supply the design, or we lay it out.",
           "Proof. You approve a free digital proof. A free printed sample is available, and you only pay shipping.",
-          "Production. Printing, die-cutting, creasing and gluing take 8 to 10 business days after proof approval.",
+          "Production. Printing, die-cutting, creasing and gluing take 6 to 8 business days after proof approval.",
           "Delivery. Cartons arrive flat, glued along the side seam, packed in outer cartons and ready to fold. Flat cartons take a fraction of the shelf space of assembled boxes."
         ]
       },
@@ -1480,7 +1480,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
       },
       {
         "question": "How Long Do Custom Folding Cartons Take?",
-        "answer": "Production takes 8 to 10 business days after you approve your proof, then delivery time depends on your location. Plan extra time ahead of October to December."
+        "answer": "Production takes 6 to 8 business days after you approve your proof, then delivery time depends on your location. Plan extra time ahead of October to December."
       },
       {
         "question": "What gsm Should My Folding Carton Be?",
@@ -1503,14 +1503,14 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
     ],
     "title": "Custom Gift Boxes",
     "metaTitle": "Custom Gift Boxes Australia, From 50 Units | ACB",
-    "metaDescription": "Custom printed gift boxes in rigid, mailer or carton styles. 8 to 10 business days after proof, from 50 units, free dieline and sample. Get a quote.",
+    "metaDescription": "Custom printed gift boxes in rigid, mailer or carton styles. 6 to 8 business days after proof, from 50 units, free dieline and sample. Get a quote.",
     "heroDescription": "Custom gift boxes from Australian Custom Boxes are printed with your logo and built around what goes inside: rigid greyboard for keepsake gifts, corrugated mailers for gifts that travel, paperboard cartons for bigger runs on a budget. Order from 50 units, with a free dieline, digital proof, and printed sample.",
     "atAGlance": "Custom gift boxes are printed rigid, mailer or paperboard boxes built around the gift, for corporate, Christmas and subscription orders, planned around Australia Post cut-offs. Made in Australia from 50 units.",
     "heroImage": "/images/products/gift-boxes/Custom Corporate Gift Boxes/Rigid Corporate Gift Boxes.webp",
     "startingPrice": "$1.65",
     "starting50Total": "$325.00",
     "minOrder": "50 units",
-    "leadTime": "8–10 business days",
+    "leadTime": "6–8 business days",
     "materialSummary": "1.5–3 mm rigid greyboard, E/B-flute mailers & 300–350 gsm SBS cartons",
     "secondaryCta": {
       "text": "Explore luxury rigid styles",
@@ -1522,7 +1522,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
         "paragraphs": [
           "Your gifts need to be in 200 inboxes, including Perth and Darwin, before Christmas. The date that matters isn't 25 December. It's the Australia Post cut-off, which in 2026 is Friday 18 December for metro Parcel Post from Sydney or Melbourne to WA, and Wednesday 16 December to the NT.",
           "Count back from there and the box order is due much sooner than most teams expect. We plan every gift box order that way.",
-          "8 to 10 business days. Production starts the day you approve your proof. Delivery time sits on top.",
+          "6 to 8 business days. Production starts the day you approve your proof. Delivery time sits on top.",
           "From 50 units. The same minimum for rigid, mailer and carton styles, so a 60-person team gift is a normal order.",
           "Free dieline, digital proof and printed sample. You check fit and colour before the run. You only pay sample shipping.",
           "Quote reply within 2 working hours. Send item sizes, quantity and your deadline.",
@@ -1622,7 +1622,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Unit price comes from five things: the box type, its size, the quantity, how much is printed, and the finishes. Rigid costs the most because of the greyboard core and wrapped art paper. Mailers sit in the middle. Folding cartons are usually the cheapest per unit at volume.",
           "To give you a feel for the market, we checked public Australian listings on 17 November 2026. One stock black magnetic lid gift box (300 x 238 x 100 mm) with a screen-printed logo was listed at about $14.91 each at 50 units and $13.64 at 100. At 1,000 or more it fell to about $11.78 (we converted the ex-GST list prices to inc GST). That's a stock box with a logo, not a fully printed custom size. Small digitally printed mailer boxes in runs of 100 sat at around $2.50 to $5 each in our November 2026 check. This is market pricing, not our quote.",
           "Minimums vary just as widely. Public listings we checked ranged from 25 units to 1,000 units, with one high-minimum supplier quoting 3 to 4 weeks by air freight or about 8 weeks by sea after sign-off.",
-          "Our minimum is 50 units for every gift box style, with 8 to 10 business days of production after you approve your proof. Every quote includes GST and shows two or three quantities, so you can see where the price drops."
+          "Our minimum is 50 units for every gift box style, with 6 to 8 business days of production after you approve your proof. Every quote includes GST and shows two or three quantities, so you can see where the price drops."
         ]
       },
       {
@@ -1641,7 +1641,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Dieline. We send a free flat template sized to your items, with inserts marked.",
           "Artwork. Place your design on the dieline, or send your logo and brand colours and we'll lay it out.",
           "Proof and sample. Approve a free digital proof. Want to hold one first? A printed sample is free; you pay shipping.",
-          "Production. 8 to 10 business days from proof approval.",
+          "Production. 6 to 8 business days from proof approval.",
           "Delivery. Australia-wide. Metro deliveries usually arrive sooner than regional areas and WA.",
           "Find the rest of what goes in a gift order, including tissue and stickers, in our packaging accessories range."
         ]
@@ -1654,7 +1654,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
       },
       {
         "question": "How Long Do Custom Gift Boxes Take?",
-        "answer": "Our lead time is 8 to 10 business days of production after you approve your proof, then delivery time is added. For Christmas, count back from the Australia Post cut-off for your furthest recipient, not from 25 December."
+        "answer": "Our lead time is 6 to 8 business days of production after you approve your proof, then delivery time is added. For Christmas, count back from the Australia Post cut-off for your furthest recipient, not from 25 December."
       },
       {
         "question": "When Should I Order Christmas Gift Boxes?",
@@ -1696,7 +1696,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
     "startingPrice": "$0.18",
     "starting50Total": "$60.00",
     "minOrder": "50 units",
-    "leadTime": "8–10 business days",
+    "leadTime": "6–8 business days",
     "materialSummary": "100–120 gsm brown/white kraft, 157–190+ gsm art paper, greaseproof SOS food paper",
     "secondaryCta": {
       "text": "Explore custom gift boxes",
@@ -1713,7 +1713,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Free printed sample. Hold your actual bag in your hand before the full run. You only pay sample shipping.",
           "Quote within 2 working hours. Send your size and quantity, and we reply the same working day.",
           "From 50 bags. Test a design or a new store with a short run before you commit to thousands.",
-          "8 to 10 business days. Production starts when you approve your proof, with delivery time on top.",
+          "6 to 8 business days. Production starts when you approve your proof, with delivery time on top.",
           "Made in Australia. Delivered Australia-wide, with Pantone colour matching for brand colours."
         ]
       },
@@ -1878,7 +1878,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
         "paragraphs": [
           "Bag price comes down to five things: quantity, paper and gsm, handle style, print colours and coverage, and finishes. In the listings we checked, ribbon and rope handles cost more than glued flat or twisted handles on the same size bag.",
           "Here's what public listings from Australian sellers showed when we checked in November 2026. This is market pricing, not our quote, and the GST basis varies by seller.",
-          "Minimums and lead times swing just as much. Published minimums for printed bags ran from no minimum (with a setup fee) to 250, 2,000 and 25,000 bags. Published lead times ran from 1 to 3 weeks by air for offshore printing, 3 to 8 weeks at one Australian retailer, and about 12 to 14 weeks for imported runs. Our minimum is 50 bags, and production takes 8 to 10 business days after proof approval. Every quote shows prices at two or three quantities, with GST included."
+          "Minimums and lead times swing just as much. Published minimums for printed bags ran from no minimum (with a setup fee) to 250, 2,000 and 25,000 bags. Published lead times ran from 1 to 3 weeks by air for offshore printing, 3 to 8 weeks at one Australian retailer, and about 12 to 14 weeks for imported runs. Our minimum is 50 bags, and production takes 6 to 8 business days after proof approval. Every quote shows prices at two or three quantities, with GST included."
         ],
         "table": {
           "headers": [
@@ -1918,7 +1918,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Artwork. Place your design on the dieline, or send your logo and colours and we'll lay it out. Use vector files (PDF or AI) where you can, 300 dpi images at full size, and 3 mm bleed.",
           "Proof. Check the free digital proof for spelling and colour, and confirm which side faces out.",
           "Sample. Ask for a free printed sample to test the handle and fit. You pay shipping only.",
-          "Production and delivery. Production takes 8 to 10 business days after proof approval. Bags are made in Australia and shipped flat Australia-wide, with delivery time on top.",
+          "Production and delivery. Production takes 6 to 8 business days after proof approval. Bags are made in Australia and shipped flat Australia-wide, with delivery time on top.",
           "One Australian bag supplier notes Christmas production slots filling from September, so approve your proof early if the bags are for a November or December launch."
         ]
       },
@@ -1978,14 +1978,14 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
     ],
     "title": "Custom Retail Boxes",
     "metaTitle": "Custom Retail Boxes Australia, From 50 Units | ACB",
-    "metaDescription": "Custom retail boxes in SBS paperboard, kraft or rigid board, sized to your product. From 50 units, 8 to 10 day production, free dieline and sample.",
-    "heroDescription": "Custom retail boxes from Australian Custom Boxes are printed paperboard, kraft and rigid boxes made to your product's exact size. Add windows, hang tabs, foil or spot UV, and order from 50 units. Every order comes with a free dieline, digital proof and printed sample, with production in 8 to 10 business days.",
+    "metaDescription": "Custom retail boxes in SBS paperboard, kraft or rigid board, sized to your product. From 50 units, 6 to 8 day production, free dieline and sample.",
+    "heroDescription": "Custom retail boxes from Australian Custom Boxes are printed paperboard, kraft and rigid boxes made to your product's exact size. Add windows, hang tabs, foil or spot UV, and order from 50 units. Every order comes with a free dieline, digital proof and printed sample, with production in 6 to 8 business days.",
     "atAGlance": "Custom retail boxes are printed paperboard, kraft and rigid boxes made to your product's exact size for Australian shelves, with windows, hang tabs, foil or spot UV. From 50 units, not offshore 1,000-unit minimums.",
     "heroImage": "/images/products/retail-boxes/Custom Display Boxes/Custom Display Boxes.webp",
     "startingPrice": "$0.55",
     "starting50Total": "$145.00",
     "minOrder": "50 units",
-    "leadTime": "8–10 business days",
+    "leadTime": "6–8 business days",
     "materialSummary": "250–400 gsm SBS paperboard, kraft board, E-flute corrugated & 1.5–3 mm rigid greyboard",
     "secondaryCta": {
       "text": "Explore custom folding cartons",
@@ -1998,7 +1998,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Here's the price problem with retail packaging in Australia. The cheap online printers will take an order of 25 or 50 boxes, but only in a handful of fixed sizes. The custom factories will make any size and finish you want, but often from 1,000 units with three to eight weeks of freight on top. A small brand landing its first stockist usually needs something in between.",
           "That's the gap we fill. You get a box made to your product, with the board and finishes you choose, from 50 units.",
           "50 units minimum, any size. Every box is cut to your product's measurements, not picked from a size list.",
-          "8 to 10 business days. Production starts when you approve your proof. Delivery is on top.",
+          "6 to 8 business days. Production starts when you approve your proof. Delivery is on top.",
           "Free dieline, digital proof and printed sample. Hold a real printed box before you pay for the run. You only cover sample shipping.",
           "Shelf features included in the quote. Windows, hang tabs, inserts and display lids are listed and priced in your quote.",
           "Made in Australia. Boxes ship flat, Australia-wide.",
@@ -2179,7 +2179,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Dieline. We send a free flat template sized to your product, showing every panel, fold and window.",
           "Artwork. Place your design on the dieline, or send your logo and we'll lay it out. Use CMYK, add 3 mm bleed and give Pantone codes for exact colours.",
           "Proof and sample. Approve a free digital proof. Ask for a free printed sample (you pay shipping) to check fit, window position and hang tab strength.",
-          "Production. 8 to 10 business days after proof approval.",
+          "Production. 6 to 8 business days after proof approval.",
           "Delivery. Flat-packed, Australia-wide.",
           "October to December fills up fast. If your boxes need to be on a shelf for Christmas, approve the proof at least four weeks ahead."
         ]
@@ -2204,7 +2204,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
       },
       {
         "question": "How Long Does Retail Packaging Take?",
-        "answer": "Production takes 8 to 10 business days after you approve the proof, then delivery time depends on your location. Allow four weeks or more before Christmas launches."
+        "answer": "Production takes 6 to 8 business days after you approve the proof, then delivery time depends on your location. Allow four weeks or more before Christmas launches."
       },
       {
         "question": "Do You Make Toy Boxes That Meet Australian Safety Rules?",
@@ -2234,7 +2234,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
     "startingPrice": "$1.95",
     "starting50Total": "$325.00",
     "minOrder": "50 units",
-    "leadTime": "8–10 business days",
+    "leadTime": "6–8 business days",
     "materialSummary": "1.5–3 mm (1,000–1,500 gsm) rigid greyboard wrapped in printed art paper",
     "secondaryCta": {
       "text": "Explore shipping mailers for outer protection",
@@ -2247,7 +2247,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Here's a job we see in many forms (this one is an example). A skincare brand has 80 gift sets to hand out at a launch event in five weeks. The overseas rigid box makers it contacted want 300 to 1,000 units and quote two to three months once freight is added. So the brand either orders four times what it needs, or hands out its best product in a plain carton.",
           "We make custom rigid boxes in Australia, starting at 50 units. That's enough for an event, a PR send or a first run of a gift set, without a pallet of spare boxes in your storeroom.",
           "50-unit minimum on every rigid style, so a launch run costs what a launch needs.",
-          "8 to 10 business days of production after you approve the proof, with Australia-wide delivery on top.",
+          "6 to 8 business days of production after you approve the proof, with Australia-wide delivery on top.",
           "1.5 to 3 mm greyboard (roughly 1,000 to 1,500 gsm), wrapped in art paper printed in CMYK or matched to your Pantone colours.",
           "Free dieline, digital proof and printed sample. You check fit and colour in your hand first and only pay sample shipping.",
           "Quote reply within 2 working hours.",
@@ -2432,7 +2432,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Dieline. We send a free dieline, a flat template showing every panel of the wrap and the insert.",
           "Artwork. You place your design on the dieline, or send your logo and colours and we lay it out. Add 3 mm bleed and supply vector files where you can.",
           "Proof and sample. You approve a free digital proof. For a rigid box we recommend the free printed sample too, so you can test the closure, insert fit and colour. You only pay sample shipping.",
-          "Production. Cutting, wrapping, assembly and finishing take 8 to 10 business days after proof approval.",
+          "Production. Cutting, wrapping, assembly and finishing take 6 to 8 business days after proof approval.",
           "Delivery. Set-up boxes ship built in outer cartons; collapsible boxes ship flat. Delivery is Australia-wide, with metro areas usually faster than regional areas and WA.",
           "For corporate gifting in November and December, approve your proof at least four weeks before your hand-out date."
         ]
@@ -2453,7 +2453,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
       },
       {
         "question": "How Long Do Custom Rigid Boxes Take?",
-        "answer": "Production takes 8 to 10 business days after you approve the proof, then delivery depends on your location. Offshore rigid boxes often take 60 to 80 days from approved dieline to landed stock."
+        "answer": "Production takes 6 to 8 business days after you approve the proof, then delivery depends on your location. Offshore rigid boxes often take 60 to 80 days from approved dieline to landed stock."
       },
       {
         "question": "What Is the Difference Between Collapsible and Set-Up Rigid Boxes?",
@@ -2487,7 +2487,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
     "startingPrice": "$0.12",
     "starting50Total": "$30.00",
     "minOrder": "50 units",
-    "leadTime": "8–10 business days",
+    "leadTime": "6–8 business days",
     "materialSummary": "17–30 gsm tissue, paper/BOPP stickers, greaseproof butter paper & silicone parchment (no added PFAS)",
     "secondaryCta": {
       "text": "Explore custom mailer boxes",
@@ -2504,7 +2504,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Planned with your boxes. We quote boxes and branded packaging supplies in one go, so we can suggest a tissue sheet size that fits your box footprint and a sticker that fits the closure.",
           "Brand colours held with Pantone. On boxes, we match brand colours to Pantone codes. Give us the same codes for your accessories and we'll quote to them.",
           "From 50 units, made in Australia. The same 50-unit minimum as our boxes applies to tissue, stickers, butter paper and parchment, so you can test a design before you commit to thousands.",
-          "8 to 10 business days. Accessories go into production with your boxes once you approve the proof, then ship Australia-wide.",
+          "6 to 8 business days. Accessories go into production with your boxes once you approve the proof, then ship Australia-wide.",
           "Free dieline, digital proof and printed sample. You see where every logo sits, and can hold a printed sample before the run. You only pay sample shipping.",
           "Send us your box size (or box quote number), the accessories you want and quantities. We reply within 2 working hours."
         ]
@@ -2651,7 +2651,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
           "Dieline. Your box dieline comes free, and we use it to size tissue sheets and stickers.",
           "Artwork. Send your logo and Pantone codes, or full designs with 3 mm bleed.",
           "Proof. You approve a free digital proof before anything prints.",
-          "Production. Boxes and accessories both take 8 to 10 business days after you approve the proof. Want to hold one first? Printed samples are free, and you only pay shipping.",
+          "Production. Boxes and accessories both take 6 to 8 business days after you approve the proof. Want to hold one first? Printed samples are free, and you only pay shipping.",
           "Delivery. Everything is made in Australia and ships Australia-wide, planned to arrive together.",
           "Every accessory starts at 50 units, the same as our boxes. Before October to December, approve proofs at least four weeks ahead."
         ]
@@ -2690,7 +2690,7 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
       },
       {
         "question": "How Long Do Custom Packaging Accessories Take?",
-        "answer": "Production takes 8 to 10 business days after you approve your proof, the same as our boxes, so both can arrive together. Delivery time depends on where you are in Australia."
+        "answer": "Production takes 6 to 8 business days after you approve your proof, the same as our boxes, so both can arrive together. Delivery time depends on where you are in Australia."
       },
       {
         "question": "How Much Do Custom Packaging Accessories Cost?",

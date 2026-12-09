@@ -30,7 +30,7 @@ const NEXT_STEPS = [
     step: "03",
     title: "Free Dieline & 3D Mockup",
     description:
-      "Approve your digital proof before production begins in 8–10 business days.",
+      "Approve your digital proof before production begins in 6–8 business days.",
   },
 ] as const;
 

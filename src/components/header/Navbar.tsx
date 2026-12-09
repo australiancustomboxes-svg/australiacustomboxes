@@ -5,13 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { megaMenuData, MegaMenuCategory } from "@/config/megaMenuData";
+import { headerMegaMenuData, MegaMenuCategory } from "@/config/megaMenuData";
 import { MegaMenuPanel } from "./MegaMenuPanel";
 
 interface NavItem {
   label: string;
   href: string;
-  megaKey?: "shop" | "industries" | "resources";
+  megaKey?: "shop" | "industries" | "boxByStyle" | "support";
 }
 
 const navItems: NavItem[] = [
@@ -26,17 +26,18 @@ const navItems: NavItem[] = [
     megaKey: "industries",
   },
   {
-    label: "Resources",
-    href: "/resources",
-    megaKey: "resources",
+    label: "Box By Style",
+    href: "/custom-folding-cartons",
+    megaKey: "boxByStyle",
   },
   {
-    label: "Materials",
-    href: "/materials-and-sustainability",
+    label: "Support",
+    href: "/contact-us",
+    megaKey: "support",
   },
   {
-    label: "About Us",
-    href: "/about-us",
+    label: "Blog",
+    href: "/blog",
   },
 ];
 
@@ -75,7 +76,7 @@ export const Navbar: React.FC = () => {
   };
 
   const activeCategory: MegaMenuCategory | null = activeMegaKey
-    ? megaMenuData[activeMegaKey] || null
+    ? headerMegaMenuData[activeMegaKey] || null
     : null;
 
   return (
@@ -216,7 +217,7 @@ export const Navbar: React.FC = () => {
         <div className="lg:hidden bg-white border-b border-zinc-200 px-6 py-5 space-y-4 max-h-[80vh] overflow-y-auto animate-in slide-in-from-top-4 duration-200">
           {navItems.map((item) => {
             const hasMega = !!item.megaKey;
-            const category = hasMega ? megaMenuData[item.megaKey!] : null;
+            const category = hasMega ? headerMegaMenuData[item.megaKey!] : null;
             const isExpanded = mobileExpandedCat === item.megaKey;
 
             return (

@@ -40,6 +40,8 @@ export const MegaMenuPanel: React.FC<MegaMenuPanelProps> = ({
               ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
               : colCount === 6
               ? "grid-cols-2 md:grid-cols-3 lg:grid-cols-6"
+              : colCount === 2
+              ? "grid-cols-2"
               : "grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
           }`}
         >

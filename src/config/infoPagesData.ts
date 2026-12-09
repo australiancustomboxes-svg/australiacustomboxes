@@ -44,7 +44,7 @@ const FAQ_SECTIONS_LIST = [
       {
         question: "How long does production take?",
         answer:
-          "8 to 10 business days after you approve your proof. Delivery time is added on top and estimated in your quote.",
+          "6 to 8 business days after you approve your proof. Delivery time is added on top and estimated in your quote.",
       },
       {
         question: "Can you meet my deadline?",
@@ -380,7 +380,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
     canonicalUrl: "https://australiancustomboxes.com.au/faq/",
     h1: "Frequently Asked Questions",
     atAGlance: [
-      "Quick answers on ordering custom packaging from Australian Custom Boxes: 50-unit minimums, 8 to 10 business day production, free dieline, proof and sample, free Australia-wide shipping, and accepted payment methods.",
+      "Quick answers on ordering custom packaging from Australian Custom Boxes: 50-unit minimums, 6 to 8 business day production, free dieline, proof and sample, free Australia-wide shipping, and accepted payment methods.",
     ],
     sidebarLinksTitle: "Helpful Guides",
     sidebarLinks: INFO_SIDEBAR_LINKS,
@@ -484,7 +484,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
           {
             question: "Does the sample add time?",
             answer:
-              "Yes, allow a few extra days for printing and shipping. Production of your full order (8 to 10 business days) starts after you approve.",
+              "Yes, allow a few extra days for printing and shipping. Production of your full order (6 to 8 business days) starts after you approve.",
           },
         ],
       },
@@ -498,11 +498,11 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
     badgeLabel: "6-Step Ordering Process",
     metaTitle: "How It Works | Custom Packaging From Quote to Door",
     metaDescription:
-      "How to order custom packaging in six steps: quote, dieline, proof, free sample, 8 to 10 day production and free delivery anywhere in Australia.",
+      "How to order custom packaging in six steps: quote, dieline, proof, free sample, 6 to 8 day production and free delivery anywhere in Australia.",
     canonicalUrl: "https://australiancustomboxes.com.au/how-it-works/",
     h1: "How Ordering Custom Packaging Works",
     atAGlance: [
-      "Ordering takes six steps: quote, dieline, artwork, proof and free sample, production, and delivery. Production takes 8 to 10 business days after proof approval, and every order ships free Australia-wide.",
+      "Ordering takes six steps: quote, dieline, artwork, proof and free sample, production, and delivery. Production takes 6 to 8 business days after proof approval, and every order ships free Australia-wide.",
     ],
     sidebarLinksTitle: "Helpful Guides",
     sidebarLinks: INFO_SIDEBAR_LINKS,
@@ -534,7 +534,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
           {
             question: "5. Production",
             answer:
-              "Production starts when you approve your proof and takes 8 to 10 business days. Your packaging is made in Australia, in our own facility or with our Australian production partners.",
+              "Production starts when you approve your proof and takes 6 to 8 business days. Your packaging is made in Australia, in our own facility or with our Australian production partners.",
           },
           {
             question: "6. Free Delivery",
@@ -556,7 +556,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
               "Printed sample",
               "Optional; add a few days for printing and shipping",
             ],
-            ["Production", "8 to 10 business days after proof approval"],
+            ["Production", "6 to 8 business days after proof approval"],
             ["Delivery", "Estimated in your quote, based on your location"],
           ],
         },
@@ -606,7 +606,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
         {
           "@type": "HowToStep",
           name: "Production",
-          text: "8 to 10 business days after proof approval, made in Australia.",
+          text: "6 to 8 business days after proof approval, made in Australia.",
         },
         {
           "@type": "HowToStep",

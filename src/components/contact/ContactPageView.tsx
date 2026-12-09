@@ -40,7 +40,7 @@ const EMAIL_QUOTE_CHECKLIST = [
   "How many you need (from 50)",
   "The box style, if you know it, or a photo of something similar",
   "Your logo or artwork, if it's ready",
-  "When you need it — production takes 8 to 10 business days after proof approval",
+  "When you need it — production takes 6 to 8 business days after proof approval",
 ] as const;
 
 export default function ContactPageView() {

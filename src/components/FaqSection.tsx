@@ -68,7 +68,7 @@ const rightFaqItems: FaqItem[] = [
     number: "08",
     question: "How long does delivery take?",
     answer:
-      "Standard production takes 8 to 10 business days following proof approval. Free tracked courier delivery across Australia (Sydney, Melbourne, Brisbane, Perth, Adelaide, and regional postcodes) usually takes 2 to 5 business days.",
+      "Standard production takes 6 to 8 business days following proof approval. Free tracked courier delivery across Australia (Sydney, Melbourne, Brisbane, Perth, Adelaide, and regional postcodes) usually takes 2 to 5 business days.",
   },
   {
     id: 9,

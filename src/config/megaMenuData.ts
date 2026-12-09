@@ -70,7 +70,7 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/custom-folding-cartons",
         showAll: true,
         items: [
-          { label: "Tuck End Boxes", href: "/product/custom-tuck-end-boxes" },
+          { label: "Tuck End Boxes", href: "/product/custom-tuck-boxes" },
           { label: "Reverse Tuck End Boxes", href: "/product/custom-reverse-tuck-end-boxes" },
           { label: "Auto Lock Bottom Boxes", href: "/product/custom-auto-lock-bottom-boxes" },
           { label: "Tuck Top Auto Lock Boxes", href: "/product/custom-tuck-top-auto-lock-boxes" },
@@ -206,6 +206,64 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
     ],
     promo: null,
   },
+  boxByStyle: {
+    key: "boxByStyle",
+    label: "Box By Style",
+    href: "/custom-folding-cartons",
+    cols: [
+      {
+        title: "Tuck Styles",
+        short: "tuck styles",
+        href: "/custom-folding-cartons",
+        showAll: false,
+        items: [
+          { label: "Tuck End Boxes", href: "/product/custom-tuck-boxes" },
+          { label: "Reverse Tuck End Boxes", href: "/product/custom-reverse-tuck-end-boxes" },
+        ],
+      },
+      {
+        title: "Lock & Hang Styles",
+        short: "lock and hang styles",
+        href: "/custom-folding-cartons",
+        showAll: false,
+        items: [
+          { label: "Auto Lock Bottom Boxes", href: "/product/custom-auto-lock-bottom-boxes" },
+          { label: "Tuck Top Auto Lock Boxes", href: "/product/custom-tuck-top-auto-lock-boxes" },
+          { label: "Hang Tab Boxes", href: "/product/custom-hang-tab-boxes" },
+        ],
+      },
+    ],
+    promo: null,
+  },
+  support: {
+    key: "support",
+    label: "Support",
+    href: "/contact-us",
+    cols: [
+      {
+        title: "Help & Resources",
+        short: "help and resources",
+        href: "/artwork-guidelines",
+        showAll: false,
+        items: [
+          { label: "Artwork Guideline", href: "/artwork-guidelines" },
+          { label: "Order Process", href: "/how-it-works" },
+          { label: "FAQs", href: "/faq" },
+        ],
+      },
+      {
+        title: "Company",
+        short: "company",
+        href: "/about-us",
+        showAll: false,
+        items: [
+          { label: "Contact Us", href: "/contact-us" },
+          { label: "About Us", href: "/about-us" },
+        ],
+      },
+    ],
+    promo: null,
+  },
   resources: {
     key: "resources",
     label: "Resources",
@@ -281,6 +339,14 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
       cta: "Get templates",
       href: "/dieline-templates",
     },
+  },
+};
+
+export const headerMegaMenuData: Record<string, MegaMenuCategory> = {
+  ...megaMenuData,
+  shop: {
+    ...megaMenuData.shop,
+    cols: megaMenuData.shop.cols.filter((col) => col.title !== "Folding Cartons"),
   },
 };
 

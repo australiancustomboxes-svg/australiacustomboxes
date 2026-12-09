@@ -123,7 +123,7 @@ const benefitsData: BenefitItem[] = [
   {
     id: "fast-turnaround",
     title: "Fast Turnaround",
-    description: "Produced in 8–10 business days.",
+    description: "Produced in 6–8 business days.",
     icon: BenefitIcons.fast,
   },
   {

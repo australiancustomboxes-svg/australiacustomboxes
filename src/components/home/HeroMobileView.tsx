@@ -16,7 +16,7 @@ import { HeroMobileSlider } from "./HeroMobileSlider";
 const mobileFeatures = [
   { icon: Package, text: "From 50 units" },
   { icon: ShieldCheck, text: "No plates or setup fees" },
-  { icon: Zap, text: "8 to 10 day production" },
+  { icon: Zap, text: "6 to 8 day production" },
   { icon: MapPin, text: "Made in Australia" },
 ];
 

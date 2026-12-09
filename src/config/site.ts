@@ -15,8 +15,8 @@ export const siteConfig = {
     colors: brandColors,
   },
   contact: {
-    email: "info@australiancustomboxes.com.au",
-    phone: "+61 2 8000 0000",
+    email: "sales@australiancustomboxes.com.au",
+    phone: "+61 470 300 318",
     address: "Sydney, NSW, Australia",
   },
   links: {
