@@ -47,6 +47,7 @@ export async function generateStaticParams() {
     "returns",
     "shipping-policy",
     "shipping-delivery",
+    "login",
   ]);
   const menuSlugs = getAllMegaMenuSlugs();
   const categorySlugs = CATEGORY_CONTENT_LIST.flatMap((c) => [c.slug, ...c.aliases]);

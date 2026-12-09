@@ -70,13 +70,13 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/how-it-works" className="hover:text-[#F2B329] transition-colors">
-                    How It Works
+                  <Link href="/faq" className="hover:text-[#F2B329] transition-colors">
+                    FAQs
                   </Link>
                 </li>
                 <li>
-                  <Link href="/materials-and-sustainability" className="hover:text-[#F2B329] transition-colors">
-                    Materials
+                  <Link href="/reviews" className="hover:text-[#F2B329] transition-colors">
+                    Reviews
                   </Link>
                 </li>
                 <li>
@@ -87,10 +87,10 @@ export const Footer: React.FC = () => {
               </ul>
             </div>
 
-            {/* Col 2: PACKAGING */}
+            {/* Col 2: CUSTOM BOXES */}
             <div>
               <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-white/90 mb-4">
-                PACKAGING
+                CUSTOM BOXES
               </h3>
               <ul className="space-y-2.5 text-[13.5px] text-white/70 font-light">
                 <li>
@@ -109,18 +109,23 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/custom-food-boxes" className="hover:text-[#F2B329] transition-colors">
-                    Food Boxes
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/custom-retail-boxes" className="hover:text-[#F2B329] transition-colors">
-                    Retail Boxes
+                  <Link href="/custom-folding-cartons" className="hover:text-[#F2B329] transition-colors">
+                    Folding Cartons
                   </Link>
                 </li>
                 <li>
                   <Link href="/custom-gift-boxes" className="hover:text-[#F2B329] transition-colors">
                     Gift Boxes
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/custom-candle-boxes" className="hover:text-[#F2B329] transition-colors">
+                    Candle Boxes
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/custom-cosmetics-boxes" className="hover:text-[#F2B329] transition-colors">
+                    Cosmetics Boxes
                   </Link>
                 </li>
               </ul>
@@ -133,8 +138,8 @@ export const Footer: React.FC = () => {
               </h3>
               <ul className="space-y-2.5 text-[13.5px] text-white/70 font-light">
                 <li>
-                  <Link href="/industries" className="hover:text-[#F2B329] transition-colors">
-                    Industries We Serve
+                  <Link href="/dieline-templates" className="hover:text-[#F2B329] transition-colors">
+                    Free Dieline Template
                   </Link>
                 </li>
                 <li>
@@ -143,13 +148,13 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/faq" className="hover:text-[#F2B329] transition-colors">
-                    FAQs
+                  <Link href="/portfolio" className="hover:text-[#F2B329] transition-colors">
+                    Case Studies
                   </Link>
                 </li>
                 <li>
-                  <Link href="/testimonials" className="hover:text-[#F2B329] transition-colors">
-                    Testimonials
+                  <Link href="/blog" className="hover:text-[#F2B329] transition-colors">
+                    Blog
                   </Link>
                 </li>
                 <li>
