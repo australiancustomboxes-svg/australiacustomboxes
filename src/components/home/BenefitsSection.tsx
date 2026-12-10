@@ -116,14 +116,14 @@ const BenefitIcons = {
 const benefitsData: BenefitItem[] = [
   {
     id: "no-minimums",
-    title: "50-Unit Minimum",
-    description: "Start small from 50 units.",
+    title: "Low Minimums",
+    description: "Start from just 50 boxes.",
     icon: BenefitIcons.one,
   },
   {
     id: "fast-turnaround",
     title: "Fast Turnaround",
-    description: "Produced in 6–8 business days.",
+    description: "Produced in 6–8 business days after design approval.",
     icon: BenefitIcons.fast,
   },
   {
@@ -135,13 +135,13 @@ const benefitsData: BenefitItem[] = [
   {
     id: "premium-print-quality",
     title: "Premium Print Quality",
-    description: "Sharp, vibrant, consistent results.",
+    description: "Sharp, vibrant, colour-matched results.",
     icon: BenefitIcons.print,
   },
   {
     id: "eco-friendly-materials",
-    title: "Recyclable Materials",
-    description: "Recyclable paperboard, kraft & PFAS-free options.",
+    title: "Eco-Friendly Materials",
+    description: "Recyclable board, kraft stock and soy-based inks.",
     icon: BenefitIcons.leaf,
   },
 ];

@@ -12,6 +12,7 @@ export interface StepItem {
 
 interface HowItWorksSectionProps {
   compact?: boolean;
+  homepageCopy?: boolean;
 }
 
 const stepsData: StepItem[] = [
@@ -46,13 +47,47 @@ const stepsData: StepItem[] = [
   },
 ];
 
+const homepageStepsData: StepItem[] = [
+  {
+    step: 1,
+    title: "Brief",
+    description: "Tell us your product, size and quantity. Orders start from 50 boxes.",
+  },
+  {
+    step: 2,
+    title: "Design",
+    description:
+      "Upload your artwork or work with our packaging designers on a free dieline and 3D mockup.",
+  },
+  {
+    step: 3,
+    title: "Sample",
+    description:
+      "Want to check first? Order a printed sample to test board strength, fit and colour.",
+  },
+  {
+    step: 4,
+    title: "Production",
+    description:
+      "Made in Australia in 6–8 business days after you approve your final design.",
+  },
+  {
+    step: 5,
+    title: "Delivery",
+    description: "Free, tracked delivery to your door anywhere in Australia.",
+  },
+];
+
 export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({
   compact = false,
+  homepageCopy = false,
 }) => {
   const [activeStep, setActiveStep] = useState<number>(1);
   const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
 
-  const currentStep = stepsData.find((s) => s.step === activeStep) || stepsData[0];
+  const activeStepsData = homepageCopy ? homepageStepsData : stepsData;
+  const currentStep =
+    activeStepsData.find((s) => s.step === activeStep) || activeStepsData[0];
 
   const handleStepChange = (newStep: number) => {
     if (newStep === activeStep || newStep < 1 || newStep > 5) return;
@@ -175,7 +210,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({
               role="tablist"
               aria-label="How it works steps"
             >
-              {stepsData.map((s) => {
+              {activeStepsData.map((s) => {
                 const isActive = s.step === activeStep;
 
                 return (

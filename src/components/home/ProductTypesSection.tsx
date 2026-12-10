@@ -73,7 +73,7 @@ export const productTypesData: ProductTypeItem[] = [
     image: "/images/products/cookie-box.webp",
     moq: "From 50 boxes",
     leadTime: "6–8 business days",
-    title: "Custom Cookie Box",
+    title: "Custom Cookie Boxes",
     description: "Food-grade paperboard boxes that keep cookies fresh, whole and gift-ready.",
     tags: ["Food-Grade Board", "Window Option", "Custom Inserts"],
     footerNote: "Free 3D mockup",
@@ -121,7 +121,7 @@ export const productTypesData: ProductTypeItem[] = [
     image: "/images/products/lipstick-box.webp",
     moq: "From 50 boxes",
     leadTime: "6–8 business days",
-    title: "Custom Lipstick Box",
+    title: "Custom Lipstick Boxes",
     description: "Slim tuck-end cartons sized to hold a single lipstick tube.",
     tags: ["Foil Stamping", "Spot UV", "Ingredient Panel"],
     footerNote: "Free 3D mockup",
@@ -129,16 +129,16 @@ export const productTypesData: ProductTypeItem[] = [
   },
   {
     id: "display-boxes-lipbalm",
-    badge: "Best for Retail Shops",
+    badge: "Best for Luxury",
     image: "/images/products/lipbalm-display-box.webp",
     imageFit: "cover",
     moq: "From 50 boxes",
     leadTime: "6–8 business days",
-    title: "Display Boxes",
-    description: "Counter-ready boxes that show your product at checkout.",
-    tags: ["Counter Display", "Gable", "Hang Tab"],
+    title: "Custom Rigid Boxes",
+    description: "Wrapped greyboard boxes for jewellery, watches and luxury gift sets.",
+    tags: ["Magnetic Lid", "Drawer Style", "Foil Stamping"],
     footerNote: "Free 3D mockup",
-    href: "/product/custom-display-boxes",
+    href: "/custom-rigid-boxes",
   },
   {
     id: "paper-bags",
@@ -204,7 +204,7 @@ export const ProductTypesSection: React.FC = () => {
               fontFamily: "var(--font-figtree), 'Figtree', sans-serif",
             }}
           >
-            Choose a box style built for your product. We size it to the millimetre, print it with your logo and deliver it free Australia-wide. Styles start from 50 units, come with a free 3D mockup and are produced in 6–8 business days after you approve your design.
+            Choose a box style built for your product. We size it to the millimetre, print it with your logo and deliver it free Australia-wide. Every style starts from 50 boxes, comes with a free 3D mockup and is produced in 6–8 business days after you approve your design.
           </p>
         </div>
 

@@ -86,39 +86,131 @@ const rightFaqItems: FaqItem[] = [
   },
 ];
 
+const homepageFaqItems: FaqItem[] = [
+  {
+    id: 1,
+    number: "01",
+    question: "Is there a minimum order quantity?",
+    answer:
+      "Yes, our minimum is 50 boxes per design on every style. That's low enough to test a new product or size, and the price per box drops as your quantity grows. For example, custom mailer boxes start at $6.50 each for 50 and fall to $1.65 each at 1,000+.",
+  },
+  {
+    id: 2,
+    number: "02",
+    question: "How do I choose the right box size?",
+    answer:
+      "Measure your product's length, width and height at the widest points. Add 3–5 mm to each measurement, or 10–15 mm if you're using tissue, void fill or a foam insert. Send us these inside dimensions and we'll check them against Australia Post cubic weight so you don't pay to ship empty space.",
+  },
+  {
+    id: 3,
+    number: "03",
+    question: "Can I get custom boxes with my logo?",
+    answer:
+      "Yes. We print your logo and artwork in full colour CMYK, or Pantone for exact brand colours, on the outside, inside or both. You can add foil stamping, embossing, debossing, spot UV or soft touch.",
+  },
+  {
+    id: 4,
+    number: "04",
+    question: "Do you offer wholesale custom boxes?",
+    answer:
+      "Yes. We supply runs from 50 boxes up to tens of thousands, with tiered pricing that drops as volumes grow and scheduled deliveries across Australia. Your dieline and artwork stay on file, so reorders are fast and match your last run.",
+  },
+  {
+    id: 5,
+    number: "05",
+    question: "Can I order a sample?",
+    answer:
+      "Yes. Order a plain structural sample to test fit and board strength, or a printed sample with your artwork to check colour and finish. Samples are free; you only cover the postage.",
+  },
+  {
+    id: 6,
+    number: "06",
+    question: "What if I don't have artwork?",
+    answer:
+      "No problem. Our in-house designers will lay out your box, place your logo, set up the dieline and create a 3D mockup for free.",
+  },
+  {
+    id: 7,
+    number: "07",
+    question: "Will I see a proof before printing?",
+    answer:
+      "Yes. You'll get a 2D dieline proof and a 3D mockup of your box. Nothing is printed or die-cut until you approve it.",
+  },
+  {
+    id: 8,
+    number: "08",
+    question: "How long does production take?",
+    answer:
+      "Your boxes are produced in 6–8 business days after you approve the final design. Your quote confirms the date. For October to December launches, approve your proof early, as peak season books up fast.",
+  },
+  {
+    id: 9,
+    number: "09",
+    question: "How long does delivery take?",
+    answer:
+      "Shipping is free Australia-wide by tracked courier. After production, metro orders in Sydney, Melbourne, Brisbane, Perth and Adelaide usually arrive within 2–5 business days. Regional areas and WA can take a little longer.",
+  },
+  {
+    id: 10,
+    number: "10",
+    question: "What box materials can I choose?",
+    answer:
+      "Corrugated cardboard (E-flute or B-flute) for mailer and shipping boxes, 250–400 gsm SBS or kraft paperboard for folding cartons and food boxes, and 1.5–3 mm rigid greyboard for luxury gift boxes.",
+  },
+  {
+    id: 11,
+    number: "11",
+    question: "What affects the price of custom packaging boxes?",
+    answer:
+      "Quantity has the biggest effect. Box style, size, board type, print coverage (outside only or inside and outside), finishes, inserts and windows also change the price. Every quote includes GST and free shipping.",
+  },
+  {
+    id: 12,
+    number: "12",
+    question: "Do you offer eco-friendly materials?",
+    answer:
+      "Yes. We use recyclable corrugated board, natural kraft and paperboard, soy-based inks and plastic-free inserts. FSC-certified board is available on request. Unlaminated boxes are the easiest to recycle in kerbside bins.",
+  },
+  {
+    id: 13,
+    number: "13",
+    question: "Are your boxes made in Australia?",
+    answer:
+      "Yes. Our boxes are made in Australia and shipped free to every state and territory.",
+  },
+];
+
 interface FaqSectionProps {
   compact?: boolean;
   customFaqs?: { question: string; answer: string }[];
+  homepageCopy?: boolean;
 }
 
-export const FaqSection: React.FC<FaqSectionProps> = ({ compact = false, customFaqs }) => {
+export const FaqSection: React.FC<FaqSectionProps> = ({
+  compact = false,
+  customFaqs,
+  homepageCopy = false,
+}) => {
   // Item 1 is open by default as shown in the Figma design
   const [openIds, setOpenIds] = useState<number[]>([1]);
 
-  const activeLeftItems: FaqItem[] = customFaqs && customFaqs.length > 0
-    ? customFaqs
-        .slice(0, Math.ceil(customFaqs.length / 2))
-        .map((q, idx) => ({
+  const hasCustomFaqs = Boolean(customFaqs?.length);
+  const activeFaqItems: FaqItem[] = homepageCopy
+    ? homepageFaqItems
+    : customFaqs && customFaqs.length > 0
+      ? customFaqs.map((faq, idx) => ({
           id: idx + 1,
           number: String(idx + 1).padStart(2, "0"),
-          question: q.question,
-          answer: q.answer,
+          question: faq.question,
+          answer: faq.answer,
         }))
-    : leftFaqItems;
-
-  const activeRightItems: FaqItem[] = customFaqs && customFaqs.length > 0
-    ? customFaqs
-        .slice(Math.ceil(customFaqs.length / 2))
-        .map((q, idx) => {
-          const num = Math.ceil(customFaqs.length / 2) + idx + 1;
-          return {
-            id: num,
-            number: String(num).padStart(2, "0"),
-            question: q.question,
-            answer: q.answer,
-          };
-        })
-    : rightFaqItems;
+      : [...leftFaqItems, ...rightFaqItems];
+  const splitIndex =
+    homepageCopy || hasCustomFaqs
+      ? Math.ceil(activeFaqItems.length / 2)
+      : leftFaqItems.length;
+  const activeLeftItems = activeFaqItems.slice(0, splitIndex);
+  const activeRightItems = activeFaqItems.slice(splitIndex);
 
   const toggleItem = (id: number) => {
     setOpenIds((prev) =>

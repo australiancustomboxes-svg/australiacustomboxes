@@ -10,7 +10,7 @@ interface TopNotificationBarProps {
 }
 
 export const TopNotificationBar: React.FC<TopNotificationBarProps> = ({
-  message = "Free Shipping Across Australia & Fast Turnaround Times",
+  message = "Free Shipping Across Australia · Low Minimums From 50 Boxes · 6–8 Day Turnaround · Friendly Customer Support · Easy Online Payment",
   phone = siteConfig.contact.phone,
   email = siteConfig.contact.email,
 }) => {

@@ -24,7 +24,7 @@ const valueProps: ValuePropItem[] = [
   {
     num: "01",
     title: "Low Minimum Quantity",
-    description: "Order from 50 units, with lower unit pricing at scale.",
+    description: "Start from 50 boxes and scale up when you're ready.",
     icon: (
       <svg
         width="22"
@@ -100,7 +100,7 @@ const valueProps: ValuePropItem[] = [
   {
     num: "09",
     title: "Made in Australia",
-    description: "Local production, shipped Australia-wide.",
+    description: "Local production, shipped free Australia-wide.",
     icon: (
       <Timer className="w-[22px] h-[22px] text-[#F2B329]" strokeWidth={1.6} />
     ),
@@ -121,15 +121,15 @@ const valueProps: ValuePropItem[] = [
 const stats = [
   {
     number: "50",
-    label: "Unit minimum on every style",
+    label: "Box minimum on every style",
   },
   {
     number: "2019",
     label: "Making boxes for Aussie brands since",
   },
   {
-    number: "8–10",
-    label: "Business days production turnaround",
+    number: "6–8",
+    label: "Business days after design approval",
   },
   {
     number: "$0",
@@ -217,10 +217,10 @@ export const WhyACBSection: React.FC = () => {
                   "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
               }}
             >
-              We&apos;ve been making custom packaging boxes with logo printing
-              for Australian businesses since 2019. Startups get the flexibility
-              of low 50-unit minimums. Growing brands get the same print quality on
-              every reorder, with unit prices that drop as volumes grow.
+              We&apos;ve made custom packaging boxes with logo printing for
+              Australian businesses since 2019. Start small with a 50-box
+              minimum, then reorder with the same print quality and lower unit
+              prices as your volumes grow.
             </p>
 
             {/* Horizontal Divider Line above Stats */}

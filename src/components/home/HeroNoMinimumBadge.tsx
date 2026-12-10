@@ -20,7 +20,7 @@ export const HeroNoMinimumBadge: React.FC<{ className?: string }> = ({
       style={{
         boxShadow: "0 14px 28px rgba(4, 31, 73, 0.45)",
       }}
-      aria-label="50 Units Minimum Packaging Guarantee"
+      aria-label="50 Boxes Minimum Packaging Guarantee"
     >
       {/* 1. Perimeter Text via Symmetrical Top and Bottom Arcs */}
       <svg
@@ -97,7 +97,7 @@ export const HeroNoMinimumBadge: React.FC<{ className?: string }> = ({
               fontWeight: 800,
             }}
           >
-            units
+            boxes
           </span>
         </div>
 

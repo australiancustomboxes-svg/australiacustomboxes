@@ -110,6 +110,91 @@
   }
 }
 
+/* Reduce outer section whitespace across routes without resizing section content. */
+@media (max-width: 1023px) {
+  main section:is(
+      [class*="py-10"],
+      [class*="py-12"],
+      [class*="py-14"],
+      [class*="py-16"],
+      [class*="py-20"],
+      [class*="py-24"]
+    ),
+  main section .site-container:is(
+      [class*="py-10"],
+      [class*="py-12"],
+      [class*="py-14"],
+      [class*="py-16"],
+      [class*="py-20"],
+      [class*="py-24"]
+    ) {
+    padding-block: clamp(1.5rem, 4vw, 2rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  main section:is(
+      [class*="py-10"],
+      [class*="py-12"],
+      [class*="py-14"],
+      [class*="py-16"],
+      [class*="py-20"],
+      [class*="py-24"]
+    ):not([class~="lg:py-6"]):not([class~="lg:py-8"]),
+  main section .site-container:is(
+      [class*="py-10"],
+      [class*="py-12"],
+      [class*="py-14"],
+      [class*="py-16"],
+      [class*="py-20"],
+      [class*="py-24"]
+    ):not([class~="lg:py-6"]):not([class~="lg:py-8"]) {
+    padding-block: 2.5rem;
+  }
+}
+
+main section:is(
+    [class*="pt-8"],
+    [class*="pt-10"],
+    [class*="pt-12"],
+    [class*="pt-14"],
+    [class*="pt-16"],
+    [class*="pt-20"],
+    [class*="pt-24"]
+  ),
+main section .site-container:is(
+    [class*="pt-8"],
+    [class*="pt-10"],
+    [class*="pt-12"],
+    [class*="pt-14"],
+    [class*="pt-16"],
+    [class*="pt-20"],
+    [class*="pt-24"]
+  ) {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+main section:is(
+    [class*="pb-8"],
+    [class*="pb-10"],
+    [class*="pb-12"],
+    [class*="pb-14"],
+    [class*="pb-16"],
+    [class*="pb-20"],
+    [class*="pb-24"]
+  ),
+main section .site-container:is(
+    [class*="pb-8"],
+    [class*="pb-10"],
+    [class*="pb-12"],
+    [class*="pb-14"],
+    [class*="pb-16"],
+    [class*="pb-20"],
+    [class*="pb-24"]
+  ) {
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
 html,
 body {
   overflow-x: hidden;

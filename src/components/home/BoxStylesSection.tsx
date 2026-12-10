@@ -13,7 +13,7 @@ export const boxStylesList: BoxStyleTab[] = [
   { id: "01", num: "01", title: "Two-Piece Box Style" },
   { id: "02", num: "02", title: "Gable Box Style" },
   { id: "03", num: "03", title: "Tuck Top Box Style" },
-  { id: "04", num: "04", title: "6 Corners Box Styles" },
+  { id: "04", num: "04", title: "6 Corner Box Style" },
   { id: "05", num: "05", title: "Mailer Box Style" },
   { id: "06", num: "06", title: "Auto Lock Box Style" },
   { id: "07", num: "07", title: "Hang Tab Box Style" },

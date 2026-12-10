@@ -54,10 +54,11 @@ export const BetterPackagingSection: React.FC = () => {
             </span>
           </h2>
           <p className="mx-auto mt-3 max-w-[740px] text-[12.5px] sm:text-[13.5px] lg:text-[14px] leading-[1.6] text-white/85 font-light">
-            Good packaging shouldn&apos;t cost the planet. Our custom cardboard boxes are made in
-            Australia from recyclable corrugated cardboard, natural kraft and paperboard, printed
-            with soy-based inks, so your boxes look premium and still go in the kerbside recycling
-            bin.
+            Good packaging shouldn&apos;t cost the planet. Our custom cardboard
+            boxes are made in Australia from recyclable corrugated board,
+            natural kraft and paperboard, printed with soy-based inks. Choose
+            unlaminated board and your boxes can go straight into the kerbside
+            recycling bin.
           </p>
         </div>
       </div>

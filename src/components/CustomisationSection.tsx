@@ -22,35 +22,35 @@ export interface FinishCard {
 const features: CustomisationFeature[] = [
   {
     id: 1,
-    label: "Custom print on paperboard (inside & outside)",
+    label: "Custom print on paperboard, inside and outside",
     pinX: 56.7,
     pinY: 21.2,
     tooltip: "Full-colour custom print inside the lid with your brand message",
   },
   {
     id: 2,
-    label: "Tuck-in / hinged lid (multiple styles)",
+    label: "Tuck-in or hinged lid, in multiple styles",
     pinX: 67.1,
     pinY: 9.5,
     tooltip: "Hinged presentation lid with secure front tuck closure",
   },
   {
     id: 3,
-    label: "Flexible structure & size (fits your product)",
+    label: "Flexible structure and size to fit your product",
     pinX: 51.7,
     pinY: 67.2,
     tooltip: "Custom sized tissue wraps, stickers, and structural fit",
   },
   {
     id: 4,
-    label: "Personalized inserts (thank-you card, info card, etc.)",
+    label: "Personalised inserts such as thank-you and info cards",
     pinX: 25.3,
     pinY: 77.3,
     tooltip: "Branded satin ribbons, custom inserts, and presentation cards",
   },
   {
     id: 5,
-    label: "High-quality paperboard material (sturdy & recyclable)",
+    label: "High-quality paperboard that is sturdy and recyclable",
     pinX: 72.6,
     pinY: 56.9,
     tooltip: "Premium rigid paperboard walls — strong, durable, and recyclable",
@@ -82,7 +82,7 @@ const finishCards: FinishCard[] = [
   {
     id: "soft-touch",
     title: "Soft Touch Coating",
-    caption: "HIDDEN MAGNET, CLEAN",
+    caption: "VELVET MATTE FEEL",
     image: "/images/customisation/soft-touch.webp?v=3",
     alt: "GiftAura luxury magnetic closure box with velvet matte soft touch coating",
   },
@@ -95,7 +95,7 @@ const specifications = [
   },
   {
     label: "PRINTING",
-    value: "Outside, inside or both · full colour CMYK",
+    value: "Outside, inside or both, full colour CMYK or Pantone",
   },
   {
     label: "FINISHES",
@@ -213,14 +213,14 @@ export const CustomisationSection: React.FC = () => {
                 fontWeight: 300,
               }}
             >
-              Make Your Paperboard
+              Make your paperboard
               <br />
-              Boxes{" "}
+              boxes{" "}
               <span
                 className="italic text-[#986400]"
                 style={{ fontWeight: 300 }}
               >
-                uniquely Yours.
+                uniquely yours.
               </span>
             </h2>
 
@@ -232,9 +232,9 @@ export const CustomisationSection: React.FC = () => {
                 fontWeight: 350,
               }}
             >
-              Tap the numbers to explore a finished presentation box. Then build
-              your own custom printed packaging boxes from the same options, in
-              any size, with your logo inside, outside or both.
+              Tap the numbers to explore a finished presentation box. Then
+              build your own custom printed boxes from the same options, in any
+              size, with your logo inside, outside or both.
             </p>
 
             {/* Horizontal Divider */}

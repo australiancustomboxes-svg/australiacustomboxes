@@ -274,8 +274,19 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                 fontFamily: "var(--font-figtree), 'Figtree', sans-serif",
               }}
             >
-              Share a few details. Rough numbers are fine. We&apos;ll come back
-              with pricing, a material recommendation and your free 3D mockup.
+              {isHomepage ? (
+                <>
+                  Share a few details. Rough numbers are fine. We&apos;ll reply
+                  with pricing, a material recommendation and your free 3D
+                  mockup within one business day.
+                </>
+              ) : (
+                <>
+                  Share a few details. Rough numbers are fine. We&apos;ll come
+                  back with pricing, a material recommendation and your free 3D
+                  mockup.
+                </>
+              )}
             </p>
 
             {/* Numbered Steps: 01, 02, 03 (Stacked vertically as in Figma) */}
@@ -858,7 +869,11 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                   } flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}
                 >
                   <div className="text-[11px] text-[#082E63]/65 font-medium leading-tight">
-                    <p>We reply within 2 working hours. No obligation, no spam.</p>
+                    <p>
+                      {isHomepage
+                        ? "We reply within one business day. No obligation, no spam."
+                        : "We reply within 2 working hours. No obligation, no spam."}
+                    </p>
                   </div>
 
                   <button

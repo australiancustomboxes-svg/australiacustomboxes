@@ -16,7 +16,7 @@ const mobileSliderProducts: MobileProductItem[] = [
     id: "mob-1",
     name: "Custom Bakery Box Packaging",
     category: "Bakery Boxes",
-    badge: "FROM 50 UNITS",
+    badge: "FROM 50 BOXES",
     image: "/images/slider/bakery-box.webp",
   },
   {
@@ -198,7 +198,7 @@ export const HeroMobileSlider: React.FC = () => {
                 {currentProduct.name}
               </h3>
               <span className="shrink-0 text-[8.5px] sm:text-[9px] font-bold text-[#F2B329] bg-[#F2B329]/15 px-1.5 py-0.5 rounded-[3px] border border-[#F2B329]/40 tracking-wide">
-                From 50 units
+                From 50 boxes
               </span>
             </div>
             <p className="text-[10px] text-[#C5D0E8] mt-0.5 font-normal truncate">

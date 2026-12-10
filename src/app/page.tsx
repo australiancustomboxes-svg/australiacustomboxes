@@ -66,10 +66,10 @@ export default function Home() {
       <CustomisationSection />
 
       {/* 12. How It Works Section: "From idea to doorstep in five simple steps." */}
-      <HowItWorksSection />
+      <HowItWorksSection homepageCopy />
 
       {/* 13. FAQ Section: "Questions, answered." */}
-      <FaqSection />
+      <FaqSection homepageCopy />
 
       {/* 14. Customer Reviews Section: "What customers say" */}
       <CustomerReviewsSection />
@@ -78,7 +78,7 @@ export default function Home() {
       <BlogResourcesSection />
 
       {/* 16. Brand Builder CTA Section: "Let's build packaging that builds your brand." */}
-      <BrandBuilderCtaSection compact />
+      <BrandBuilderCtaSection compact homepageCopy />
     </>
   );
 }

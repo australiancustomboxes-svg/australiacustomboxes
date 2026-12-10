@@ -14,17 +14,17 @@ import {
 import { HeroMobileSlider } from "./HeroMobileSlider";
 
 const mobileFeatures = [
-  { icon: Package, text: "From 50 units" },
+  { icon: Package, text: "From 50 boxes" },
   { icon: ShieldCheck, text: "No plates or setup fees" },
-  { icon: Zap, text: "6 to 8 day production" },
+  { icon: Zap, text: "6–8 day production" },
   { icon: MapPin, text: "Made in Australia" },
 ];
 
 const mobileTrustChecks = [
-  "50-unit minimum",
-  "Fast turnaround",
+  "Low minimums from 50 boxes",
+  "6–8 day turnaround",
   "Free design support",
-  "Free shipping",
+  "Free shipping Australia-wide",
   "Premium printing",
   "Custom sizes & styles",
 ];
@@ -95,8 +95,9 @@ export const HeroMobileView: React.FC = () => {
             fontWeight: 400,
           }}
         >
-          Mailer boxes, shipping cartons, folding cartons and rigid gift boxes
-          printed with your artwork.
+          Custom printed packaging boxes in corrugated, kraft, paperboard and
+          rigid board. Mailer boxes, food and bakery boxes, retail cartons and
+          luxury gift boxes, printed with your logo and made in Australia.
         </p>
       </div>
 

@@ -24,19 +24,19 @@ export const industriesData: IndustryCardItem[] = [
   },
   {
     id: "food-beverage-2",
-    tag: "GOURMET SNACKS · DRINKS",
-    title: "Food & Beverage",
+    tag: "MACARONS · CHOCOLATES",
+    title: "Desserts & Confectionery",
     description:
-      "Food-safe custom product boxes that stay strong on the shelf and in the delivery bag.",
+      "Printed boxes with inserts that hold macarons, truffles and sweets in neat rows.",
     image: "/images/industries/ind-slide-2.webp",
     alt: "Custom Macaron Packaging Box",
   },
   {
     id: "food-beverage-3",
-    tag: "GOURMET SNACKS · DRINKS",
-    title: "Food & Beverage",
+    tag: "ONLINE STORES · SUBSCRIPTIONS",
+    title: "E-commerce & Subscriptions",
     description:
-      "Food-safe custom product boxes that stay strong on the shelf and in the delivery bag.",
+      "Branded mailer boxes sized to cut Australia Post cubic weight and open like a gift.",
     image: "/images/industries/ind-slide-3.webp",
     alt: "Custom Mailer Packaging Box",
   },

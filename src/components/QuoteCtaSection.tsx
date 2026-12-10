@@ -49,8 +49,8 @@ export const QuoteCtaSection: React.FC = () => {
               fontWeight: 350,
             }}
           >
-            Tell us what you&apos;re packing. We&apos;ll design it free, show you a 3D mockup,
-            and send a real sample if you&apos;d like one.
+            Tell us what you&apos;re packing. We&apos;ll design it free, show you
+            a 3D mockup and send a printed sample if you&apos;d like one.
           </p>
 
           {/* Buttons row */}
