@@ -102,7 +102,7 @@ export default function CategoryCustomSignatureSection() {
             {/* CTA Button: Create My Packaging */}
             <div>
               <Link
-                href="/get-a-quote"
+                href="#get-a-quote"
                 className="group inline-flex items-center gap-3 bg-[#F2B329] hover:bg-[#e0a424] text-[#041F49] font-bold text-[13px] sm:text-[13.5px] pl-5 pr-1.5 py-1.5 rounded-full shadow-[0_12px_28px_-6px_rgba(242,179,41,0.45)] transition-all duration-200 active:scale-95"
               >
                 <span>Create My Packaging</span>

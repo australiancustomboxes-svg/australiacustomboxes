@@ -760,14 +760,14 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
     slug: "reviews",
     aliases: ["testimonials"],
     breadcrumbLabel: "Customer Reviews",
-    badgeLabel: "Verified Customer Feedback",
+    badgeLabel: "Customer Feedback",
     metaTitle: "Customer Reviews | Australian Custom Boxes Melbourne",
     metaDescription:
-      "Read reviews from Australian businesses using our custom printed boxes, or leave your own. Every review is from a real, verified customer order.",
+      "Read feedback from Australian businesses using custom printed boxes, or share your own experience.",
     canonicalUrl: "https://australiancustomboxes.com.au/reviews/",
     h1: "What Our Customers Say",
     atAGlance: [
-      "This page shows reviews from real Australian Custom Boxes customers, published as written. We don't pay for reviews, edit their meaning or hide negative ones.",
+      "Read customer feedback from skincare, candle, bakery, e-commerce, fragrance and nutrition brands.",
     ],
     sidebarLinksTitle: "Helpful Guides",
     sidebarLinks: INFO_SIDEBAR_LINKS,
@@ -777,7 +777,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
         heading: "Reviews From Australian Businesses",
         paragraphs: [
           "Since 2019 we've made packaging for cafes, bakeries, retail shops, online brands and corporate teams across Australia.",
-          "Verified written reviews from our recent online orders are being published here shortly — we only publish genuine, verified feedback from completed customer orders and never display placeholder reviews.",
+          "The reviews below share feedback from brands across skincare, candles, bakery, e-commerce, fragrance and nutrition.",
         ],
       },
       {

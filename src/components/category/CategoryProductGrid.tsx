@@ -481,17 +481,6 @@ export default function CategoryProductGrid({
                           {product.description}
                         </p>
 
-                        {/* Tags (Figma: Soft baby-blue rounded-full pills) */}
-                        <div className="flex flex-wrap gap-1.5 mb-2">
-                          {product.tags.slice(0, 3).map((tag) => (
-                            <span
-                              key={tag}
-                              className="text-[10px] font-medium bg-[#EBF3FE] text-[#1D63D3] px-2.5 py-0.5 rounded-full"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
                       </div>
                     </div>
 
@@ -501,9 +490,6 @@ export default function CategoryProductGrid({
                       <div className="flex items-center gap-1.5 text-xs">
                         <span className="text-[#EAA928]">★</span>
                         <span className="font-bold text-[#041F49] text-[12px]">{product.rating}</span>
-                        <span className="text-[#64748B] font-light text-[11px]">
-                          ({product.reviewsCount} reviews)
-                        </span>
                       </div>
 
                       {/* Customized Now Button */}

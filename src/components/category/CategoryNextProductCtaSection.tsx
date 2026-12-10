@@ -44,7 +44,7 @@ export default function CategoryNextProductCtaSection({
             <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
               {/* Primary Navy Pill Button with Gold Arrow Circle */}
               <Link
-                href="/get-a-quote"
+                href="#get-a-quote"
                 className="group inline-flex items-center gap-3 bg-[#041F49] hover:bg-[#072559] text-white font-bold text-[13px] sm:text-[13.5px] pl-6 pr-1.5 py-1.5 rounded-full shadow-md transition-all active:scale-95"
               >
                 <span>Get a Custom Quote</span>

@@ -369,7 +369,7 @@ export default function CategoryEditorialGuideSection({
             </div>
 
             <Link
-              href="/get-a-quote"
+              href="#get-a-quote"
               className="group inline-flex items-center gap-1.5 text-[13px] font-bold text-[#041F49] underline decoration-2 underline-offset-4 transition-colors hover:text-[#B18D46] hover:decoration-[#B18D46]"
             >
               <span>Request a free dieline &amp; sample</span>

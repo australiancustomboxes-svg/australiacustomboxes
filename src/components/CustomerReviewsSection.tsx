@@ -1,75 +1,79 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowUpRight, Quote } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Quote } from "lucide-react";
 
 export interface ReviewItem {
   id: number;
   rating: number;
   text: string;
   author: string;
-  source: string;
-  city?: string;
+  industry: string;
 }
 
 const reviewsData: ReviewItem[] = [
   {
     id: 1,
     rating: 5,
-    text: "Your customer's own words go here: what they ordered, how it arrived and how the boxes looked. Your customer's own words go here: what they ordered, how it arrived and how the boxes looked.",
-    author: "[Customer name]",
-    source: "Google",
-    city: "Melbourne, VIC",
+    text: "Really happy with how our boxes turned out. The print quality was excellent, and the finish looked even better than we expected. The team was also helpful throughout the process.",
+    author: "EverGlow Skincare",
+    industry: "Skincare brand",
   },
   {
     id: 2,
     rating: 5,
-    text: "Your customer's own words go here: what they ordered, how it arrived and how the boxes looked. Your customer's own words go here: what they ordered, how it arrived and how the boxes looked.",
-    author: "[Customer name]",
-    source: "Google",
-    city: "Sydney, NSW",
+    text: "We needed our candle boxes in a fairly tight timeframe, and everything arrived when promised. The boxes are sturdy, the colours look great, and communication was easy from start to finish.",
+    author: "Willow & Wick",
+    industry: "Candle brand",
   },
   {
     id: 3,
     rating: 5,
-    text: "Your customer's own words go here: what they ordered, how it arrived and how the boxes looked. Your customer's own words go here: what they ordered, how it arrived and how the boxes looked.",
-    author: "[Customer name]",
-    source: "Google",
-    city: "Brisbane, QLD",
+    text: "This was our first time ordering custom packaging, so we had quite a few questions. The team guided us through the sizing and design, and the final boxes came out exactly how we wanted.",
+    author: "The Daily Crumb",
+    industry: "Bakery",
   },
-];
-
-const brandLogos: {
-  name: string;
-  src: string;
-  width: number;
-  height: number;
-  className: string;
-  wordmark?: string;
-  wordmarkClassName?: string;
-}[] = [
-  { name: "CVS Pharmacy", src: "/images/brand-logos/cvs.svg", width: 181, height: 24, className: "w-[76px] h-5" },
-  { name: "Coca-Cola", src: "/images/brand-logos/coca-cola.svg", width: 24, height: 24, className: "w-7 h-7" },
-  { name: "Starbucks", src: "/images/brand-logos/starbucks.svg", width: 24, height: 24, className: "w-6 h-6" },
-  { name: "Visa", src: "/images/brand-logos/visa.svg", width: 24, height: 24, className: "w-7 h-6" },
-  { name: "DoorDash", src: "/images/brand-logos/doordash.svg", width: 24, height: 24, className: "w-5 h-5", wordmark: "DOORDASH", wordmarkClassName: "text-[10px] font-bold text-[#FF3008]" },
-  { name: "Mastercard", src: "/images/brand-logos/mastercard.svg", width: 24, height: 24, className: "w-7 h-6" },
-  { name: "Uber", src: "/images/brand-logos/uber.svg", width: 927, height: 322, className: "w-[48px] h-5" },
-  { name: "Capital One", src: "/images/brand-logos/capital-one.svg", width: 418, height: 150, className: "w-[66px] h-6" },
-  { name: "Microsoft", src: "/images/brand-logos/microsoft.svg", width: 256, height: 256, className: "w-3.5 h-3.5", wordmark: "Microsoft", wordmarkClassName: "text-[12px] font-semibold text-[#5E5E5E]" },
-  { name: "Netflix", src: "/images/brand-logos/netflix.svg", width: 551, height: 1000, className: "w-3.5 h-6", wordmark: "NETFLIX", wordmarkClassName: "text-[11px] font-black tracking-wide text-[#E50914]" },
-  { name: "Amazon", src: "/images/brand-logos/amazon.svg", width: 603, height: 182, className: "w-[54px] h-5" },
+  {
+    id: 4,
+    rating: 5,
+    text: "We've been looking for packaging that makes our orders feel a little more special. The quality is solid, the printing is sharp, and our customers love the unboxing experience. Will definitely consider them again.",
+    author: "Coastal Collective",
+    industry: "E-commerce",
+  },
+  {
+    id: 5,
+    rating: 5,
+    text: "The attention to detail was impressive. We requested a few changes to the artwork, and the team handled them without any hassle. The finished packaging has a really premium feel.",
+    author: "Maison Belle Fragrance",
+    industry: "Fragrance brand",
+  },
+  {
+    id: 6,
+    rating: 5,
+    text: "Good quality boxes and a smooth ordering experience. Pricing was reasonable, updates were consistent, and the delivery timeframe worked well for our launch. Overall, a great experience.",
+    author: "PureForm Nutrition",
+    industry: "Nutrition brand",
+  },
 ];
 
 interface CustomerReviewsSectionProps {
   compact?: boolean;
+  showViewAll?: boolean;
 }
 
 export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
   compact = false,
+  showViewAll = true,
 }) => {
+  const [reviewPage, setReviewPage] = useState(0);
+  const reviewsPerPage = 3;
+  const pageCount = Math.ceil(reviewsData.length / reviewsPerPage);
+  const visibleReviews = reviewsData.slice(
+    reviewPage * reviewsPerPage,
+    (reviewPage + 1) * reviewsPerPage
+  );
+
   return (
     <section
       id="reviews"
@@ -81,7 +85,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
       {/* Outer Container aligned with site-container */}
       <div className="site-container">
         {/* ════════════════════════════════════════════════════════════════
-            TOP ROW: Section Heading & Trust Badges (Google + Trustpilot)
+            TOP ROW: Section Heading & View All Link
            ════════════════════════════════════════════════════════════════ */}
         <div
           className={`flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 ${
@@ -103,88 +107,58 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                 className="text-[#64748B] text-[13px] sm:text-[14px] font-normal leading-relaxed"
                 style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
               >
-                Real reviews from real orders, each linked to its source.
+                Feedback from customers across a range of industries.
               </p>
             </div>
           </div>
 
-          {/* Right: Google Rating + Trustpilot Rating + View All Button */}
+          {/* Right: Slider Controls & View All Button */}
           <div className="flex flex-wrap items-center justify-between sm:justify-start gap-3.5 sm:gap-6 w-full lg:w-auto pt-1 lg:pt-0">
-            {/* Badges Group */}
-            <div className="flex items-center gap-3.5 sm:gap-6">
-              <Image
-                src="/images/reviews/google-reviews.png"
-                alt="Google Reviews"
-                width={3840}
-                height={2160}
-                className="h-[58px] w-[104px] sm:h-[63px] sm:w-[112px] object-contain"
-              />
-
-              {/* Vertical Separator */}
-              <div className="w-px h-7 sm:h-8 bg-gray-200" aria-hidden="true" />
-
-              <Image
-                src="/images/reviews/trustpilot-reviews.png"
-                alt="Trustpilot reviews"
-                width={1361}
-                height={633}
-                className="h-[43px] w-[92px] sm:h-[47px] sm:w-[100px] object-contain"
-              />
-            </div>
-
-            {/* "View All" Button */}
-            <Link
-              href="/reviews"
-              className="group inline-flex items-center gap-1.5 sm:gap-2 bg-[#F2B329] hover:bg-[#e2a420] text-[#041F49] font-semibold text-[12.5px] sm:text-[13px] px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm transition-all duration-200 active:scale-95 ml-auto sm:ml-2"
-              style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
-            >
-              <span>View All</span>
-              <span className="w-4.5 h-4.5 sm:w-5 sm:h-5 rounded-full bg-[#041F49] text-[#F2B329] flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3 stroke-[2.5]" />
-              </span>
-            </Link>
-          </div>
-        </div>
-
-        {/* ════════════════════════════════════════════════════════════════
-            MIDDLE ROW: Client / Brand Logos Bar
-           ════════════════════════════════════════════════════════════════ */}
-        <div
-          className={`${
-            compact ? "py-4 sm:py-5" : "py-6 sm:py-9"
-          } overflow-x-auto scrollbar-none [scrollbar-width:none] [-ms-overflow-style:none]`}
-        >
-          <div
-            aria-label="Brands featured in customer reviews"
-            className="flex items-center justify-between gap-6 sm:gap-8 min-w-[760px] opacity-80 hover:opacity-100 transition-opacity px-1"
-          >
-            {brandLogos.map((logo) => (
-              <div
-                key={logo.name}
-                role="img"
-                aria-label={logo.name}
-                className="flex shrink-0 items-center gap-1"
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setReviewPage((page) => Math.max(0, page - 1))}
+                disabled={reviewPage === 0}
+                aria-label="Previous reviews"
+                className="w-9 h-9 rounded-full border border-[#D5DFEE] flex items-center justify-center text-[#041F49] hover:bg-[#041F49] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
-                <Image
-                  src={logo.src}
-                  alt=""
-                  width={logo.width}
-                  height={logo.height}
-                  className={`${logo.className} object-contain`}
-                />
-                {logo.wordmark && (
-                  <span className={logo.wordmarkClassName}>{logo.wordmark}</span>
-                )}
-              </div>
-            ))}
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              </button>
+              <span className="text-[12px] text-[#64748B] tabular-nums" aria-live="polite">
+                {reviewPage + 1} / {pageCount}
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setReviewPage((page) => Math.min(pageCount - 1, page + 1))
+                }
+                disabled={reviewPage === pageCount - 1}
+                aria-label="Next reviews"
+                className="w-9 h-9 rounded-full border border-[#D5DFEE] flex items-center justify-center text-[#041F49] hover:bg-[#041F49] hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              >
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+            {showViewAll && (
+              <Link
+                href="/reviews"
+                className="group inline-flex items-center gap-1.5 sm:gap-2 bg-[#F2B329] hover:bg-[#e2a420] text-[#041F49] font-semibold text-[12.5px] sm:text-[13px] px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full shadow-sm transition-all duration-200 active:scale-95 ml-auto sm:ml-2"
+                style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
+              >
+                <span>View All</span>
+                <span className="w-4.5 h-4.5 sm:w-5 sm:h-5 rounded-full bg-[#041F49] text-[#F2B329] flex items-center justify-center transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  <ArrowUpRight className="w-2.5 h-2.5 sm:w-3 sm:h-3 stroke-[2.5]" />
+                </span>
+              </Link>
+            )}
           </div>
         </div>
 
         {/* ════════════════════════════════════════════════════════════════
-            BOTTOM ROW: Customer Review Cards (3-column Grid)
+            BOTTOM ROW: Customer Review Cards
            ════════════════════════════════════════════════════════════════ */}
-        <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ${compact ? "gap-4 lg:gap-6" : "gap-6 lg:gap-8"}`}>
-          {reviewsData.map((item) => (
+        <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 ${compact ? "gap-4 lg:gap-6 mt-4 sm:mt-5" : "gap-6 lg:gap-8 mt-6 sm:mt-8"}`}>
+          {visibleReviews.map((item) => (
             <div
               key={item.id}
               className={`bg-white rounded-2xl sm:rounded-3xl ${
@@ -194,8 +168,8 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
               {/* Card Top: 5 Gold Stars & Quote Mark Icon */}
               <div>
                 <div className={`flex items-center justify-between ${compact ? "mb-2.5" : "mb-4"}`}>
-                  <div className="flex text-[#F2B329] text-[15px] gap-0.5" aria-label="5 stars rating">
-                    {"★★★★★"}
+                  <div className="flex text-[#F2B329] text-[15px] gap-0.5" aria-label={`${item.rating} stars rating`}>
+                    {"★".repeat(item.rating)}
                   </div>
                   <Quote className="w-6 h-6 text-[#CBD5E1] fill-[#CBD5E1]/40 stroke-none" />
                 </div>
@@ -211,11 +185,11 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                 </p>
               </div>
 
-              {/* Card Footer: Customer Name & Google Reviews Badge */}
+              {/* Card Footer: Customer Name and Industry */}
               <div
                 className={`${
                   compact ? "pt-3.5 mt-3.5" : "pt-6 mt-6"
-                } border-t border-gray-100 flex items-center justify-between`}
+                } border-t border-gray-100 flex flex-col items-start gap-1`}
               >
                 <span
                   className="text-[#041F49] text-[13.5px] font-semibold"
@@ -223,24 +197,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
                 >
                   {item.author}
                 </span>
-
-                {/* Google Reviews Logo */}
-                <div className="flex items-center gap-1.5 select-none">
-                  <span className="font-bold text-[13.5px] tracking-tight">
-                    <span className="text-[#4285F4]">G</span>
-                    <span className="text-[#EA4335]">o</span>
-                    <span className="text-[#FBBC05]">o</span>
-                    <span className="text-[#4285F4]">g</span>
-                    <span className="text-[#34A853]">l</span>
-                    <span className="text-[#EA4335]">e</span>
-                  </span>
-                  <div className="flex flex-col -space-y-1">
-                    <span className="text-[9px] text-[#64748B] font-medium leading-none">
-                      Reviews
-                    </span>
-                    <span className="text-[8.5px] text-[#F2B329] leading-none">★★★★★</span>
-                  </div>
-                </div>
+                <span className="text-[#64748B] text-[12px]">{item.industry}</span>
               </div>
             </div>
           ))}

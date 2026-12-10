@@ -82,7 +82,12 @@ function resolvePageContext(slug: string): PageContext {
   const catDoc = getCategoryContent(slug);
   if (catDoc) {
     return {
-      title: catDoc.title,
+      title:
+        catDoc.title ||
+        catDoc.slug
+          .split("-")
+          .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+          .join(" "),
       isCategoryPage: true,
       isResourcePage: false,
       description: catDoc.heroDescription,
@@ -279,7 +284,14 @@ export default async function CategoryPage({ params }: PageProps) {
   // 2. Resource / Editorial Page Content Document
   const infoDoc = getInfoPageDoc(slug);
   if (infoDoc) {
-    return <PolicyPageLayout policy={infoDoc} />;
+    return (
+      <>
+        <PolicyPageLayout policy={infoDoc} />
+        {infoDoc.slug === "reviews" && (
+          <CustomerReviewsSection compact showViewAll={false} />
+        )}
+      </>
+    );
   }
 
   // 3. Category Page
@@ -293,7 +305,7 @@ export default async function CategoryPage({ params }: PageProps) {
         "@graph": [
           {
             "@type": "Product",
-            name: catDoc.title,
+            name: ctx.title,
             description: catDoc.atAGlance,
             brand: { "@type": "Brand", name: "Australian Custom Boxes" },
             material: catDoc.materialSummary,
@@ -306,7 +318,7 @@ export default async function CategoryPage({ params }: PageProps) {
               {
                 "@type": "ListItem",
                 position: 2,
-                name: catDoc.title,
+                name: ctx.title,
                 item: `https://australiancustomboxes.com.au/${catDoc.slug}/`,
               },
             ],
@@ -359,16 +371,17 @@ export default async function CategoryPage({ params }: PageProps) {
                 LEFT COLUMN: Eyebrow, Display H1, Subtitle, Actions, Meta
                ════════════════════════════════════════════════════════════════ */}
             <div className="max-w-[560px]">
-              {/* Eyebrow */}
-              <div className="flex items-center gap-2 mb-4 sm:mb-5">
-                <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
-                <span
-                  className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[2.6px] text-white/80"
-                  style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
-                >
-                  {ctx.isCategoryPage ? `THE ${ctx.title.toUpperCase()} COLLECTION` : "THE PACKAGING COLLECTION"}
-                </span>
-              </div>
+              {!ctx.isCategoryPage && (
+                <div className="flex items-center gap-2 mb-4 sm:mb-5">
+                  <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
+                  <span
+                    className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[2.6px] text-white/80"
+                    style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
+                  >
+                    THE PACKAGING COLLECTION
+                  </span>
+                </div>
+              )}
 
               {/* Main Heading H1 */}
               {(() => {
@@ -430,7 +443,7 @@ export default async function CategoryPage({ params }: PageProps) {
 
                 {/* Secondary Button: Get a custom quote */}
                 <Link
-                  href="/get-a-quote"
+                  href={ctx.isCategoryPage ? "#get-a-quote" : "/get-a-quote"}
                   className="inline-flex items-center gap-2 text-white hover:text-[#F2B329] text-[13.5px] sm:text-[14px] font-medium transition-colors py-2 group"
                   style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
                 >
@@ -485,18 +498,18 @@ export default async function CategoryPage({ params }: PageProps) {
                   className="absolute -bottom-4 -left-3 sm:-left-6 z-20 bg-[#F2B329] text-[#041F49] py-2.5 px-3.5 sm:px-4 rounded-xl shadow-[0_12px_24px_rgba(0,0,0,0.3)] border border-white/40 flex items-center gap-2.5 sm:gap-3 select-none"
                   style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
                 >
-                  {/* Hexagon with '1' inside */}
+                  {/* Minimum order quantity */}
                   <div className="relative w-8 h-8 flex items-center justify-center shrink-0">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#041F49" strokeWidth="2.2">
                       <path d="M12 2l7.8 4.5v9L12 20l-7.8-4.5v-9L12 2z" fill="#041F49" fillOpacity="0.08" />
                     </svg>
-                    <span className="absolute inset-0 flex items-center justify-center text-[11px] font-black text-[#041F49]">
-                      1
+                    <span className="absolute inset-0 flex items-center justify-center text-[8px] font-black text-[#041F49]">
+                      50
                     </span>
                   </div>
                   <div className="text-[11.5px] sm:text-[12px] leading-tight">
-                    <p className="font-light text-[#041F49]/80">Made around</p>
-                    <p className="font-black text-[#041F49]">your product.</p>
+                    <p className="font-light text-[#041F49]/80">Low Minimum</p>
+                    <p className="font-black text-[#041F49]">Order Quantity</p>
                   </div>
                 </div>
               </div>
