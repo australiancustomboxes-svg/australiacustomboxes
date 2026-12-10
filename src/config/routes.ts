@@ -53,6 +53,12 @@ export const staticRoutes: RouteItem[] = [
     title: "Contact Us",
   },
   {
+    path: "/blog",
+    changeFrequency: "weekly",
+    priority: 0.7,
+    title: "Blog",
+  },
+  {
     path: "/privacy-policy",
     changeFrequency: "yearly",
     priority: 0.3,
@@ -83,7 +89,10 @@ export const staticRoutes: RouteItem[] = [
  * Core pages + Info guides + 11 Category pages + 71 Product pages.
  */
 export function getAllRoutes(): RouteItem[] {
-  const infoRoutes: RouteItem[] = INFO_PAGE_DOCS.map((doc) => ({
+  const excludedInfoPageSlugs = new Set(["industries"]);
+  const infoRoutes: RouteItem[] = INFO_PAGE_DOCS.filter(
+    (doc) => !excludedInfoPageSlugs.has(doc.slug)
+  ).map((doc) => ({
     path: `/${doc.slug}`,
     changeFrequency: "monthly",
     priority: INFO_PRIORITY_MAP[doc.slug] ?? 0.7,

@@ -219,15 +219,21 @@ export const ProductTypesSection: React.FC = () => {
               className="flex flex-col rounded-[18px] border border-[#E5EBF5] bg-white p-4 sm:p-5 text-[#041F49] shadow-sm transition-shadow duration-200 hover:shadow-md"
             >
               <div className="relative -mt-1 -mx-1 mb-3.5 aspect-square overflow-hidden rounded-2xl bg-[#F6F4F0]">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className={`h-full w-full ${
-                    item.imageFit === "cover" ? "object-cover" : "object-contain"
-                  }`}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <Link
+                  href={item.href}
+                  aria-label={`View ${item.title}`}
+                  className="block h-full w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#041F49]"
+                >
+                  <img
+                    src={item.image}
+                    alt=""
+                    className={`h-full w-full ${
+                      item.imageFit === "cover" ? "object-cover" : "object-contain"
+                    }`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
               </div>
 
               <span className="inline-flex w-fit rounded-full bg-[#F2B329] px-2.5 py-1 font-[var(--font-libre-franklin)] text-[10px] font-bold uppercase tracking-[0.08em] text-[#041F49]">

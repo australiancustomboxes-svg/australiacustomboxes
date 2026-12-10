@@ -50,6 +50,14 @@ describe("SEO & Sitemap Route Integrity", () => {
     });
   });
 
+  it("includes the blog and case studies page while excluding the retired industries page", () => {
+    const paths = sitemap().map((entry) => new URL(entry.url).pathname);
+
+    expect(paths).toContain("/blog/");
+    expect(paths).toContain("/portfolio/");
+    expect(paths).not.toContain("/industries/");
+  });
+
   it("uses canonical product routes in the mega menu", () => {
     const canonicalProductSlugs = new Set(allProducts.map((product) => product.slug));
 
