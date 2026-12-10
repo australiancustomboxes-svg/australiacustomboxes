@@ -189,32 +189,38 @@ const OPTION_TABS: OptionCategoryTab[] = [
 ];
 
 interface ProductMaterialsOptionsSectionProps {
-  product: ProductItem;
+  product?: ProductItem;
+  categoryTitle?: string;
+  compact?: boolean;
 }
 
 export default function ProductMaterialsOptionsSection({
   product,
+  categoryTitle,
+  compact = false,
 }: ProductMaterialsOptionsSectionProps) {
   const [activeKey, setActiveKey] = useState<string>("materials");
 
   const activeCategory =
     OPTION_TABS.find((t) => t.key === activeKey) || OPTION_TABS[0];
 
-  const shortProductName = product.title
+  const shortProductName = (product?.title || categoryTitle || "custom packaging")
     .replace(/^Custom\s+/i, "")
     .toLowerCase();
 
   return (
     <section
       aria-labelledby="materials-customization-heading"
-      className="w-full bg-white py-12 sm:py-16 lg:py-20 select-none"
+      className={`w-full bg-white ${
+        compact ? "py-8 sm:py-10 lg:py-12" : "py-12 sm:py-16 lg:py-20"
+      } select-none`}
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
       <div className="site-container">
         {/* ════════════════════════════════════════════════════════════════
             1. HEADER: Eyebrow, Heading & Subtitle
            ════════════════════════════════════════════════════════════════ */}
-        <div className="mb-8 sm:mb-10">
+        <div className={`${compact ? "mb-6 sm:mb-8" : "mb-8 sm:mb-10"}`}>
           <div className="flex items-center gap-2 mb-2.5">
             <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
             <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-[#041F49]/75">

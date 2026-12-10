@@ -464,7 +464,7 @@ export default function CategoryProductGrid({
                             </strong>
                           </span>
                           <span>
-                            Lead time{" "}
+                            Turn Around Time{" "}
                             <strong className="font-bold text-[#041F49]">
                               {product.leadTime.replace(/^Delivery\s+/i, "")}
                             </strong>
@@ -472,7 +472,7 @@ export default function CategoryProductGrid({
                         </div>
 
                         {/* Title */}
-                        <h3 className="text-[17px] sm:text-[18px] font-bold text-[#041F49] group-hover:text-[#082E63] transition-colors line-clamp-1 mb-1 tracking-tight">
+                        <h3 className="text-[17px] sm:text-[18px] font-bold text-[#041F49] group-hover:text-[#F2B329] transition-colors line-clamp-1 mb-1 tracking-tight">
                           <Link href={`/product/${product.slug}`}>{product.title}</Link>
                         </h3>
 
@@ -506,10 +506,10 @@ export default function CategoryProductGrid({
                         </span>
                       </div>
 
-                      {/* Customized Now Button (Figma Deep Navy Pill) */}
+                      {/* Customized Now Button */}
                       <Link
                         href={`/product/${product.slug}`}
-                        className="inline-flex items-center gap-1.5 justify-center bg-[#0D2653] hover:bg-[#071d42] active:scale-95 text-white text-[12px] font-bold px-4 py-2 rounded-full shadow-sm transition-all duration-150 whitespace-nowrap group/btn"
+                        className="inline-flex items-center gap-1.5 justify-center bg-[#0D2653] text-white group-hover:bg-[#F2B329] group-hover:text-[#041F49] hover:bg-[#F2B329] hover:text-[#041F49] active:scale-95 text-[12px] font-bold px-4 py-2 rounded-full shadow-sm transition-all duration-150 whitespace-nowrap group/btn"
                       >
                         <span>Customized Now</span>
                         <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" />

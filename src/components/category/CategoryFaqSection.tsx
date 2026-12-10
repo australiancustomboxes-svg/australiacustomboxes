@@ -65,7 +65,7 @@ export default function CategoryFaqSection({ faqs: propFaqs }: CategoryFaqSectio
 
   return (
     <section
-      className="w-full bg-[#FAFBFD] py-16 sm:py-24 lg:py-28 border-b border-gray-100 select-none"
+      className="w-full bg-[#FAFBFD] py-10 sm:py-12 lg:py-16 border-b border-gray-100 select-none"
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
       <div className="site-container">
@@ -126,7 +126,7 @@ export default function CategoryFaqSection({ faqs: propFaqs }: CategoryFaqSectio
               const isOpen = openIndex === idx;
 
               return (
-                <div key={faq.id || idx} className="py-5 sm:py-6 transition-colors">
+                <div key={faq.id || idx} className="py-4 transition-colors">
                   <button
                     onClick={() => toggleItem(idx)}
                     className="w-full flex items-center justify-between gap-4 text-left group cursor-pointer"

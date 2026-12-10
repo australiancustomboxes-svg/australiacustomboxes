@@ -30,26 +30,16 @@ const steps: FeatureStep[] = [
 export default function CategoryCustomSignatureSection() {
   return (
     <section
-      className="w-full bg-[#041F49] text-white py-10 sm:py-14 lg:py-16 relative overflow-hidden select-none"
+      className="w-full bg-white text-[#041F49] py-10 sm:py-14 lg:py-16 relative overflow-hidden select-none"
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
-      {/* Subtle ambient glow behind content */}
-      <div
-        className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-[#F2B329]/10 blur-3xl pointer-events-none"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-[#082E63]/40 blur-3xl pointer-events-none"
-        aria-hidden="true"
-      />
-
       <div className="site-container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
           {/* ════════════════════════════════════════════════════════════════
               LEFT COLUMN: Sleek Gold Embossed Image Showcase
              ════════════════════════════════════════════════════════════════ */}
           <div className="lg:col-span-6 w-full flex items-center justify-center">
-            <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3.2] max-h-[440px] rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 shadow-2xl bg-[#082E63]/30 group">
+            <div className="relative w-full aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/3.2] max-h-[440px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E5EBF5] shadow-md bg-[#F4F7FB] group">
               <Image
                 src="/images/customisation/pack-legacy-embossed.webp"
                 alt="Custom gold embossed packaging finish"
@@ -68,13 +58,13 @@ export default function CategoryCustomSignatureSection() {
             {/* Eyebrow */}
             <div className="flex items-center gap-2 mb-2.5">
               <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
-              <span className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[2.8px] text-white/70">
+              <span className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[2.8px] text-[#041F49]/70">
                 YOUR BOX, YOUR SIGNATURE
               </span>
             </div>
 
             {/* Heading H2 */}
-            <h2 className="text-white tracking-tight text-[32px] sm:text-[40px] lg:text-[44px] font-semibold leading-[1.12] mb-3">
+            <h2 className="text-[#041F49] tracking-tight text-[32px] sm:text-[40px] lg:text-[44px] font-semibold leading-[1.12] mb-3">
               <span>Make it </span>
               <br />
               <span
@@ -86,22 +76,22 @@ export default function CategoryCustomSignatureSection() {
             </h2>
 
             {/* Subtitle */}
-            <p className="text-white/75 text-[14px] sm:text-[14.5px] font-light leading-relaxed max-w-[500px] mb-5 sm:mb-6">
+            <p className="text-[#556987] text-[14px] sm:text-[14.5px] font-light leading-relaxed max-w-[500px] mb-5 sm:mb-6">
               A box style is only the beginning. Bring your brand into every surface, every edge and every opening.
             </p>
 
             {/* 3 Step Features with Thin Dividers */}
-            <div className="divide-y divide-white/10 border-y border-white/10 mb-6 sm:mb-7">
+            <div className="divide-y divide-[#E5EBF5] border-y border-[#E5EBF5] mb-6 sm:mb-7">
               {steps.map((step) => (
                 <div key={step.number} className="py-2.5 sm:py-3 flex items-start gap-4 sm:gap-5">
-                  <span className="text-white/45 text-[12px] font-mono tracking-wider w-7 shrink-0 pt-0.5">
+                  <span className="text-[#64748B] text-[12px] font-mono tracking-wider w-7 shrink-0 pt-0.5">
                     {step.number}
                   </span>
                   <div>
-                    <h3 className="text-[15px] sm:text-[15.5px] font-bold text-white mb-0.5 tracking-tight">
+                    <h3 className="text-[15px] sm:text-[15.5px] font-bold text-[#041F49] mb-0.5 tracking-tight">
                       {step.title}
                     </h3>
-                    <p className="text-[12.5px] sm:text-[13px] text-white/65 font-light leading-relaxed">
+                    <p className="text-[12.5px] sm:text-[13px] text-[#556987] font-light leading-relaxed">
                       {step.description}
                     </p>
                   </div>

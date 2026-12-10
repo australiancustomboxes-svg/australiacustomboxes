@@ -21,13 +21,15 @@ import { getProductContentDoc } from "@/config/productContentData";
 import { getAllInfoPageSlugs, getInfoPageDoc } from "@/config/infoPagesData";
 import PolicyPageLayout from "@/components/policy/PolicyPageLayout";
 import CategoryProductGrid from "@/components/category/CategoryProductGrid";
-import CategoryMaterialsSection from "@/components/category/CategoryMaterialsSection";
 import CategoryCustomSignatureSection from "@/components/category/CategoryCustomSignatureSection";
 import CategoryEditorialGuideSection from "@/components/category/CategoryEditorialGuideSection";
 import CategoryFaqSection from "@/components/category/CategoryFaqSection";
 import CategoryNextProductCtaSection from "@/components/category/CategoryNextProductCtaSection";
+import ProductMaterialsOptionsSection from "@/components/product/ProductMaterialsOptionsSection";
+import HowItWorksSection from "@/components/HowItWorksSection";
 import { QuoteFormSection } from "@/components/home/QuoteFormSection";
 import ProductDetailView from "@/components/product/ProductDetailView";
+import { CustomerReviewsSection } from "@/components/CustomerReviewsSection";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -564,12 +566,7 @@ export default async function CategoryPage({ params }: PageProps) {
       />
 
       {/* ════════════════════════════════════════════════════════════════
-          5. FIGMA MATERIALS SECTION ("The material makes the difference.")
-         ════════════════════════════════════════════════════════════════ */}
-      <CategoryMaterialsSection />
-
-      {/* ════════════════════════════════════════════════════════════════
-          5.5 CATEGORY CUSTOM QUOTE FORM SECTION (Homepage Quote Form)
+          5. CATEGORY CUSTOM QUOTE FORM SECTION (Homepage Quote Form)
          ════════════════════════════════════════════════════════════════ */}
       <QuoteFormSection
         key={`quote-${slug}`}
@@ -578,22 +575,46 @@ export default async function CategoryPage({ params }: PageProps) {
       />
 
       {/* ════════════════════════════════════════════════════════════════
-          6. FIGMA SIGNATURE SECTION ("Make it unmistakably yours.")
+          6. CATEGORY INFORMATION TABS (Description, Materials, How it works, Reviews, FAQ)
+         ════════════════════════════════════════════════════════════════ */}
+      {catDoc && (
+        <CategoryEditorialGuideSection
+          categoryContent={catDoc}
+          products={categoryProducts}
+        />
+      )}
+
+      {catDoc && (
+        <ProductMaterialsOptionsSection
+          compact
+          categoryTitle={
+            catDoc.title ||
+            ctx.title ||
+            categoryProducts[0]?.categoryTitle ||
+            "Custom Packaging"
+          }
+        />
+      )}
+
+      <HowItWorksSection />
+
+      {/* ════════════════════════════════════════════════════════════════
+          7. FIGMA SIGNATURE SECTION ("Make it unmistakably yours.")
          ════════════════════════════════════════════════════════════════ */}
       <CategoryCustomSignatureSection />
 
       {/* ════════════════════════════════════════════════════════════════
-          6.5 CATEGORY SPEC GUIDE SECTION (Extracted Word Doc Content)
+          8. CUSTOMER REVIEWS SECTION ("What customers say")
          ════════════════════════════════════════════════════════════════ */}
-      {catDoc && <CategoryEditorialGuideSection categoryContent={catDoc} />}
+      <CustomerReviewsSection compact />
 
       {/* ════════════════════════════════════════════════════════════════
-          7. FIGMA CLARITY FAQ SECTION ("Before you choose your box.")
+          9. FIGMA CLARITY FAQ SECTION ("Before you choose your box.")
          ════════════════════════════════════════════════════════════════ */}
       <CategoryFaqSection faqs={catDoc?.faqs} />
 
       {/* ════════════════════════════════════════════════════════════════
-          8. FIGMA NEXT PRODUCT CTA BANNER ("Your next great product deserves a great box.")
+          10. FIGMA NEXT PRODUCT CTA BANNER ("Your next great product deserves a great box.")
          ════════════════════════════════════════════════════════════════ */}
       <CategoryNextProductCtaSection
         secondaryLinkText={catDoc?.secondaryCta.text}
