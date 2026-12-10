@@ -593,7 +593,6 @@ export default async function CategoryPage({ params }: PageProps) {
       {catDoc && (
         <CategoryEditorialGuideSection
           categoryContent={catDoc}
-          products={categoryProducts}
         />
       )}
 

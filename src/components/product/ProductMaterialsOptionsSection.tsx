@@ -221,8 +221,9 @@ export default function ProductMaterialsOptionsSection({
 
   return (
     <section
+      id="materials"
       aria-labelledby="materials-customization-heading"
-      className={`w-full bg-white ${
+      className={`w-full scroll-mt-24 bg-white ${
         compact ? "py-8 sm:py-10 lg:py-12" : "py-12 sm:py-16 lg:py-20"
       } select-none`}
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}

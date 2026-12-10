@@ -78,7 +78,7 @@ export const CustomerReviewsSection: React.FC<CustomerReviewsSectionProps> = ({
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className={`w-full bg-[#FFFFFF] ${
+      className={`w-full scroll-mt-24 bg-[#FFFFFF] ${
         compact ? "py-8 sm:py-10 lg:py-12" : "py-10 sm:py-12 lg:py-14"
       } select-none`}
     >
