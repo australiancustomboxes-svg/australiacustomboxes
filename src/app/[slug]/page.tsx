@@ -438,13 +438,25 @@ export default async function CategoryPage({ params }: PageProps) {
               </div>
 
               {/* Bottom-Left Meta / Counter */}
-              <div className="mt-12 sm:mt-14 pt-6 sm:pt-7 border-t border-white/10 flex items-center gap-5 text-xs text-white/60 font-light select-none">
-                <span className="font-mono text-white text-[13px] sm:text-sm font-semibold tracking-wider">
-                  01 — {String(categoryProducts.length).padStart(2, "0")}
-                </span>
-                <div className="border-l border-white/15 pl-4 leading-[1.4] text-[11.5px] sm:text-xs">
-                  <p className="text-white/80">Shipping essentials.</p>
-                  <p className="text-white/50">Retail favourites. Luxury keepsakes.</p>
+              <div
+                aria-label="Customer reviews on Google and Trustpilot"
+                className="mt-12 sm:mt-14 pt-6 sm:pt-7 border-t border-white/10 flex items-center gap-4 sm:gap-5 select-none"
+              >
+                <Image
+                  src="/images/reviews/google-reviews.png"
+                  alt="Google Reviews"
+                  width={3840}
+                  height={2160}
+                  className="h-[50px] w-[88px] sm:h-[54px] sm:w-[96px] object-contain"
+                />
+                <div className="rounded-md bg-white px-1.5 py-1">
+                  <Image
+                    src="/images/reviews/trustpilot-reviews.png"
+                    alt="Trustpilot reviews"
+                    width={1361}
+                    height={633}
+                    className="h-[34px] w-[72px] sm:h-[36px] sm:w-[76px] object-contain"
+                  />
                 </div>
               </div>
             </div>
