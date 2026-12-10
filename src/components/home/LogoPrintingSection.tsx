@@ -1,7 +1,5 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 const PRINTING_COMPARISON = [
   {
@@ -49,7 +47,7 @@ export const LogoPrintingSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Headline, Copy, Digital vs Offset Table & Sample CTA */}
+          {/* Right Column: Headline, Copy and Digital vs Offset Table */}
           <div className="lg:col-span-6 flex flex-col items-start min-w-0">
             <h2
               id="logo-printing-heading"
@@ -109,13 +107,6 @@ export const LogoPrintingSection: React.FC = () => {
               free dieline and 3D mockup, at no extra cost.
             </p>
 
-            <Link
-              href="/free-sample"
-              className="mt-5 inline-flex items-center gap-2 text-[14px] sm:text-[14.5px] font-bold text-[#041F49] border-b-[1.5px] border-[#041F49] pb-1 hover:text-[#986400] hover:border-[#986400] transition-colors group"
-            >
-              <span>Request a sample kit</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
           </div>
         </div>
       </div>

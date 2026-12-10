@@ -52,29 +52,8 @@ const clientLogos = [
 export const HeroMobileView: React.FC = () => {
   return (
     <div className="w-full flex flex-col items-center pt-2.5 pb-5 z-20 overflow-hidden">
-      {/* 
-        1. Top Brand Header:
-        Golden diamond eyebrow + responsive headline + subtitle
-      */}
+      {/* Top Brand Header: responsive headline + subtitle */}
       <div className="w-full px-4 sm:px-6 flex flex-col items-center text-center">
-        {/* Golden Diamond Eyebrow */}
-        <div className="flex items-center gap-1.5 mb-1.5 select-none">
-          <div
-            className="w-[5px] h-[5px] bg-[#F2B329] rotate-45 shrink-0"
-            aria-hidden="true"
-          />
-          <span
-            className="text-[9.5px] sm:text-[10.5px] font-semibold uppercase leading-tight tracking-[2px]"
-            style={{
-              fontFamily:
-                "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
-              color: "rgba(245, 248, 255, 0.72)",
-            }}
-          >
-            CUSTOM PACKAGING MANUFACTURER
-          </span>
-        </div>
-
         {/* Main Headline */}
         <h1
           className="text-white text-[25px] sm:text-[30px] font-extrabold tracking-[-0.8px] leading-[1.14] mb-1.5 max-w-[340px] sm:max-w-[420px]"
@@ -83,8 +62,8 @@ export const HeroMobileView: React.FC = () => {
             fontWeight: 800,
           }}
         >
-          Custom boxes, <br className="sm:hidden" />
-          made for Australian brands.
+          Custom Boxes <br className="sm:hidden" />
+          Made for Australian Brands
         </h1>
 
         {/* Subtitle */}
@@ -116,7 +95,7 @@ export const HeroMobileView: React.FC = () => {
         <div className="flex items-center justify-center gap-2.5 w-full max-w-[340px] mx-auto my-2">
           {/* Primary CTA: Get a Quote */}
           <Link
-            href="/get-a-quote"
+            href="#get-a-quote"
             className="flex-1 h-[38px] px-3.5 rounded-full flex items-center justify-center gap-2 transition-all duration-200 active:scale-95 shadow-sm"
             style={{
               backgroundColor: "#F2B329",

@@ -2,78 +2,48 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { CATEGORY_CONTENT_LIST } from "@/config/categoryContentData";
 
-export interface IndustryCardItem {
+export interface CategoryCardItem {
   id: string;
   tag: string;
   title: string;
   description: string;
   image: string;
   alt: string;
+  href: string;
 }
 
-export const industriesData: IndustryCardItem[] = [
-  {
-    id: "food-beverage-1",
-    tag: "GOURMET SNACKS · DRINKS",
-    title: "Food & Beverage",
-    description:
-      "Food-safe custom product boxes that stay strong on the shelf and in the delivery bag.",
-    image: "/images/industries/ind-slide-1.webp",
-    alt: "Custom Food & Beverage Cereal Packaging Box",
-  },
-  {
-    id: "food-beverage-2",
-    tag: "MACARONS · CHOCOLATES",
-    title: "Desserts & Confectionery",
-    description:
-      "Printed boxes with inserts that hold macarons, truffles and sweets in neat rows.",
-    image: "/images/industries/ind-slide-2.webp",
-    alt: "Custom Macaron Packaging Box",
-  },
-  {
-    id: "food-beverage-3",
-    tag: "ONLINE STORES · SUBSCRIPTIONS",
-    title: "E-commerce & Subscriptions",
-    description:
-      "Branded mailer boxes sized to cut Australia Post cubic weight and open like a gift.",
-    image: "/images/industries/ind-slide-3.webp",
-    alt: "Custom Mailer Packaging Box",
-  },
-  {
-    id: "food-beverage-4",
-    tag: "BAKERY · CAFE",
-    title: "Sandwich & Bakery",
-    description:
-      "Clear-window food grade packaging keeping fresh sandwiches and pastries on display.",
-    image: "/images/industries/food-sandwich.webp",
-    alt: "Custom Sandwich Packaging Boxes with Window",
-  },
-  {
-    id: "food-beverage-5",
-    tag: "CRISPY CHICKEN · MEALS",
-    title: "Fried Chicken Takeaway",
-    description:
-      "Grease-resistant ventilation cartons for hot fried chicken and family meal packs.",
-    image: "/images/industries/food-chicken.webp",
-    alt: "Custom Fried Chicken Takeaway Packaging Boxes",
-  },
-  {
-    id: "food-beverage-6",
-    tag: "EVENTS · CINEMA",
-    title: "Popcorn & Concessions",
-    description:
-      "Grease-resistant open-top popcorn cartons for cinema, concessions, and food trucks.",
-    image: "/images/industries/food-popcorn.webp",
-    alt: "Custom Popcorn Packaging Boxes",
-  },
-];
+export const categoryCards: CategoryCardItem[] = CATEGORY_CONTENT_LIST.map(
+  (category) => {
+    const title =
+      category.title ||
+      category.slug
+        .split("-")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+
+    return {
+      id: category.slug,
+      tag: category.slug
+        .replace(/^custom-/, "")
+        .replace(/-/g, " ")
+        .toUpperCase(),
+      title,
+      description: category.atAGlance,
+      image: category.heroImage,
+      alt: `${title} packaging`,
+      href: `/${category.slug}`,
+    };
+  }
+);
 
 /**
- * IndustriesSection — "Packaging for the way your industry sells."
+ * IndustriesSection — browse all packaging categories.
  * Master design based on Figma layout:
- *  • Section Eyebrow: Diamond icon + "INDUSTRIES"
- *  • Heading: "Packaging for the way / your industry sells."
+ *  • Section Eyebrow: Diamond icon + "BOX CATEGORIES"
+ *  • Heading and subtitle introduce category pages
  *  • Subtitle copy
  *  • Top-right navigation buttons (< and >)
  *  • 3-card grid (desktop) / responsive slider with rounded cards & gradient navy text overlay
@@ -83,7 +53,7 @@ export const IndustriesSection: React.FC = () => {
   const [startIndex, setStartIndex] = useState<number>(0);
 
   // Cards visible per view: 3 on desktop (lg+), 2 on tablet (md), 1 on mobile
-  const maxDesktopIndex = Math.max(0, industriesData.length - 3);
+  const maxDesktopIndex = Math.max(0, categoryCards.length - 3);
 
   const handlePrev = () => {
     setStartIndex((prev) => Math.max(0, prev - 1));
@@ -121,7 +91,7 @@ export const IndustriesSection: React.FC = () => {
                     "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
                 }}
               >
-                INDUSTRIES
+                BOX CATEGORIES
               </span>
             </div>
 
@@ -137,7 +107,7 @@ export const IndustriesSection: React.FC = () => {
                 fontWeight: 300,
               }}
             >
-              Packaging for the way
+              Explore our
               <br />
               <span
                 className="italic text-[#F2B329]"
@@ -147,7 +117,7 @@ export const IndustriesSection: React.FC = () => {
                   fontWeight: 300,
                 }}
               >
-                your industry
+                box categories
               </span>{" "}
               sells.
             </h2>
@@ -160,9 +130,8 @@ export const IndustriesSection: React.FC = () => {
                   "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
               }}
             >
-              A cake box and a skincare carton solve very different problems. We
-              match board, size and finish to how your product is stored, shipped
-              and sold.
+              Browse our packaging categories. Choose a category to explore its
+              boxes, materials and customisation options.
             </p>
           </div>
 
@@ -172,7 +141,7 @@ export const IndustriesSection: React.FC = () => {
               type="button"
               onClick={handlePrev}
               disabled={startIndex === 0}
-              aria-label="Previous industries"
+              aria-label="Previous categories"
               className="w-11 h-11 rounded-full border border-[#D5DFEE] flex items-center justify-center text-[#041F49] hover:bg-[#041F49] hover:text-white hover:border-[#041F49] disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#041F49] disabled:hover:border-[#D5DFEE] disabled:cursor-not-allowed transition-all duration-200 cursor-pointer shadow-sm"
             >
               <svg
@@ -193,7 +162,7 @@ export const IndustriesSection: React.FC = () => {
               type="button"
               onClick={handleNext}
               disabled={startIndex >= maxDesktopIndex}
-              aria-label="Next industries"
+              aria-label="Next categories"
               className="w-11 h-11 rounded-full border border-[#D5DFEE] flex items-center justify-center text-[#041F49] hover:bg-[#041F49] hover:text-white hover:border-[#041F49] disabled:opacity-35 disabled:hover:bg-transparent disabled:hover:text-[#041F49] disabled:hover:border-[#D5DFEE] disabled:cursor-not-allowed transition-all duration-200 cursor-pointer shadow-sm"
             >
               <svg
@@ -218,21 +187,21 @@ export const IndustriesSection: React.FC = () => {
            ════════════════════════════════════════════════════════════════ */}
         {/* DESKTOP View (lg+) — 3 cards sliding window */}
         <div className="hidden lg:grid grid-cols-3 gap-6 xl:gap-8">
-          {industriesData
+          {categoryCards
             .slice(startIndex, startIndex + 3)
             .map((item) => (
-              <IndustryCard key={item.id} item={item} />
+              <CategoryCard key={item.id} item={item} />
             ))}
         </div>
 
         {/* TABLET / MOBILE View (<lg) — Horizontal swipeable row */}
         <div className="lg:hidden flex gap-4 sm:gap-5 overflow-x-auto pb-4 scrollbar-none snap-x snap-mandatory -mx-6 px-6 sm:-mx-8 sm:px-8">
-          {industriesData.map((item) => (
+          {categoryCards.map((item) => (
             <div
               key={item.id}
               className="w-[82vw] max-w-[320px] sm:max-w-[360px] flex-shrink-0 snap-center"
             >
-              <IndustryCard item={item} />
+              <CategoryCard item={item} />
             </div>
           ))}
         </div>
@@ -259,63 +228,60 @@ export const IndustriesSection: React.FC = () => {
 
 /* ══ Reusable Card Component ══════════════════════════════════════════════ */
 
-function IndustryCard({ item }: { item: IndustryCardItem }) {
+function CategoryCard({ item }: { item: CategoryCardItem }) {
   return (
-    <article
-      className="relative w-full aspect-[3/3.2] rounded-[24px] lg:rounded-[28px] overflow-hidden bg-[#F2F0EB] shadow-[0_12px_36px_-6px_rgba(4,31,73,0.12)] hover:shadow-[0_24px_54px_-8px_rgba(4,31,73,0.22)] transition-all duration-300 group flex flex-col justify-end"
+    <Link
+      href={item.href}
+      className="block rounded-[24px] lg:rounded-[28px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F2B329]"
     >
-      {/* Background photographic product mockup */}
-      <Image
-        src={item.image}
-        alt={item.alt}
-        fill
-        sizes="(max-width: 768px) 85vw, (max-width: 1280px) 33vw, 420px"
-        className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-      />
+      <article className="relative w-full aspect-[3/3.2] rounded-[24px] lg:rounded-[28px] overflow-hidden bg-[#F2F0EB] shadow-[0_12px_36px_-6px_rgba(4,31,73,0.12)] hover:shadow-[0_24px_54px_-8px_rgba(4,31,73,0.22)] transition-all duration-300 group flex flex-col justify-end">
+        <Image
+          src={item.image}
+          alt={item.alt}
+          fill
+          sizes="(max-width: 768px) 85vw, (max-width: 1280px) 33vw, 420px"
+          className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+        />
 
-      {/* Deep Navy Gradient Overlay — smooth fade for bottom text up to yellow eyebrow */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-[#041F49] via-[#041F49]/85 from-40% to-transparent pointer-events-none"
-        aria-hidden="true"
-      />
+        <div
+          className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#041F49] via-[#041F49]/85 from-40% to-transparent pointer-events-none"
+          aria-hidden="true"
+        />
 
-      {/* Bottom Text Content */}
-      <div className="relative z-10 p-6 sm:p-7 xl:p-8 text-white flex flex-col">
-        {/* Industry Tag */}
-        <span
-          className="text-[#F2B329] text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[2.2px] mb-2 select-none"
-          style={{
-            fontFamily:
-              "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
-            lineHeight: "16px",
-          }}
-        >
-          {item.tag}
-        </span>
+        <div className="relative z-10 p-6 sm:p-7 xl:p-8 text-white flex flex-col">
+          <span
+            className="text-[#F2B329] text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-[2.2px] mb-2 select-none"
+            style={{
+              fontFamily:
+                "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
+              lineHeight: "16px",
+            }}
+          >
+            {item.tag}
+          </span>
 
-        {/* Title */}
-        <h3
-          className="text-white text-xl sm:text-[22px] font-normal leading-tight mb-2.5"
-          style={{
-            fontFamily:
-              "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
-          }}
-        >
-          {item.title}
-        </h3>
+          <h3
+            className="text-white text-xl sm:text-[22px] font-normal leading-tight mb-2.5"
+            style={{
+              fontFamily:
+                "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
+            }}
+          >
+            {item.title}
+          </h3>
 
-        {/* Description */}
-        <p
-          className="text-[rgba(245,248,255,0.78)] text-[13px] sm:text-[13.5px] leading-[1.6]"
-          style={{
-            fontFamily:
-              "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
-          }}
-        >
-          {item.description}
-        </p>
-      </div>
-    </article>
+          <p
+            className="line-clamp-3 text-[rgba(245,248,255,0.78)] text-[13px] sm:text-[13.5px] leading-[1.6]"
+            style={{
+              fontFamily:
+                "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
+            }}
+          >
+            {item.description}
+          </p>
+        </div>
+      </article>
+    </Link>
   );
 }
 

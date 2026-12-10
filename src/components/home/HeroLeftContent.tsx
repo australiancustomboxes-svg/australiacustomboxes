@@ -55,30 +55,13 @@ const clientLogos = [
 /**
  * HeroLeftContent
  * Sourced directly from Figma CSS with responsive viewport-aware scaling
- * so that ALL 8 elements (Eyebrow, Headline, Subtitle, Features, CTAs, Checkpoints, Reviews, Logos)
+ * so that all hero content elements fit cleanly without vertical clipping.
  * fit cleanly on the screen simultaneously without vertical clipping.
  */
 export const HeroLeftContent: React.FC = () => {
   return (
     <div className="flex flex-col items-start w-full max-w-[560px] z-20 py-0">
-      {/* 1. Golden Diamond Eyebrow */}
-      <div className="flex items-center gap-2 mb-2 sm:mb-2.5 select-none">
-        <div
-          className="w-[7px] h-[7px] bg-[#F2B329] rotate-45 shrink-0"
-          aria-hidden="true"
-        />
-        <span
-          className="text-[11px] sm:text-[11.5px] font-semibold uppercase leading-[19px] tracking-[2.765px]"
-          style={{
-            fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
-            color: "rgba(245, 248, 255, 0.66)",
-          }}
-        >
-          CUSTOM PACKAGING MANUFACTURER
-        </span>
-      </div>
-
-      {/* 2. Headline: Archivo (Weight 800) */}
+      {/* Headline: Archivo (Weight 800) */}
       <h1
         className="text-white text-3xl sm:text-4xl lg:text-[38px] xl:text-[44px] 2xl:text-[50px] font-extrabold tracking-[-1.5px] leading-[1.1] mb-2 sm:mb-2.5 max-w-[555px]"
         style={{
@@ -86,9 +69,9 @@ export const HeroLeftContent: React.FC = () => {
           fontWeight: 800,
         }}
       >
-        Custom boxes, <br />
-        made for Australian <br />
-        brands.
+        Custom Boxes <br />
+        Made for Australian <br />
+        Brands
       </h1>
 
       {/* 3. Subtitle / Paragraph: Figtree (Weight 400) */}
@@ -128,7 +111,7 @@ export const HeroLeftContent: React.FC = () => {
       <div className="flex flex-wrap items-center gap-3 sm:gap-3.5 mb-3 sm:mb-4">
         {/* Primary CTA */}
         <Link
-          href="/get-a-quote"
+          href="#get-a-quote"
           className="w-auto sm:w-[168px] h-[44px] sm:h-[48px] pl-5 sm:pl-6 pr-1.5 rounded-full flex items-center justify-between gap-2.5 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
           style={{
             backgroundColor: "#F2B329",

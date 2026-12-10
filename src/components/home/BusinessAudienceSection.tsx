@@ -1,7 +1,5 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 const AUDIENCE_TIERS = [
   {
@@ -89,13 +87,6 @@ export const BusinessAudienceSection: React.FC = () => {
               ))}
             </ul>
 
-            <Link
-              href="/get-a-quote"
-              className="mt-6 inline-flex items-center gap-2 text-[14px] sm:text-[14.5px] font-bold text-[#041F49] border-b-[1.5px] border-[#041F49] pb-1 hover:text-[#986400] hover:border-[#986400] transition-colors group"
-            >
-              <span>Get a free quote</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
           </div>
         </div>
       </div>

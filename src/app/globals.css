@@ -207,6 +207,16 @@ body {
   font-family: var(--font-libre-franklin), "Libre Franklin", var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
+/* Apply title case styling to every heading across the project. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-transform: capitalize;
+}
+
 /* Seamless Infinite Vertical Carousel Animations */
 @keyframes heroScrollUp {
   0% {

@@ -96,11 +96,6 @@ export const Footer: React.FC = () => {
               </h3>
               <ul className="space-y-2.5 text-[13.5px] text-white/70 font-light">
                 <li>
-                  <Link href="/custom-packaging" className="hover:text-[#F2B329] transition-colors">
-                    Custom Boxes
-                  </Link>
-                </li>
-                <li>
                   <Link href="/custom-mailer-boxes" className="hover:text-[#F2B329] transition-colors">
                     Mailer Boxes
                   </Link>
@@ -108,11 +103,6 @@ export const Footer: React.FC = () => {
                 <li>
                   <Link href="/custom-rigid-boxes" className="hover:text-[#F2B329] transition-colors">
                     Rigid Boxes
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/custom-folding-cartons" className="hover:text-[#F2B329] transition-colors">
-                    Folding Cartons
                   </Link>
                 </li>
                 <li>

@@ -46,8 +46,8 @@ const portfolioTiles: PortfolioTile[] = [
   {
     id: "gable-box",
     title: "Kraft Carry Gable Box",
-    alt: "Custom gable carry box with handle and Australian Custom Boxes branding",
-    image: "/images/portfolio/custom-gable-box.jpg",
+    alt: "Kraft gable carry box with handle and Australian Custom Boxes branding",
+    image: "/images/portfolio/mailer-window-boxes.jpg",
     desktopClasses: "lg:col-start-2 lg:col-span-2 lg:row-start-2",
     tabletClasses: "sm:col-start-1 sm:col-span-1 sm:row-start-4 sm:row-span-1",
     mobileAspect: "aspect-[4/3]",
@@ -63,9 +63,9 @@ const portfolioTiles: PortfolioTile[] = [
   },
   {
     id: "mailer-window-boxes",
-    title: "Custom Tuck Top Product Boxes",
-    alt: "Custom tuck top retail product boxes with Australian branding alongside plants and candles",
-    image: "/images/portfolio/mailer-window-boxes.jpg",
+    title: "Custom Tuck Top Boxes",
+    alt: "Custom tuck top boxes with Australian Custom Boxes branding",
+    image: "/images/portfolio/custom-packaging-feature.png",
     desktopClasses: "lg:col-start-3 lg:col-span-2 lg:row-start-3",
     tabletClasses: "sm:col-start-1 sm:col-span-2 sm:row-start-5 sm:row-span-1",
     mobileAspect: "aspect-[4/3]",
@@ -174,7 +174,7 @@ export const PortfolioSection: React.FC = () => {
            ════════════════════════════════════════════════════════════════ */}
         <div className="mt-10 sm:mt-14 lg:mt-8">
           {/* Desktop Grid (≥1024px): compact 4-column mosaic */}
-          <div className="hidden lg:grid lg:grid-cols-4 lg:grid-rows-3 gap-4 lg:aspect-[1400/620] w-full">
+          <div className="hidden lg:grid lg:grid-cols-4 lg:grid-rows-3 gap-[0.833vw] lg:aspect-[1400/960] w-full">
             {portfolioTiles.map((tile) => (
               <div
                 key={tile.id}

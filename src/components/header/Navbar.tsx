@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { headerMegaMenuData, MegaMenuCategory } from "@/config/megaMenuData";
@@ -42,6 +43,7 @@ const navItems: NavItem[] = [
 ];
 
 export const Navbar: React.FC = () => {
+  const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileExpandedCat, setMobileExpandedCat] = useState<string | null>(null);
   const [activeMegaKey, setActiveMegaKey] = useState<string | null>(null);
@@ -78,6 +80,7 @@ export const Navbar: React.FC = () => {
   const activeCategory: MegaMenuCategory | null = activeMegaKey
     ? headerMegaMenuData[activeMegaKey] || null
     : null;
+  const quoteHref = pathname === "/" ? "#get-a-quote" : "/get-a-quote";
 
   return (
     <nav className="w-full bg-white/95 backdrop-blur-md border-b border-zinc-100 relative">
@@ -159,7 +162,7 @@ export const Navbar: React.FC = () => {
 
           {/* "Get a Quote" Button */}
           <Link
-            href="/get-a-quote"
+            href={quoteHref}
             onClick={closeMegaMenu}
             className="w-[150px] xl:w-[158.75px] h-[46px] xl:h-[48px] rounded-[999px] flex items-center justify-between pl-4 xl:pl-5 pr-1.5 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shrink-0"
             style={{
@@ -180,7 +183,7 @@ export const Navbar: React.FC = () => {
         {/* Mobile Hamburger Toggle & Quick Quote */}
         <div className="flex lg:hidden items-center gap-2 sm:gap-3">
           <Link
-            href="/get-a-quote"
+            href={quoteHref}
             className="sm:hidden h-[32px] px-3 rounded-full bg-[#F2B329] text-[#041F49] font-bold text-[11px] flex items-center gap-1 shadow-sm active:scale-95 transition-transform"
             style={{ boxShadow: "0px 6px 16px -6px rgba(242, 179, 41, 0.48)" }}
           >
@@ -308,7 +311,7 @@ export const Navbar: React.FC = () => {
             </Link>
 
             <Link
-              href="/get-a-quote"
+              href={quoteHref}
               onClick={() => setMobileMenuOpen(false)}
               className="w-full h-[46px] rounded-full bg-gold text-[#041F49] font-semibold text-sm flex items-center justify-between px-5 mt-2"
               style={{ boxShadow: "0px 18px 34px -18px rgba(242, 179, 41, 0.48)" }}

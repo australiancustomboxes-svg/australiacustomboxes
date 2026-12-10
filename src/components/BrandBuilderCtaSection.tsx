@@ -107,7 +107,7 @@ export const BrandBuilderCtaSection: React.FC<BrandBuilderCtaSectionProps> = ({
             <div className={`${compact ? "mt-4 sm:mt-5" : "mt-8 sm:mt-10"} flex flex-wrap items-center gap-3.5 sm:gap-4`}>
               {/* Button 1: "Get a Quote" */}
               <Link
-                href="/get-a-quote"
+                href={homepageCopy ? "#get-a-quote" : "/get-a-quote"}
                 className="group inline-flex items-center gap-3 bg-[#F2B329] hover:bg-[#e0a424] text-[#041F49] font-bold text-[13.5px] sm:text-[14px] pl-5 pr-2 py-2 rounded-full shadow-[0_12px_28px_-8px_rgba(242,179,41,0.45)] transition-all duration-200 active:scale-95"
                 style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
               >

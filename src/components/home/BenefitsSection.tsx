@@ -3,7 +3,6 @@ import React from "react";
 interface BenefitItem {
   id: string;
   title: string;
-  description: string;
   icon: React.ReactNode;
 }
 
@@ -117,31 +116,26 @@ const benefitsData: BenefitItem[] = [
   {
     id: "no-minimums",
     title: "Low Minimums",
-    description: "Start from just 50 boxes.",
     icon: BenefitIcons.one,
   },
   {
     id: "fast-turnaround",
     title: "Fast Turnaround",
-    description: "Produced in 6–8 business days after design approval.",
     icon: BenefitIcons.fast,
   },
   {
     id: "free-design-support",
     title: "Free Design Support",
-    description: "Professional help with your artwork.",
     icon: BenefitIcons.pen,
   },
   {
     id: "premium-print-quality",
     title: "Premium Print Quality",
-    description: "Sharp, vibrant, colour-matched results.",
     icon: BenefitIcons.print,
   },
   {
     id: "eco-friendly-materials",
     title: "Eco-Friendly Materials",
-    description: "Recyclable board, kraft stock and soy-based inks.",
     icon: BenefitIcons.leaf,
   },
 ];
@@ -149,7 +143,7 @@ const benefitsData: BenefitItem[] = [
 /**
  * BenefitsSection
  * Sourced directly from Figma CSS:
- * - Height: 187.64px
+ * - Compact height now that benefit descriptions are removed
  * - Background: #FFFFFF
  * - Contained inside .site-container to align margins with Header & Hero
  * - Vertical dividing lines between items
@@ -165,15 +159,15 @@ export const BenefitsSection: React.FC = () => {
       <div className="site-container">
         {/* 
           1. Desktop Layout (xl: >= 1280px):
-          Exact Figma 5-column row with vertical dividers and 187.64px height
+          Compact 5-column row with vertical dividers
         */}
-        <div className="hidden xl:grid grid-cols-5 min-h-[187.64px]">
+        <div className="hidden xl:grid grid-cols-5 min-h-[128px]">
           {benefitsData.map((item, index) => {
             const isLast = index === benefitsData.length - 1;
             return (
               <div
                 key={item.id}
-                className={`flex flex-col justify-start pt-[34px] pb-[32px] px-6 lg:px-7 transition-colors duration-200 hover:bg-slate-50/60 group ${
+                className={`flex flex-col justify-start pt-[22px] pb-[18px] px-6 lg:px-7 transition-colors duration-200 hover:bg-slate-50/60 group ${
                   !isLast ? "border-r border-[#E5EBF5]" : ""
                 }`}
               >
@@ -184,7 +178,7 @@ export const BenefitsSection: React.FC = () => {
 
                 {/* Title */}
                 <h3
-                  className="text-[#082E63] text-[16.3px] font-semibold leading-[26px] tracking-[-0.163px] mt-[13px]"
+                  className="text-[#082E63] text-[16.3px] font-semibold leading-[26px] tracking-[-0.163px] mt-[8px]"
                   style={{
                     fontFamily:
                       "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
@@ -194,18 +188,6 @@ export const BenefitsSection: React.FC = () => {
                   {item.title}
                 </h3>
 
-                {/* Description */}
-                <p
-                  className="text-[14.1px] font-normal leading-[21px] mt-[6px]"
-                  style={{
-                    fontFamily:
-                      "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
-                    fontWeight: 400,
-                    color: "rgba(8, 46, 99, 0.66)",
-                  }}
-                >
-                  {item.description}
-                </p>
               </div>
             );
           })}
@@ -240,15 +222,6 @@ export const BenefitsSection: React.FC = () => {
                     {item.title}
                   </h3>
 
-                  <p
-                    className="text-[11.5px] sm:text-[12.5px] font-normal leading-[1.4] mt-1 text-[#082E63]/70"
-                    style={{
-                      fontFamily:
-                        "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
-                    }}
-                  >
-                    {item.description}
-                  </p>
                 </div>
               </div>
             );

@@ -57,7 +57,7 @@ export const QuoteCtaSection: React.FC = () => {
           <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
             {/* Primary Button: "Get a Free Quote" */}
             <Link
-              href="/get-a-quote"
+              href="#get-a-quote"
               className="group h-[42px] sm:h-[50px] w-auto sm:w-[205px] rounded-full bg-[#082E63] text-white font-semibold text-[13px] sm:text-[14.5px] leading-[22px] tracking-[0.01em] pl-4 sm:pl-6 pr-1.5 flex items-center justify-between gap-3 transition-colors hover:bg-[#041F49] shadow-sm select-none"
               style={{
                 fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
@@ -93,7 +93,7 @@ export const QuoteCtaSection: React.FC = () => {
            ════════════════════════════════════════════════════════════════ */}
         <div className="shrink-0 self-center lg:self-center mt-2 lg:mt-0">
           <Link
-            href="/get-a-quote"
+            href="#get-a-quote"
             aria-label="Get a quote — Since 2019 · Made in Australia"
             className="group relative block w-[120px] h-[120px] sm:w-[140px] sm:h-[140px] lg:w-[155px] lg:h-[155px] xl:w-[170px] xl:h-[170px] transition-transform duration-300 hover:scale-[1.03]"
           >

@@ -2,21 +2,66 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 export interface BoxStyleTab {
   id: string;
   num: string;
   title: string;
+  image: string;
+  href: string;
 }
 
 export const boxStylesList: BoxStyleTab[] = [
-  { id: "01", num: "01", title: "Two-Piece Box Style" },
-  { id: "02", num: "02", title: "Gable Box Style" },
-  { id: "03", num: "03", title: "Tuck Top Box Style" },
-  { id: "04", num: "04", title: "6 Corner Box Style" },
-  { id: "05", num: "05", title: "Mailer Box Style" },
-  { id: "06", num: "06", title: "Auto Lock Box Style" },
-  { id: "07", num: "07", title: "Hang Tab Box Style" },
+  {
+    id: "01",
+    num: "01",
+    title: "Two-Piece Box Style",
+    image: "/images/box-styles/two-piece-box-style.webp",
+    href: "/custom-rigid-boxes",
+  },
+  {
+    id: "02",
+    num: "02",
+    title: "Gable Box Style",
+    image: "/images/box-styles/gable-box-style.webp",
+    href: "/product/custom-gable-boxes",
+  },
+  {
+    id: "03",
+    num: "03",
+    title: "Tuck Top Box Style",
+    image: "/images/box-styles/tuck-top-box-style.webp",
+    href: "/product/custom-tuck-top-auto-lock-boxes",
+  },
+  {
+    id: "04",
+    num: "04",
+    title: "6 Corner Box Style",
+    image: "/images/box-styles/6-corners-box-style.webp",
+    href: "/product/custom-six-corner-boxes",
+  },
+  {
+    id: "05",
+    num: "05",
+    title: "Mailer Box Style",
+    image: "/images/box-styles/mailer-box-style.webp",
+    href: "/custom-mailer-boxes",
+  },
+  {
+    id: "06",
+    num: "06",
+    title: "Auto Lock Box Style",
+    image: "/images/box-styles/auto-lock-box-style.webp",
+    href: "/product/custom-auto-lock-bottom-boxes",
+  },
+  {
+    id: "07",
+    num: "07",
+    title: "Hang Tab Box Style",
+    image: "/images/box-styles/hang-tab-box-style.webp",
+    href: "/product/custom-hang-tab-boxes",
+  },
 ];
 
 /**
@@ -36,6 +81,8 @@ export const boxStylesList: BoxStyleTab[] = [
  */
 export const BoxStylesSection: React.FC = () => {
   const [activeTabId, setActiveTabId] = useState<string>("01");
+  const activeStyle =
+    boxStylesList.find((item) => item.id === activeTabId) ?? boxStylesList[0];
 
   return (
     <section
@@ -52,7 +99,7 @@ export const BoxStylesSection: React.FC = () => {
           <EyebrowLabel />
           <SectionHeading />
           <BodyDescription />
-          <BoxStyleTabs activeTabId={activeTabId} setActiveTabId={setActiveTabId} />
+          <BoxStyleTabs activeTabId={activeTabId} onActiveStyleChange={setActiveTabId} />
         </div>
 
         {/* Portrait photo card */}
@@ -61,8 +108,8 @@ export const BoxStylesSection: React.FC = () => {
           style={{ aspectRatio: "775.11 / 860" }}
         >
           <Image
-            src="/images/box-styles/Two-Piece Box Style.webp"
-            alt="Custom Two-Piece Rigid Box Style with Gold Tray for Jewellery and Luxury Packaging"
+            src={activeStyle.image}
+            alt={`${activeStyle.title} packaging preview`}
             fill
             sizes="100vw"
             className="object-cover object-center"
@@ -110,7 +157,7 @@ export const BoxStylesSection: React.FC = () => {
           <EyebrowLabel />
           <SectionHeading />
           <BodyDescription />
-          <BoxStyleTabs activeTabId={activeTabId} setActiveTabId={setActiveTabId} />
+          <BoxStyleTabs activeTabId={activeTabId} onActiveStyleChange={setActiveTabId} />
         </div>
 
         {/* Right Column: Group 432 (Photo Card + Specs) */}
@@ -131,8 +178,8 @@ export const BoxStylesSection: React.FC = () => {
             }}
           >
             <Image
-              src="/images/box-styles/Two-Piece Box Style.webp"
-              alt="Custom Two-Piece Rigid Box Style with Gold Tray for Jewellery and Luxury Packaging"
+              src={activeStyle.image}
+              alt={`${activeStyle.title} packaging preview`}
               fill
               sizes="(max-width: 1280px) 42vw, (max-width: 1536px) 41vw, 775px"
               className="object-cover object-center"
@@ -220,26 +267,24 @@ function BodyDescription() {
 
 function BoxStyleTabs({
   activeTabId,
-  setActiveTabId,
+  onActiveStyleChange,
 }: {
   activeTabId: string;
-  setActiveTabId: (id: string) => void;
+  onActiveStyleChange: (id: string) => void;
 }) {
   return (
-    <div
-      role="tablist"
-      aria-label="Box styles selector"
+    <nav
+      aria-label="Explore box styles"
       className="w-full border-t border-[rgba(245,248,255,0.14)]"
     >
       {boxStylesList.map((item) => {
         const isActive = item.id === activeTabId;
         return (
-          <button
+          <Link
             key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={isActive}
-            onClick={() => setActiveTabId(item.id)}
+            href={item.href}
+            onMouseEnter={() => onActiveStyleChange(item.id)}
+            onFocus={() => onActiveStyleChange(item.id)}
             className={`w-full border-b border-[rgba(245,248,255,0.14)] flex items-center justify-between text-left transition-colors duration-200 cursor-pointer group ${
               isActive ? "text-white" : "text-[rgba(245,248,255,0.66)] hover:text-white"
             }`}
@@ -298,10 +343,10 @@ function BoxStyleTabs({
                 strokeLinejoin="round"
               />
             </svg>
-          </button>
+          </Link>
         );
       })}
-    </div>
+    </nav>
   );
 }
 

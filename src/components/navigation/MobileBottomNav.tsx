@@ -25,6 +25,7 @@ export const MobileBottomNav: React.FC = () => {
   const [prevPathname, setPrevPathname] = useState(pathname);
   const [activeCategoryKey, setActiveCategoryKey] = useState<string>("shop");
   const [expandedCol, setExpandedCol] = useState<string | null>(null);
+  const quoteHref = pathname === "/" ? "#get-a-quote" : "/get-a-quote";
 
   // Close drawer cleanly whenever route changes
   if (prevPathname !== pathname) {
@@ -289,7 +290,7 @@ export const MobileBottomNav: React.FC = () => {
               </a>
 
               <Link
-                href="/get-a-quote"
+                href={quoteHref}
                 onClick={() => setMenuOpen(false)}
                 className="flex-[1.5] h-11 rounded-full bg-[#F2B329] text-[#041F49] font-bold text-xs flex items-center justify-center gap-1.5 shadow-md hover:bg-[#e0a424] transition-colors"
               >
@@ -374,7 +375,7 @@ export const MobileBottomNav: React.FC = () => {
 
             {/* Tab 3: Instant Quote */}
             <Link
-              href="/get-a-quote"
+              href={quoteHref}
               onClick={() => setMenuOpen(false)}
               className={`flex flex-col items-center justify-center py-0.5 transition-all duration-200 rounded-xl group ${
                 isQuoteActive ? "text-[#0066FF]" : "text-zinc-400 hover:text-[#041F49]"

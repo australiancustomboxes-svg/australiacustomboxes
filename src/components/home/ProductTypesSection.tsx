@@ -25,7 +25,7 @@ export const productTypesData: ProductTypeItem[] = [
     image: "/images/products/mailer-boxes.webp",
     moq: "From 50 boxes",
     leadTime: "6–8 business days",
-    title: "Mailer Boxes",
+    title: "Custom Mailer Boxes",
     description: "Tuck-front corrugated mailers that post safely and open like a gift.",
     tags: ["Full Colour", "Kraft", "With Inserts"],
     footerNote: "Free 3D mockup",
@@ -37,7 +37,7 @@ export const productTypesData: ProductTypeItem[] = [
     image: "/images/products/gable-boxes.webp",
     moq: "From 50 boxes",
     leadTime: "6–8 business days",
-    title: "Gable Boxes",
+    title: "Custom Gable Boxes",
     description: "Paperboard carry boxes with a built-in handle for meals and treats.",
     tags: ["Built-in Handle", "Food-Grade Board", "Kraft or White"],
     footerNote: "Free 3D mockup",
@@ -61,7 +61,7 @@ export const productTypesData: ProductTypeItem[] = [
     image: "/images/products/granola-display-box.webp",
     moq: "From 50 boxes",
     leadTime: "6–8 business days",
-    title: "Display Boxes",
+    title: "Custom Display Boxes",
     description: "Counter-ready display boxes that put your product right at checkout.",
     tags: ["Tear-Away Lid", "Header Card", "Full Colour"],
     footerNote: "Free 3D mockup",
@@ -85,7 +85,7 @@ export const productTypesData: ProductTypeItem[] = [
     image: "/images/products/bakery-boxes.webp",
     moq: "From 50 boxes",
     leadTime: "6–8 business days",
-    title: "Bakery Boxes",
+    title: "Custom Bakery Boxes",
     description: "Cake, cupcake and pastry boxes with clear view windows and inserts.",
     tags: ["Clear Window", "Cupcake Inserts", "Kraft or White"],
     footerNote: "Free 3D mockup",
@@ -97,7 +97,7 @@ export const productTypesData: ProductTypeItem[] = [
     image: "/images/products/candle-boxes.webp",
     moq: "From 50 boxes",
     leadTime: "6–8 business days",
-    title: "Candle Boxes",
+    title: "Custom Candle Boxes",
     description: "Snug-fit boxes and inserts that protect glass jars and pillar candles.",
     tags: ["Jar Inserts", "Carton or Rigid", "Foil Stamping"],
     footerNote: "Free 3D mockup",
@@ -302,7 +302,7 @@ export const ProductTypesSection: React.FC = () => {
               fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
             }}
           >
-            <span>Explore all custom boxes</span>
+            <span>Explore All Custom Packaging Solutions</span>
             <ArrowRight className="w-4 h-4 stroke-[2.5]" />
           </Link>
         </div>

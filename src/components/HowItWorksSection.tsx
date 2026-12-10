@@ -86,6 +86,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({
   const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
 
   const activeStepsData = homepageCopy ? homepageStepsData : stepsData;
+  const quoteHref = homepageCopy ? "#get-a-quote" : "/get-a-quote";
   const currentStep =
     activeStepsData.find((s) => s.step === activeStep) || activeStepsData[0];
 
@@ -135,7 +136,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({
           }`}
         >
           <Link
-            href="/get-a-quote"
+            href={quoteHref}
             className="group inline-flex items-center gap-2 text-white font-semibold text-[13.5px] leading-snug border-b-2 border-white pb-1 transition-colors hover:text-[#F2B329] hover:border-[#F2B329]"
             style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
           >
@@ -334,7 +335,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({
           <div className="hidden lg:flex flex-col items-end shrink-0 pt-0.5">
             {/* Link: "Start with step one" */}
             <Link
-              href="/get-a-quote"
+              href={quoteHref}
               className="group inline-flex items-center gap-2 text-white font-semibold text-[13.5px] leading-snug border-b-2 border-white pb-1 transition-colors hover:text-[#F2B329] hover:border-[#F2B329]"
               style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
             >
