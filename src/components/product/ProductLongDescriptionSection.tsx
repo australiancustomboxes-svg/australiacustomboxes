@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { ProductItem, ProductDescriptionSection } from "@/config/productsData";
 import type { ProductContentDoc } from "@/config/productContentData";
 
@@ -67,8 +69,7 @@ export default function ProductLongDescriptionSection({
     setScrollProgress(Math.min(1, Math.max(0, el.scrollTop / maxScroll)));
   };
 
-  // Smooth navy indicator bar on right matching Figma (starts at 52%, fills to 100% on scroll)
-  const indicatorHeightPercent = 52 + scrollProgress * 48;
+  const sizeSpec = contentDoc?.specRows.find((row) => /^(custom )?size$/i.test(row.label));
 
   return (
     <section
@@ -77,49 +78,109 @@ export default function ProductLongDescriptionSection({
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
       <div className="site-container">
-        <div className="relative flex items-stretch gap-4 sm:gap-6">
-          {/* Scrollable Long-Form Content Area (Native scrollbar hidden; custom Figma track on right) */}
-          <div
-            ref={scrollContainerRef}
-            onScroll={handleScroll}
-            className="flex-1 max-h-[300px] sm:max-h-[330px] overflow-y-auto pr-2 sm:pr-4 space-y-6 sm:space-y-7 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-          >
-            {sections.map((sec, idx) => (
-              <div key={`${sec.headingNormal}-${idx}`}>
-                <h2
-                  className="text-[24px] sm:text-[28px] lg:text-[34px] text-[#041F49] leading-[1.15] tracking-[-0.02em] mb-2.5 sm:mb-3"
-                  style={{ fontWeight: 300 }}
-                >
-                  <span>{sec.headingNormal}</span>
-                  {sec.headingItalic && (
-                    <>
-                      {" "}
-                      <span className="italic">{sec.headingItalic}</span>
-                    </>
-                  )}
-                </h2>
-
-                <div
-                  className="space-y-2.5 text-[12.5px] sm:text-[13.5px] text-[#334155] leading-[1.62]"
-                  style={{ fontWeight: 300 }}
-                >
-                  {sec.paragraphs.map((para, pIdx) => (
-                    <p key={pIdx}>{para}</p>
-                  ))}
+        <div className="grid grid-cols-1 items-start gap-4 sm:gap-6 lg:grid-cols-12">
+          <aside className="space-y-3 lg:col-span-4">
+            <div className="rounded-xl border border-[#E5EBF5] bg-white p-4 shadow-sm sm:p-5">
+              <h2 className="mb-3 text-[15px] font-bold tracking-tight text-[#041F49] sm:text-[17px]">
+                Build as Per Your Specification
+              </h2>
+              <dl className="divide-y divide-[#E5EBF5]">
+                <div className="py-2">
+                  <dt className="text-[10px] font-bold uppercase tracking-[1.2px] text-[#041F49]">
+                    Custom Size
+                  </dt>
+                  <dd className="mt-0.5 text-[11px] leading-relaxed text-[#64748B]">
+                    {sizeSpec?.value || "Sized to your product dimensions"}
+                  </dd>
                 </div>
-              </div>
-            ))}
-          </div>
+                <div className="py-2">
+                  <dt className="text-[10px] font-bold uppercase tracking-[1.2px] text-[#041F49]">
+                    Material
+                  </dt>
+                  <dd className="mt-0.5 text-[11px] leading-relaxed text-[#64748B]">
+                    {product.material}
+                  </dd>
+                </div>
+                <div className="py-2">
+                  <dt className="text-[10px] font-bold uppercase tracking-[1.2px] text-[#041F49]">
+                    Turnaround Time
+                  </dt>
+                  <dd className="mt-0.5 text-[11px] leading-relaxed text-[#64748B]">
+                    {product.leadTime}
+                  </dd>
+                </div>
+                <div className="pt-2">
+                  <dt className="text-[10px] font-bold uppercase tracking-[1.2px] text-[#041F49]">
+                    Minimum Order
+                  </dt>
+                  <dd className="mt-0.5 text-[11px] leading-relaxed text-[#64748B]">
+                    Starting from {product.minQty}
+                  </dd>
+                </div>
+              </dl>
+            </div>
 
-          {/* Custom Right Vertical Progress Track (Matches Figma Navy + Light Slate Line) */}
-          <div
-            aria-hidden="true"
-            className="w-[2px] bg-[#E2E8F0] relative shrink-0 rounded-full overflow-hidden"
-          >
-            <div
-              className="w-full bg-[#041F49] transition-all duration-150 ease-out"
-              style={{ height: `${indicatorHeightPercent}%` }}
-            />
+            <div className="rounded-xl border border-[#E5EBF5] bg-[#F4F7FB] p-4">
+              <p className="text-[12px] font-semibold text-[#041F49]">
+                Not sure what you need?
+              </p>
+              <Link
+                href="/contact-us"
+                className="group mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#041F49] underline decoration-1 underline-offset-2 hover:text-[#986400]"
+              >
+                Talk to our team
+                <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+          </aside>
+
+          <div className="min-w-0 lg:col-span-8">
+            <div className="relative flex items-stretch gap-2 sm:gap-3">
+              <div
+                ref={scrollContainerRef}
+                onScroll={handleScroll}
+                className="max-h-[300px] flex-1 space-y-6 overflow-y-auto rounded-xl border border-[#E5EBF5] bg-[#FAFBFD] p-4 pr-3 sm:max-h-[330px] sm:space-y-7 sm:p-5 sm:pr-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+              >
+                {sections.map((sec, idx) => (
+                  <div key={`${sec.headingNormal}-${idx}`}>
+                    <h2
+                      className="mb-2.5 text-[22px] leading-[1.15] tracking-[-0.02em] text-[#041F49] sm:mb-3 sm:text-[26px] lg:text-[30px]"
+                      style={{ fontWeight: 300 }}
+                    >
+                      <span>{sec.headingNormal}</span>
+                      {sec.headingItalic && (
+                        <>
+                          {" "}
+                          <span className="italic">{sec.headingItalic}</span>
+                        </>
+                      )}
+                    </h2>
+
+                    <div
+                      className="space-y-2.5 text-[12.5px] leading-[1.62] text-[#334155] sm:text-[13.5px]"
+                      style={{ fontWeight: 300 }}
+                    >
+                      {sec.paragraphs.map((para, pIdx) => (
+                        <p key={pIdx}>{para}</p>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="relative w-[3px] shrink-0 overflow-hidden rounded-full bg-[#E2E8F0]"
+              >
+                <div
+                  className="absolute left-0 w-full rounded-full bg-[#94A3B8] transition-all duration-150 ease-out"
+                  style={{
+                    height: "18%",
+                    top: `${scrollProgress * 82}%`,
+                  }}
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>

@@ -34,15 +34,7 @@ const TABS: { key: ProductTabKey; label: string }[] = [
   { key: "faq", label: "FAQ" },
 ];
 
-export default function ProductTabsSection({
-  product,
-  contentDoc,
-  activeTab,
-  onTabChange,
-}: ProductTabsSectionProps) {
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-  const shortProductName = product.title.replace(/^Custom\s+/i, "");
-
+function getProductSpecRows(product: ProductItem, contentDoc?: ProductContentDoc) {
   const isFood = product.categorySlug.includes("food") || product.categorySlug.includes("bakery");
   const isMailer = product.categorySlug.includes("mailer");
 
@@ -97,10 +89,73 @@ export default function ProductTabsSection({
     },
   ];
 
-  const specRows =
-    contentDoc?.specRows && contentDoc.specRows.length > 0
-      ? contentDoc.specRows
-      : defaultSpecRows;
+  return contentDoc?.specRows?.length ? contentDoc.specRows : defaultSpecRows;
+}
+
+export function ProductSpecificationsSection({
+  product,
+  contentDoc,
+}: Pick<ProductTabsSectionProps, "product" | "contentDoc">) {
+  const specRows = getProductSpecRows(product, contentDoc);
+
+  return (
+    <section
+      aria-labelledby="product-specification-sheet-heading"
+      className="w-full bg-white pt-2 pb-8 sm:pt-3 sm:pb-10 lg:pt-4 lg:pb-12"
+      style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
+    >
+      <div className="site-container">
+        <div className="mx-auto max-w-[900px] rounded-[28px] bg-[#041F49] px-6 py-7 text-white sm:px-10 sm:py-9 lg:px-14 lg:py-10">
+          <div className="mx-auto max-w-[700px]">
+            <div className="mb-3 flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#F2B329]" aria-hidden="true" />
+              <span className="text-[9.5px] font-bold uppercase tracking-[2px] text-white/75">
+                SPECIFICATIONS
+              </span>
+            </div>
+
+            <h2
+              id="product-specification-sheet-heading"
+              className="mb-6 text-[30px] leading-[1.05] tracking-[-0.02em] sm:text-[38px]"
+              style={{ fontWeight: 300 }}
+            >
+              <span>Made to </span>
+              <span className="text-[#F2B329] italic">your</span>
+              <br />
+              <span className="text-[#F2B329] italic">spec sheet.</span>
+            </h2>
+
+            <div className="divide-y divide-white/15 border-y border-white/15">
+              {specRows.map((row) => (
+                <div
+                  key={row.label}
+                  className="grid grid-cols-1 gap-1.5 py-2.5 sm:grid-cols-12 sm:gap-6 sm:py-3"
+                >
+                  <div className="text-[9.5px] font-bold uppercase tracking-[1.8px] text-[#F2B329] sm:col-span-3">
+                    {row.label}
+                  </div>
+                  <div className="text-[12px] leading-[1.5] text-white/90 sm:col-span-9 sm:text-[13px]">
+                    {row.value}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function ProductTabsSection({
+  product,
+  contentDoc,
+  activeTab,
+  onTabChange,
+}: ProductTabsSectionProps) {
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const shortProductName = product.title.replace(/^Custom\s+/i, "");
+  const specRows = getProductSpecRows(product, contentDoc);
 
   return (
     <section
@@ -166,7 +221,7 @@ export default function ProductTabsSection({
       </div>
 
       {/* ════════════════════════════════════════════════════════════════
-          2. OVERVIEW SECTION (LIGHT FIGMA LAYOUT) OR DARK NAVY TAB CARD
+          2. OVERVIEW SECTION (LIGHT FIGMA LAYOUT) OR WHITE TAB CARD
          ════════════════════════════════════════════════════════════════ */}
       {activeTab === "overview" ? (
         <div className="w-full bg-[#F7F8FA] py-8 sm:py-10 lg:py-11 border-b border-gray-100">
@@ -318,40 +373,40 @@ export default function ProductTabsSection({
           </div>
         </div>
       ) : (
-        <div className="site-container py-10 sm:py-14 lg:py-16">
-          <div className="w-full rounded-[28px] sm:rounded-[40px] lg:rounded-[48px] bg-[#041F49] text-white px-6 sm:px-12 lg:px-20 py-12 sm:py-16 lg:py-20 shadow-[0_24px_60px_-15px_rgba(4,31,73,0.3)]">
+        <div className="site-container pt-6 pb-2 sm:pt-8 sm:pb-3 lg:pt-10 lg:pb-4">
+          <div className="w-full rounded-[28px] sm:rounded-[40px] lg:rounded-[48px] border border-[#E5EBF5] bg-white text-[#041F49] px-6 sm:px-12 lg:px-20 py-8 sm:py-10 lg:py-12 shadow-[0_8px_32px_-12px_rgba(4,31,73,0.12)]">
             <div className="max-w-[760px] mx-auto">
               {/* TAB 1: SPECIFICATIONS (Default Figma View: "Made to your spec sheet.") */}
               {activeTab === "specifications" && (
                 <div>
                   <div className="flex items-center gap-2 mb-4">
                     <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
-                    <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-white/75">
+                    <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-[#041F49]/70">
                       SPECIFICATIONS
                     </span>
                   </div>
 
                   <h2
-                    className="text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.02em] mb-10 sm:mb-12"
+                    className="text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.02em] mb-6 sm:mb-8"
                     style={{ fontWeight: 300 }}
                   >
-                    <span className="text-white">Made to </span>
+                    <span className="text-[#041F49]">Made to </span>
                     <span className="text-[#F2B329] italic">your</span>
                     <br />
                     <span className="text-[#F2B329] italic">spec sheet.</span>
                   </h2>
 
-                  <div className="divide-y divide-white/10 border-b border-white/10">
+                  <div className="divide-y divide-[#E5EBF5] border-b border-[#E5EBF5]">
                     {specRows.map((row) => (
                       <div
                         key={row.label}
-                        className="py-3.5 sm:py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-6 items-baseline"
+                        className="py-2.5 sm:py-3 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-6 items-baseline"
                       >
                         <div className="sm:col-span-4 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-[1.8px] text-[#F2B329]">
                           {row.label}
                         </div>
                         <div
-                          className="sm:col-span-8 text-[12.5px] sm:text-[13.5px] text-white/90 leading-[1.55]"
+                          className="sm:col-span-8 text-[12.5px] sm:text-[13.5px] text-[#334155] leading-[1.55]"
                           style={{ fontWeight: 300 }}
                         >
                           {row.value}
@@ -367,20 +422,20 @@ export default function ProductTabsSection({
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
-                  <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-white/75">
+                  <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-[#041F49]/70">
                     MATERIALS &amp; BOARD STOCK
                   </span>
                 </div>
 
                 <h2
-                  className="text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.02em] mb-8"
+                  className="text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.02em] mb-6"
                   style={{ fontWeight: 300 }}
                 >
-                  <span className="text-white">Strength meets </span>
+                  <span className="text-[#041F49]">Strength meets </span>
                   <span className="text-[#F2B329] italic">sustainability.</span>
                 </h2>
 
-                <div className="divide-y divide-white/10 border-t border-b border-white/10">
+                <div className="divide-y divide-[#E5EBF5] border-t border-b border-[#E5EBF5]">
                   {[
                     {
                       name: "E-Flute & B-Flute Corrugated",
@@ -399,11 +454,11 @@ export default function ProductTabsSection({
                       desc: "Non-bending presentation board wrapped in textured art paper for keepsake unboxing experiences.",
                     },
                   ].map((mat) => (
-                    <div key={mat.name} className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                    <div key={mat.name} className="py-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
                       <div className="sm:col-span-4 text-[12px] font-bold uppercase tracking-wider text-[#F2B329]">
                         {mat.name}
                       </div>
-                      <div className="sm:col-span-8 text-[13.5px] text-white/85 font-light leading-relaxed">
+                      <div className="sm:col-span-8 text-[13.5px] text-[#556987] font-light leading-relaxed">
                         {mat.desc}
                       </div>
                     </div>
@@ -417,20 +472,20 @@ export default function ProductTabsSection({
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
-                  <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-white/75">
+                  <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-[#041F49]/70">
                     HOW IT WORKS
                   </span>
                 </div>
 
                 <h2
-                  className="text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.02em] mb-8"
+                  className="text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.02em] mb-6"
                   style={{ fontWeight: 300 }}
                 >
-                  <span className="text-white">From idea to </span>
+                  <span className="text-[#041F49]">From idea to </span>
                   <span className="text-[#F2B329] italic">doorstep.</span>
                 </h2>
 
-                <div className="divide-y divide-white/10 border-t border-b border-white/10">
+                <div className="divide-y divide-[#E5EBF5] border-t border-b border-[#E5EBF5]">
                   {[
                     {
                       step: "01 / REQUEST QUOTE",
@@ -449,11 +504,11 @@ export default function ProductTabsSection({
                       text: "Produced in 6–8 business days after proof approval and delivered across Sydney, Melbourne, Brisbane, Perth, and regional Australia.",
                     },
                   ].map((s) => (
-                    <div key={s.step} className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
+                    <div key={s.step} className="py-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6">
                       <div className="sm:col-span-4 text-[10.5px] font-bold uppercase tracking-[1.8px] text-[#F2B329]">
                         {s.step}
                       </div>
-                      <div className="sm:col-span-8 text-[13.5px] text-white/85 font-light leading-relaxed">
+                      <div className="sm:col-span-8 text-[13.5px] text-[#556987] font-light leading-relaxed">
                         {s.text}
                       </div>
                     </div>
@@ -467,7 +522,7 @@ export default function ProductTabsSection({
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
-                  <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-white/75">
+                  <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-[#041F49]/70">
                     INDUSTRIES
                   </span>
                 </div>
@@ -476,11 +531,11 @@ export default function ProductTabsSection({
                   className="text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.02em] mb-6"
                   style={{ fontWeight: 300 }}
                 >
-                  <span className="text-white">Tailored for </span>
+                  <span className="text-[#041F49]">Tailored for </span>
                   <span className="text-[#F2B329] italic">how you sell.</span>
                 </h2>
 
-                <p className="text-[14px] text-white/75 font-light mb-8 leading-relaxed">
+                <p className="text-[14px] text-[#556987] font-light mb-6 leading-relaxed">
                   {product.title} are engineered across Australian retail, hospitality, e-commerce, and gifting workflows:
                 </p>
 
@@ -488,13 +543,13 @@ export default function ProductTabsSection({
                   {product.industry.map((ind) => (
                     <div
                       key={ind}
-                      className="p-5 rounded-2xl bg-white/[0.04] border border-white/10"
+                      className="p-4 rounded-2xl bg-[#F7F8FA] border border-[#E5EBF5]"
                     >
                       <div className="text-[11px] font-bold uppercase tracking-[1.8px] text-[#F2B329] mb-1.5">
                         INDUSTRY FIT
                       </div>
-                      <h3 className="text-[16px] font-bold text-white mb-1">{ind}</h3>
-                      <p className="text-[12.5px] text-white/70 font-light leading-relaxed">
+                      <h3 className="text-[16px] font-bold text-[#041F49] mb-1">{ind}</h3>
+                      <p className="text-[12.5px] text-[#556987] font-light leading-relaxed">
                         Custom inserts, barrier stocks, and scuff-resistant finishes built for {ind.toLowerCase()} standards.
                       </p>
                     </div>
@@ -508,7 +563,7 @@ export default function ProductTabsSection({
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
-                  <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-white/75">
+                  <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-[#041F49]/70">
                     PRODUCT DESCRIPTION
                   </span>
                 </div>
@@ -517,11 +572,11 @@ export default function ProductTabsSection({
                   className="text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.02em] mb-6"
                   style={{ fontWeight: 300 }}
                 >
-                  <span className="text-white">Every detail, </span>
+                  <span className="text-[#041F49]">Every detail, </span>
                   <span className="text-[#F2B329] italic">considered.</span>
                 </h2>
 
-                <div className="space-y-4 text-[14px] sm:text-[15px] text-white/85 font-light leading-[1.75]">
+                <div className="space-y-4 text-[14px] sm:text-[15px] text-[#556987] font-light leading-[1.75]">
                   {contentDoc?.descriptionTabParagraphs && contentDoc.descriptionTabParagraphs.length > 0 ? (
                     contentDoc.descriptionTabParagraphs.map((para, idx) => (
                       <p key={idx}>{para}</p>
@@ -529,10 +584,10 @@ export default function ProductTabsSection({
                   ) : (
                     <>
                       <p>
-                        The <strong className="text-white font-semibold">{product.title}</strong> combines durable structural engineering with tactile print finishes designed to elevate unboxing across Australian retail and courier delivery.
+                        The <strong className="text-[#041F49] font-semibold">{product.title}</strong> combines durable structural engineering with tactile print finishes designed to elevate unboxing across Australian retail and courier delivery.
                       </p>
                       <p>
-                        Produced using <strong className="text-white font-semibold">{product.material}</strong>, each unit features precision creasing for effortless folding and crisp corner alignment.
+                        Produced using <strong className="text-[#041F49] font-semibold">{product.material}</strong>, each unit features precision creasing for effortless folding and crisp corner alignment.
                       </p>
                     </>
                   )}
@@ -545,28 +600,28 @@ export default function ProductTabsSection({
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
-                  <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-white/75">
+                  <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-[#041F49]/70">
                     CUSTOMER REVIEWS
                   </span>
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                   <h2
                     className="text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.02em]"
                     style={{ fontWeight: 300 }}
                   >
-                    <span className="text-white">Trusted by </span>
+                    <span className="text-[#041F49]">Trusted by </span>
                     <span className="text-[#F2B329] italic">Aussie brands.</span>
                   </h2>
 
-                  <div className="flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full">
+                  <div className="flex items-center gap-2 bg-[#F4F7FB] px-4 py-2 rounded-full">
                     <div className="flex items-center text-[#F2B329]">
                       {[...Array(5)].map((_, idx) => (
                         <Star key={idx} className="w-3.5 h-3.5 fill-[#F2B329]" />
                       ))}
                     </div>
-                    <span className="text-sm font-bold text-white">{product.rating.toFixed(1)}</span>
-                    <span className="text-xs text-white/70">({product.reviewsCount} reviews)</span>
+                    <span className="text-sm font-bold text-[#041F49]">{product.rating.toFixed(1)}</span>
+                    <span className="text-xs text-[#556987]">({product.reviewsCount} reviews)</span>
                   </div>
                 </div>
 
@@ -583,13 +638,13 @@ export default function ProductTabsSection({
                   ].map((rev) => (
                     <div
                       key={rev.author}
-                      className="p-5 rounded-2xl bg-white/[0.04] border border-white/10"
+                      className="p-4 rounded-2xl bg-[#F7F8FA] border border-[#E5EBF5]"
                     >
                       <div className="text-[#F2B329] text-xs mb-2">★★★★★</div>
-                      <p className="text-[13px] text-white/85 font-light leading-relaxed mb-3">
+                      <p className="text-[13px] text-[#556987] font-light leading-relaxed mb-3">
                         &ldquo;{rev.quote}&rdquo;
                       </p>
-                      <div className="text-[11px] font-semibold text-white/60 uppercase tracking-wider">
+                      <div className="text-[11px] font-semibold text-[#64748B] uppercase tracking-wider">
                         {rev.author}
                       </div>
                     </div>
@@ -603,20 +658,20 @@ export default function ProductTabsSection({
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
-                  <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-white/75">
+                  <span className="text-[10.5px] font-bold uppercase tracking-[2.6px] text-[#041F49]/70">
                     FREQUENTLY ASKED QUESTIONS
                   </span>
                 </div>
 
                 <h2
-                  className="text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.02em] mb-8"
+                  className="text-[36px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.02em] mb-6"
                   style={{ fontWeight: 300 }}
                 >
-                  <span className="text-white">Before you </span>
+                  <span className="text-[#041F49]">Before you </span>
                   <span className="text-[#F2B329] italic">order.</span>
                 </h2>
 
-                <div className="divide-y divide-white/10 border-t border-b border-white/10">
+                <div className="divide-y divide-[#E5EBF5] border-t border-b border-[#E5EBF5]">
                   {(contentDoc?.faqs && contentDoc.faqs.length > 0
                     ? contentDoc.faqs.map((f) => ({ q: f.question, a: f.answer }))
                     : [
@@ -636,21 +691,21 @@ export default function ProductTabsSection({
                   ).map((item, idx) => {
                     const isOpen = openFaqIdx === idx;
                     return (
-                      <div key={item.q} className="py-4">
+                      <div key={item.q} className="py-3">
                         <button
                           type="button"
                           onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                           className="w-full flex items-center justify-between gap-4 text-left cursor-pointer"
                         >
-                          <span className="text-[14px] sm:text-[15px] font-semibold text-white">
+                          <span className="text-[14px] sm:text-[15px] font-semibold text-[#041F49]">
                             {item.q}
                           </span>
-                          <span className="w-7 h-7 rounded-full border border-white/25 flex items-center justify-center text-[#F2B329] shrink-0 text-sm">
+                          <span className="w-7 h-7 rounded-full border border-[#CBD5E1] flex items-center justify-center text-[#986400] shrink-0 text-sm">
                             {isOpen ? "−" : "+"}
                           </span>
                         </button>
                         {isOpen && (
-                          <p className="mt-2.5 text-[13px] text-white/75 font-light leading-relaxed pr-8">
+                          <p className="mt-2.5 text-[13px] text-[#556987] font-light leading-relaxed pr-8">
                             {item.a}
                           </p>
                         )}

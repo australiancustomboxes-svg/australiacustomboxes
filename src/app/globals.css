@@ -44,6 +44,21 @@
   --color-warning: #ffc107;
 }
 
+/* Keep solid navy CTA buttons consistent across the site. */
+:is(a, button):not(:disabled):not([aria-disabled="true"])[class~="bg-[#041F49]"]:hover,
+:is(a, button):not(:disabled):not([aria-disabled="true"])[class~="bg-[#082E63]"]:hover,
+:is(a, button):not(:disabled):not([aria-disabled="true"])[class~="bg-[#0D2653]"]:hover,
+:is(a, button):not(:disabled):not([aria-disabled="true"])[class~="bg-[#072559]"]:hover,
+:is(a, button):not(:disabled):not([aria-disabled="true"])[class~="bg-[#072d68]"]:hover,
+:is(a, button):not(:disabled):not([aria-disabled="true"])[class~="bg-[#062c68]"]:hover,
+:is(a, button):not(:disabled):not([aria-disabled="true"])[class~="bg-navy"]:hover,
+:is(a, button):not(:disabled):not([aria-disabled="true"])[class~="bg-navy-dark"]:hover,
+:is(a, button):not(:disabled):not([aria-disabled="true"])[class~="bg-navy-light"]:hover {
+  background-color: var(--color-gold-accent) !important;
+  border-color: var(--color-gold-accent) !important;
+  color: var(--color-navy-dark) !important;
+}
+
 /* 
  * Official Figma Design Grid Container:
  * Target Content Grid Width: 1366px

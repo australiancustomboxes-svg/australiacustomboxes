@@ -10,6 +10,10 @@ export interface StepItem {
   description: string;
 }
 
+interface HowItWorksSectionProps {
+  compact?: boolean;
+}
+
 const stepsData: StepItem[] = [
   {
     step: 1,
@@ -42,7 +46,9 @@ const stepsData: StepItem[] = [
   },
 ];
 
-export const HowItWorksSection: React.FC = () => {
+export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({
+  compact = false,
+}) => {
   const [activeStep, setActiveStep] = useState<number>(1);
   const [isTransitioning, setIsTransitioning] = useState<boolean>(false);
 
@@ -82,11 +88,17 @@ export const HowItWorksSection: React.FC = () => {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="w-full bg-[#041F49] text-white py-10 sm:py-12 lg:py-14 select-none relative overflow-hidden"
+      className={`w-full bg-[#041F49] text-white ${
+        compact ? "py-6 sm:py-8 lg:py-9" : "py-10 sm:py-12 lg:py-14"
+      } select-none relative overflow-hidden`}
     >
       <div className="mx-auto w-full max-w-[1060px] px-5 sm:px-8">
         {/* Mobile / Tablet Top Header (<1024px): "Start with step one" link & mini stopwatch */}
-        <div className="lg:hidden flex items-center justify-between pb-6 mb-6 border-b border-white/15">
+        <div
+          className={`lg:hidden flex items-center justify-between border-b border-white/15 ${
+            compact ? "pb-4 mb-4" : "pb-6 mb-6"
+          }`}
+        >
           <Link
             href="/get-a-quote"
             className="group inline-flex items-center gap-2 text-white font-semibold text-[13.5px] leading-snug border-b-2 border-white pb-1 transition-colors hover:text-[#F2B329] hover:border-[#F2B329]"
@@ -108,7 +120,11 @@ export const HowItWorksSection: React.FC = () => {
         </div>
 
         {/* Desktop Layout (≥1024px) / Main Content Stack */}
-        <div className="flex flex-col lg:flex-row lg:justify-between lg:items-start gap-8 lg:gap-12 xl:gap-16">
+        <div
+          className={`flex flex-col lg:flex-row lg:justify-between lg:items-start ${
+            compact ? "gap-6 lg:gap-8 xl:gap-10" : "gap-8 lg:gap-12 xl:gap-16"
+          }`}
+        >
           {/* ════════════════════════════════════════════════════════════════
               LEFT COLUMN (max-w-[680px])
              ════════════════════════════════════════════════════════════════ */}
@@ -133,7 +149,7 @@ export const HowItWorksSection: React.FC = () => {
             {/* 2. H2 Heading */}
             <h2
               id="how-it-works-heading"
-              className="mt-3 sm:mt-3.5 text-white font-light tracking-[-0.035em]"
+              className={`${compact ? "mt-2 sm:mt-2.5" : "mt-3 sm:mt-3.5"} text-white font-light tracking-[-0.035em]`}
               style={{
                 fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
                 fontSize: "clamp(28px, 2.8vw, 52px)",
@@ -155,7 +171,7 @@ export const HowItWorksSection: React.FC = () => {
 
             {/* 3. Progress Dots (5 small dots, clickable) */}
             <div
-              className="mt-5 sm:mt-6 flex items-center gap-3"
+              className={`${compact ? "mt-4" : "mt-5 sm:mt-6"} flex items-center gap-3`}
               role="tablist"
               aria-label="How it works steps"
             >
@@ -195,10 +211,10 @@ export const HowItWorksSection: React.FC = () => {
             >
               {/* 4. Step Number: "01" */}
               <div
-                className="mt-3.5 sm:mt-4 text-[#F2B329] select-none"
+                className={`${compact ? "mt-2.5 sm:mt-3" : "mt-3.5 sm:mt-4"} text-[#F2B329] select-none`}
                 style={{
                   fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
-                  fontSize: "clamp(46px, 3.2vw, 64px)",
+                  fontSize: compact ? "clamp(40px, 2.8vw, 52px)" : "clamp(46px, 3.2vw, 64px)",
                   lineHeight: "1",
                   fontWeight: 200,
                   letterSpacing: "-0.04em",
@@ -209,11 +225,11 @@ export const HowItWorksSection: React.FC = () => {
 
               {/* 5. Step Description */}
               <p
-                className="mt-2 sm:mt-2.5 text-white font-light max-w-[800px]"
+                className={`${compact ? "mt-1.5" : "mt-2 sm:mt-2.5"} text-white font-light max-w-[800px]`}
                 style={{
                   fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
-                  fontSize: "clamp(17px, 1.25vw, 22px)",
-                  lineHeight: "clamp(24px, 1.65vw, 32px)",
+                  fontSize: compact ? "clamp(16px, 1.15vw, 20px)" : "clamp(17px, 1.25vw, 22px)",
+                  lineHeight: compact ? "clamp(22px, 1.5vw, 28px)" : "clamp(24px, 1.65vw, 32px)",
                   fontWeight: 300,
                 }}
               >
@@ -221,7 +237,7 @@ export const HowItWorksSection: React.FC = () => {
               </p>
 
               {/* 6. Step Meta */}
-              <div className="mt-4 sm:mt-5 flex flex-col">
+              <div className={`${compact ? "mt-3" : "mt-4 sm:mt-5"} flex flex-col`}>
                 <span
                   className="text-[13.5px] font-semibold text-white leading-tight"
                   style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
@@ -238,10 +254,10 @@ export const HowItWorksSection: React.FC = () => {
             </div>
 
             {/* 7. Full Column Divider */}
-            <div className="mt-4 sm:mt-5 w-full border-t border-white/15" />
+            <div className={`${compact ? "mt-3" : "mt-4 sm:mt-5"} w-full border-t border-white/15`} />
 
             {/* 8. Controls Row */}
-            <div className="mt-3.5 sm:mt-4 flex items-center justify-between">
+            <div className={`${compact ? "mt-2.5 sm:mt-3" : "mt-3.5 sm:mt-4"} flex items-center justify-between`}>
               {/* Counter: "01 / 05" */}
               <div
                 className="text-[12.5px] tracking-[0.05em] select-none"
@@ -260,7 +276,7 @@ export const HowItWorksSection: React.FC = () => {
                   onClick={handlePrev}
                   disabled={activeStep === 1}
                   aria-label="Previous step"
-                  className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white transition-all duration-200 hover:bg-white/10 hover:border-white/60 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className={`${compact ? "h-9 w-9" : "h-10 w-10"} rounded-full border border-white/30 flex items-center justify-center text-white transition-all duration-200 hover:bg-white/10 hover:border-white/60 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer`}
                 >
                   <ArrowLeft className="w-3.5 h-3.5 text-current" strokeWidth={1.5} />
                 </button>
@@ -269,7 +285,7 @@ export const HowItWorksSection: React.FC = () => {
                   onClick={handleNext}
                   disabled={activeStep === 5}
                   aria-label="Next step"
-                  className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center text-white transition-all duration-200 hover:bg-white/10 hover:border-white/60 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className={`${compact ? "h-9 w-9" : "h-10 w-10"} rounded-full border border-white/30 flex items-center justify-center text-white transition-all duration-200 hover:bg-white/10 hover:border-white/60 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer`}
                 >
                   <ArrowRight className="w-3.5 h-3.5 text-current" strokeWidth={1.5} />
                 </button>
@@ -292,7 +308,11 @@ export const HowItWorksSection: React.FC = () => {
             </Link>
 
             {/* Stopwatch Illustration */}
-            <div className="mt-8 xl:mt-10 w-[clamp(150px,11vw,200px)]">
+            <div
+              className={`${
+                compact ? "mt-6 xl:mt-7 w-[clamp(130px,10vw,170px)]" : "mt-8 xl:mt-10 w-[clamp(150px,11vw,200px)]"
+              }`}
+            >
               <StopwatchSvg
                 activeAngle={activeAngle}
                 dashLength={dashLength}

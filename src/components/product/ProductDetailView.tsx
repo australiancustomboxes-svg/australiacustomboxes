@@ -20,13 +20,14 @@ import type { ProductContentDoc } from "@/config/productContentData";
 import { HoneypotField } from "@/components/security/HoneypotField";
 import { generateFormToken, verifySubmission } from "@/lib/security/anti-bot";
 import { sanitizePlainText } from "@/lib/security/sanitize";
-import ProductTabsSection, { ProductTabKey } from "./ProductTabsSection";
+import ProductTabsSection, {
+  ProductSpecificationsSection,
+  ProductTabKey,
+} from "./ProductTabsSection";
 import ProductMaterialsOptionsSection from "./ProductMaterialsOptionsSection";
-import ProductIndustriesUsesSection from "./ProductIndustriesUsesSection";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
 import ProductLongDescriptionSection from "./ProductLongDescriptionSection";
 import { FaqSection } from "@/components/FaqSection";
-import { CustomerReviewsSection } from "@/components/CustomerReviewsSection";
 import { BrandBuilderCtaSection } from "@/components/BrandBuilderCtaSection";
 
 interface ProductDetailViewProps {
@@ -144,6 +145,8 @@ export default function ProductDetailView({
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [mainImageZoom, setMainImageZoom] = useState({ active: false, origin: "50% 50%" });
+  const [lightboxZoom, setLightboxZoom] = useState({ active: false, origin: "50% 50%" });
 
   const [showFullDesc, setShowFullDesc] = useState(false);
   const [activeTab, setActiveTab] = useState<ProductTabKey>("specifications");
@@ -173,7 +176,10 @@ export default function ProductDetailView({
   }, []);
 
   useEffect(() => {
-    if (!lightboxOpen) return;
+    if (!lightboxOpen) {
+      setLightboxZoom((current) => ({ ...current, active: false }));
+      return;
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setLightboxOpen(false);
       if (e.key === "ArrowRight") {
@@ -306,8 +312,21 @@ export default function ProductDetailView({
 
               {/* Main Square Image (clean click-to-open lightbox, top-left ACB logo clear) */}
               <div
-                onClick={() => setLightboxOpen(true)}
-                className="relative flex-1 w-full aspect-square rounded-[10px] bg-[#F4F2EE] overflow-hidden cursor-pointer group shadow-[0_4px_20px_rgba(4,31,73,0.04)]"
+                onClick={() => {
+                  setMainImageZoom((current) => ({ ...current, active: false }));
+                  setLightboxOpen(true);
+                }}
+                onPointerMove={(event) => {
+                  if (event.pointerType === "touch") return;
+                  const bounds = event.currentTarget.getBoundingClientRect();
+                  const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+                  const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+                  setMainImageZoom({ active: true, origin: `${x}% ${y}%` });
+                }}
+                onPointerLeave={() => setMainImageZoom((current) => ({ ...current, active: false }))}
+                className={`relative flex-1 w-full aspect-square rounded-[10px] bg-[#F4F2EE] overflow-hidden group shadow-[0_4px_20px_rgba(4,31,73,0.04)] ${
+                  mainImageZoom.active ? "cursor-move" : "cursor-zoom-in"
+                }`}
               >
                 {/* Top-Right Badges: INSTOCK + FROM 50 (leaves top-left ACB logo unobstructed) */}
                 <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 pointer-events-none">
@@ -326,7 +345,11 @@ export default function ProductDetailView({
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 520px"
-                  className="object-cover object-center"
+                  className="object-cover object-center transition-transform duration-150"
+                  style={{
+                    transform: mainImageZoom.active ? "scale(2)" : "scale(1)",
+                    transformOrigin: mainImageZoom.origin,
+                  }}
                 />
 
                 {/* Bottom-Right Expand Fullscreen Button */}
@@ -334,6 +357,7 @@ export default function ProductDetailView({
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
+                    setMainImageZoom((current) => ({ ...current, active: false }));
                     setLightboxOpen(true);
                   }}
                   aria-label="Expand product image"
@@ -778,25 +802,22 @@ export default function ProductDetailView({
         onTabChange={setActiveTab}
       />
 
+      <ProductSpecificationsSection product={product} contentDoc={contentDoc} />
+
       {/* ════════════════════════════════════════════════════════════════
-          3. FIGMA MATERIALS & CUSTOMIZATION OPTIONS SECTION
+          4. FIGMA LONG-FORM PRODUCT DESCRIPTION SECTION
+         ════════════════════════════════════════════════════════════════ */}
+      <ProductLongDescriptionSection product={product} contentDoc={contentDoc} />
+
+      {/* ════════════════════════════════════════════════════════════════
+          5. FIGMA MATERIALS & CUSTOMIZATION OPTIONS SECTION
          ════════════════════════════════════════════════════════════════ */}
       <ProductMaterialsOptionsSection product={product} />
 
       {/* ════════════════════════════════════════════════════════════════
-          4. FIGMA INDUSTRIES & USES SECTION
+          6. FIGMA HOW IT WORKS SECTION (From idea to doorstep in five simple steps)
          ════════════════════════════════════════════════════════════════ */}
-      <ProductIndustriesUsesSection />
-
-      {/* ════════════════════════════════════════════════════════════════
-          5. FIGMA HOW IT WORKS SECTION (From idea to doorstep in five simple steps)
-         ════════════════════════════════════════════════════════════════ */}
-      <HowItWorksSection />
-
-      {/* ════════════════════════════════════════════════════════════════
-          6. FIGMA LONG-FORM PRODUCT DESCRIPTION SECTION
-         ════════════════════════════════════════════════════════════════ */}
-      <ProductLongDescriptionSection product={product} contentDoc={contentDoc} />
+      <HowItWorksSection compact />
 
       {/* ════════════════════════════════════════════════════════════════
           7. FIGMA FAQ SECTION ("Questions, answered.")
@@ -804,12 +825,7 @@ export default function ProductDetailView({
       <FaqSection compact customFaqs={contentDoc?.faqs} />
 
       {/* ════════════════════════════════════════════════════════════════
-          8. FIGMA CUSTOMER REVIEWS SECTION ("What customers say")
-         ════════════════════════════════════════════════════════════════ */}
-      <CustomerReviewsSection compact />
-
-      {/* ════════════════════════════════════════════════════════════════
-          9. FIGMA RELATED PRODUCTS IN THIS CATEGORY ("More ...")
+          8. FIGMA RELATED PRODUCTS IN THIS CATEGORY ("More ...")
          ════════════════════════════════════════════════════════════════ */}
       {relatedProducts.length > 0 && (
         <section
@@ -940,14 +956,28 @@ export default function ProductDetailView({
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[680px] aspect-square bg-[#F4F2EE] rounded-xl overflow-hidden shadow-2xl"
+            onPointerMove={(event) => {
+              if (event.pointerType === "touch") return;
+              const bounds = event.currentTarget.getBoundingClientRect();
+              const x = ((event.clientX - bounds.left) / bounds.width) * 100;
+              const y = ((event.clientY - bounds.top) / bounds.height) * 100;
+              setLightboxZoom({ active: true, origin: `${x}% ${y}%` });
+            }}
+            onPointerLeave={() => setLightboxZoom((current) => ({ ...current, active: false }))}
+            className={`relative w-full max-w-[680px] aspect-square bg-[#F4F2EE] rounded-xl overflow-hidden shadow-2xl ${
+              lightboxZoom.active ? "cursor-move" : "cursor-zoom-in"
+            }`}
           >
             <Image
               src={activeImage}
               alt={product.title}
               fill
               sizes="(max-width: 768px) 95vw, 680px"
-              className="object-contain"
+              className="object-contain transition-transform duration-150"
+              style={{
+                transform: lightboxZoom.active ? "scale(2)" : "scale(1)",
+                transformOrigin: lightboxZoom.origin,
+              }}
             />
           </div>
         </div>
