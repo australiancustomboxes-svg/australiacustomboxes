@@ -65,7 +65,8 @@ export default function CategoryFaqSection({ faqs: propFaqs }: CategoryFaqSectio
 
   return (
     <section
-      className="w-full bg-[#FAFBFD] py-10 sm:py-12 lg:py-16 border-b border-gray-100 select-none"
+      id="faq"
+      className="w-full bg-[#FAFBFD] py-10 sm:py-12 lg:py-16 scroll-mt-28 sm:scroll-mt-32 lg:scroll-mt-20 border-b border-gray-100 select-none"
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
       <div className="site-container">

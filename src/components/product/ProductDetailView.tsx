@@ -29,6 +29,7 @@ import { HowItWorksSection } from "@/components/HowItWorksSection";
 import ProductLongDescriptionSection from "./ProductLongDescriptionSection";
 import { FaqSection } from "@/components/FaqSection";
 import { BrandBuilderCtaSection } from "@/components/BrandBuilderCtaSection";
+import { CustomerReviewsSection } from "@/components/CustomerReviewsSection";
 
 interface ProductDetailViewProps {
   product: ProductItem;
@@ -369,7 +370,7 @@ export default function ProductDetailView({
             </div>
 
             {/* Aligned under Main Image on sm+ (70px thumbs + 12px gap = 82px offset) */}
-            <div className="sm:pl-[82px] flex-1 flex flex-col justify-between">
+            <div className="sm:pl-[82px] flex flex-col">
               {/* Dark Navy KEY TAKE Card */}
               <div className="mt-3.5 rounded-[10px] bg-[#041F49] text-white px-5 py-5 sm:px-6 sm:py-5">
                 <div className="text-[9.5px] font-bold uppercase tracking-[2.4px] text-[#F2B329] mb-2">
@@ -410,6 +411,26 @@ export default function ProductDetailView({
                   </span>
                 </div>
               </div>
+
+              <div
+                aria-label="Customer reviews on Google and Trustpilot"
+                className="mt-3 flex items-center justify-center gap-4"
+              >
+                <Image
+                  src="/images/reviews/google-reviews.png"
+                  alt="Google Reviews"
+                  width={3840}
+                  height={2160}
+                  className="h-[46px] w-[82px] object-contain"
+                />
+                <Image
+                  src="/images/reviews/trustpilot-reviews.png"
+                  alt="Trustpilot reviews"
+                  width={1361}
+                  height={633}
+                  className="h-[36px] w-[76px] object-contain"
+                />
+              </div>
             </div>
           </div>
 
@@ -420,7 +441,7 @@ export default function ProductDetailView({
             <div>
               {/* Two-Tone Split H1 (Light 300 Navy + Italic Light 300 Gold) */}
               <h1
-                className="text-[34px] sm:text-[40px] xl:text-[46px] tracking-[-0.025em] leading-[1.06] mb-2"
+                className="text-[22px] sm:text-[40px] xl:text-[46px] tracking-[-0.025em] leading-[1.06] mb-2"
                 style={{ fontWeight: 300 }}
               >
                 <span className="block text-[#041F49]">{titleLineOne}</span>
@@ -430,37 +451,37 @@ export default function ProductDetailView({
               </h1>
 
               {/* Rating Stars + Read Reviews */}
-              <div className="flex items-center gap-2 mb-3 text-xs">
+              <div className="flex items-center gap-1.5 sm:gap-2 mb-2 sm:mb-3 text-xs">
                 <div
-                  className="flex items-center gap-0.5 text-[#F2B329] text-[12px] leading-none"
+                  className="flex items-center gap-0.5 text-[#F2B329] text-[9px] sm:text-[12px] leading-none"
                   aria-label={`Rated ${product.rating} out of 5`}
                 >
                   {"★★★★★"}
                 </div>
-                <span className="font-bold text-[#041F49] text-[11.5px]">
+                <span className="font-bold text-[#041F49] text-[9px] sm:text-[11.5px]">
                   {product.rating.toFixed(1)}
                 </span>
                 <a
                   href="#product-details"
                   onClick={() => setActiveTab("reviews")}
-                  className="text-[11.5px] font-bold text-[#041F49] border-b border-[#041F49]/25 hover:text-[#986400] hover:border-[#986400] transition-colors pb-[1px]"
+                  className="text-[9px] sm:text-[11.5px] font-bold text-[#041F49] border-b border-[#041F49]/25 hover:text-[#986400] hover:border-[#986400] transition-colors pb-[1px]"
                 >
                   Read reviews
                 </a>
               </div>
 
               {/* Cream Pill: Instock | Starting From Price */}
-              <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-[10px] bg-[#FEF9EC] border border-[#E6C25A] mb-3.5">
-                <Tag className="w-[20px] h-[20px] text-[#B5882D] stroke-[1.7] shrink-0" />
-                <span className="text-[17px] sm:text-[18px] font-bold text-[#041F49] tracking-tight leading-none">
+              <div className="inline-flex items-center gap-2 sm:gap-3 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-[10px] bg-[#FEF9EC] border border-[#E6C25A] mb-2.5 sm:mb-3.5">
+                <Tag className="w-4 h-4 sm:w-[20px] sm:h-[20px] text-[#B5882D] stroke-[1.7] shrink-0" />
+                <span className="text-[13px] sm:text-[18px] font-bold text-[#041F49] tracking-tight leading-none">
                   Instock
                 </span>
-                <span className="h-5 w-[1px] bg-[#041F49]/35" aria-hidden="true" />
+                <span className="h-4 sm:h-5 w-[1px] bg-[#041F49]/35" aria-hidden="true" />
                 <div className="leading-none">
-                  <span className="block text-[8.5px] font-bold text-[#041F49]/80 mb-0.5">
+                  <span className="block text-[7px] sm:text-[8.5px] font-bold text-[#041F49]/80 mb-0.5">
                     Starting From
                   </span>
-                  <span className="text-[17px] sm:text-[18.5px] font-extrabold text-[#041F49] leading-none">
+                  <span className="text-[13px] sm:text-[18.5px] font-extrabold text-[#041F49] leading-none">
                     {contentDoc?.startingPrice || product.startingPrice}
                   </span>
                 </div>
@@ -468,7 +489,7 @@ export default function ProductDetailView({
 
               {/* Description + Expandable Read More> */}
               <div
-                className="text-[12.5px] sm:text-[13px] text-[#5B6E8A] leading-[1.58] mb-3.5"
+                className="text-[9px] sm:text-[13px] text-[#5B6E8A] leading-[1.5] sm:leading-[1.58] mb-2.5 sm:mb-3.5"
                 style={{ fontWeight: 300 }}
               >
                 <p>
@@ -490,17 +511,17 @@ export default function ProductDetailView({
               </div>
 
               {/* Crisp Navy Divider Line */}
-              <div className="w-full h-[1.5px] bg-[#041F49] mb-3.5" />
+              <div className="w-full h-[1.5px] bg-[#041F49] mb-2.5 sm:mb-3.5" />
             </div>
 
             {/* Floating Quote Form Card */}
             <div>
-              <div id="pdp-quote-form" className="bg-white rounded-[12px] p-4 sm:p-5 border border-[#E2E8F0]/80 shadow-[0_8px_32px_rgba(4,31,73,0.06)] scroll-mt-24">
-                <div className="text-center mb-3.5">
-                  <h2 className="text-[16px] sm:text-[17px] font-bold text-[#041F49]">
+              <div id="pdp-quote-form" className="bg-white rounded-none p-0 border-0 shadow-none sm:rounded-[12px] sm:p-5 sm:border sm:border-[#E2E8F0]/80 sm:shadow-[0_8px_32px_rgba(4,31,73,0.06)] scroll-mt-24">
+                <div className="text-center mb-2 sm:mb-3.5">
+                  <h2 className="text-[12px] sm:text-[17px] font-bold text-[#041F49]">
                     Fill Out The Quote Form
                   </h2>
-                  <p className="text-[10.5px] text-[#64748B] font-light mt-0.5">
+                  <p className="text-[8px] sm:text-[10.5px] text-[#64748B] font-light mt-0.5">
                     Takes about a minute
                   </p>
                 </div>
@@ -813,6 +834,8 @@ export default function ProductDetailView({
           5. FIGMA MATERIALS & CUSTOMIZATION OPTIONS SECTION
          ════════════════════════════════════════════════════════════════ */}
       <ProductMaterialsOptionsSection product={product} />
+
+      <CustomerReviewsSection compact />
 
       {/* ════════════════════════════════════════════════════════════════
           6. FIGMA HOW IT WORKS SECTION (From idea to doorstep in five simple steps)

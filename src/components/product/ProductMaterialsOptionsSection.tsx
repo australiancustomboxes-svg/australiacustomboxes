@@ -188,21 +188,32 @@ const OPTION_TABS: OptionCategoryTab[] = [
   },
 ];
 
+const RIGID_BOX_MATERIAL_IMAGES: Record<string, string> = {
+  "Grey Chipboard": "/images/materials/options/greycardboard.jpg",
+  "Duplex Chipboard": "/images/materials/options/duplex-chipboard.jpg",
+  "Thick Cardboard": "/images/materials/options/thickcardboard.jpg",
+};
+
 interface ProductMaterialsOptionsSectionProps {
   product?: ProductItem;
   categoryTitle?: string;
+  categorySlug?: string;
   compact?: boolean;
 }
 
 export default function ProductMaterialsOptionsSection({
   product,
   categoryTitle,
+  categorySlug,
   compact = false,
 }: ProductMaterialsOptionsSectionProps) {
   const [activeKey, setActiveKey] = useState<string>("materials");
 
   const activeCategory =
     OPTION_TABS.find((t) => t.key === activeKey) || OPTION_TABS[0];
+  const isRigidBoxes =
+    product?.categorySlug === "custom-rigid-boxes" ||
+    categorySlug === "custom-rigid-boxes";
 
   const shortProductName = (product?.title || categoryTitle || "custom packaging")
     .replace(/^Custom\s+/i, "")
@@ -290,7 +301,11 @@ export default function ProductMaterialsOptionsSection({
                 {/* Uniform 3:2 Image Frame */}
                 <div className="relative w-full aspect-[3/2] bg-[#F6F4EF] border-b border-[#E5EBF5] overflow-hidden shrink-0">
                   <Image
-                    src={item.image}
+                    src={
+                      isRigidBoxes && activeKey === "materials"
+                        ? RIGID_BOX_MATERIAL_IMAGES[item.title] || item.image
+                        : item.image
+                    }
                     alt={item.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"

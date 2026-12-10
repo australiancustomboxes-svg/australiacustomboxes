@@ -218,7 +218,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({ compact = false, customF
       aria-labelledby="faq-heading"
       className={`w-full bg-white text-[#041F49] ${
         compact ? "py-9 sm:py-11 lg:py-12" : "py-10 sm:py-14 lg:py-16"
-      }`}
+      } scroll-mt-28 sm:scroll-mt-32 lg:scroll-mt-20`}
     >
       {/* Outer Container aligned with site-container */}
       <div className="site-container">

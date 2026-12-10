@@ -587,6 +587,7 @@ export default async function CategoryPage({ params }: PageProps) {
       {catDoc && (
         <ProductMaterialsOptionsSection
           compact
+          categorySlug={slug}
           categoryTitle={
             catDoc.title ||
             ctx.title ||

@@ -182,7 +182,22 @@ export default function ProductTabsSection({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => onTabChange(tab.key)}
+                  onClick={() => {
+                    onTabChange(tab.key);
+                    const targetId =
+                      tab.key === "how-it-works"
+                        ? "how-it-works"
+                        : tab.key === "faq"
+                          ? "faq"
+                          : null;
+                    if (targetId) {
+                      requestAnimationFrame(() => {
+                        document
+                          .getElementById(targetId)
+                          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      });
+                    }
+                  }}
                   className={`relative py-2 text-[12.5px] sm:text-[13px] whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
                     isActive
                       ? "font-bold text-[#041F49]"

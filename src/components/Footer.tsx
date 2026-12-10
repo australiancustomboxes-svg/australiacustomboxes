@@ -5,14 +5,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { Phone, Mail, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { HoneypotField } from "@/components/security/HoneypotField";
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email || honeypot.trim()) return;
     setSubscribed(true);
     setTimeout(() => {
       setEmail("");
@@ -234,6 +236,10 @@ export const Footer: React.FC = () => {
               onSubmit={handleSubscribe}
               className="relative flex items-center rounded-full bg-[#082E63] border border-white/20 p-0.5 pl-3.5 focus-within:border-[#F2B329] transition-colors shadow-inner"
             >
+              <HoneypotField
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
               <input
                 type="email"
                 required

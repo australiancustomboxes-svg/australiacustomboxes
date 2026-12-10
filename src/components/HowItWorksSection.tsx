@@ -90,7 +90,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({
       aria-labelledby="how-it-works-heading"
       className={`w-full bg-[#041F49] text-white ${
         compact ? "py-6 sm:py-8 lg:py-9" : "py-10 sm:py-12 lg:py-14"
-      } select-none relative overflow-hidden`}
+      } scroll-mt-28 sm:scroll-mt-32 lg:scroll-mt-20 select-none relative overflow-hidden`}
     >
       <div className="mx-auto w-full max-w-[1060px] px-5 sm:px-8">
         {/* Mobile / Tablet Top Header (<1024px): "Start with step one" link & mini stopwatch */}

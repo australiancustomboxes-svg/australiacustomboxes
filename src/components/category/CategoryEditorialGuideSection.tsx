@@ -117,10 +117,23 @@ export default function CategoryEditorialGuideSection({
     if (nextIndex === null) return;
 
     event.preventDefault();
-    setActiveTab(tabs[nextIndex].id);
+    handleTabSelect(tabs[nextIndex].id);
     event.currentTarget.parentElement
       ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[nextIndex]
       ?.focus();
+  };
+
+  const handleTabSelect = (tab: CategoryTab) => {
+    setActiveTab(tab);
+    const targetId =
+      tab === "how-it-works" ? "how-it-works" : tab === "faq" ? "faq" : null;
+    if (targetId) {
+      requestAnimationFrame(() => {
+        document
+          .getElementById(targetId)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
   };
 
   const tabPanel = (() => {
@@ -299,7 +312,7 @@ export default function CategoryEditorialGuideSection({
               aria-selected={activeTab === tab.id}
               aria-controls="category-tabpanel"
               tabIndex={activeTab === tab.id ? 0 : -1}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => handleTabSelect(tab.id)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
               className={`shrink-0 border-b-2 px-0.5 pb-3 text-[11px] sm:text-[12px] font-bold uppercase tracking-[1.4px] transition-colors ${
                 activeTab === tab.id
