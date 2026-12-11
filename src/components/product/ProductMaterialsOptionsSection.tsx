@@ -17,7 +17,7 @@ interface OptionCategoryTab {
   items: OptionCardItem[];
 }
 
-const OPTION_TABS: OptionCategoryTab[] = [
+const RIGID_OPTION_TABS: OptionCategoryTab[] = [
   {
     key: "materials",
     label: "Materials",
@@ -188,11 +188,83 @@ const OPTION_TABS: OptionCategoryTab[] = [
   },
 ];
 
-const RIGID_BOX_MATERIAL_IMAGES: Record<string, string> = {
-  "Grey Chipboard": "/images/materials/options/greycardboard.jpg",
-  "Duplex Chipboard": "/images/materials/options/duplex-chipboard.jpg",
-  "Thick Cardboard": "/images/materials/options/thickcardboard.jpg",
-};
+const STANDARD_BOX_MATERIALS: OptionCardItem[] = [
+  {
+    tag: "RECYCLED PULP",
+    title: "Cardboard",
+    description:
+      "Sturdy, versatile board that balances strength and cost for everyday boxes, gift packaging and product presentation.",
+    image: "/images/materials/corrugated-board.webp",
+  },
+  {
+    tag: "RECYCLED PULP",
+    title: "Paperboard",
+    description:
+      "Lightweight, smooth-surfaced board that prints sharply in full colour; ideal for folding cartons, cosmetics and retail packaging.",
+    image: "/images/materials/paperboard.jpg",
+  },
+  {
+    tag: "RECYCLED PULP",
+    title: "Corrugated",
+    description: "Fluted, cushioned board for dependable protection in transit.",
+    image: "/images/materials/corrugated-cardboard.jpg",
+  },
+  {
+    tag: "RECYCLED PULP",
+    title: "Grey Chipboard",
+    description: "Thick grey board with a solid structure and sturdy base.",
+    image: "/images/materials/rigid-stock.jpg",
+  },
+  {
+    tag: "TWO-LAYER",
+    title: "Duplex Chipboard",
+    description: "A smooth coated side and a sturdy uncoated back.",
+    image: "/images/materials/options/duplex-chipboard.webp",
+  },
+  {
+    tag: "HEAVY-DUTY",
+    title: "Thick Cardboard",
+    description: "Extra strength and protection for heavier products.",
+    image: "/images/materials/options/thick-cardboard.webp",
+  },
+];
+
+const PAPER_BAG_MATERIALS: OptionCardItem[] = [
+  {
+    tag: "COATED PAPER",
+    title: "Coated Paper",
+    description: "Smooth paper for vibrant full-colour printing and refined finishes.",
+    image: "/images/materials/paper-bags/coated-paper.webp",
+  },
+  {
+    tag: "NATURAL FIBRE",
+    title: "Kraft Paper",
+    description: "Natural kraft paper for sturdy, recyclable carry bags.",
+    image: "/images/materials/paper-bags/kraft-paper.webp",
+  },
+  {
+    tag: "SPECIALTY STOCK",
+    title: "Specialty Paper",
+    description: "Distinctive textured paper stocks for premium branded bags.",
+    image: "/images/materials/paper-bags/specialty-paper.webp",
+  },
+  {
+    tag: "STRUCTURED",
+    title: "White Cardboard",
+    description: "Sturdy white board for structured bags with a clean printed finish.",
+    image: "/images/materials/paper-bags/white-cardboard.webp",
+  },
+];
+
+const STANDARD_BOX_OPTION_TABS = RIGID_OPTION_TABS
+  .filter((tab) => tab.key !== "wrapping")
+  .map((tab) =>
+    tab.key === "materials" ? { ...tab, items: STANDARD_BOX_MATERIALS } : tab
+  );
+
+const PAPER_BAG_OPTION_TABS = STANDARD_BOX_OPTION_TABS.map((tab) =>
+  tab.key === "materials" ? { ...tab, items: PAPER_BAG_MATERIALS } : tab
+);
 
 interface ProductMaterialsOptionsSectionProps {
   product?: ProductItem;
@@ -209,11 +281,22 @@ export default function ProductMaterialsOptionsSection({
 }: ProductMaterialsOptionsSectionProps) {
   const [activeKey, setActiveKey] = useState<string>("materials");
 
-  const activeCategory =
-    OPTION_TABS.find((t) => t.key === activeKey) || OPTION_TABS[0];
   const isRigidBoxes =
     product?.categorySlug === "custom-rigid-boxes" ||
     categorySlug === "custom-rigid-boxes";
+  const isPaperBags =
+    product?.categorySlug === "custom-paper-bags" ||
+    categorySlug === "custom-paper-bags";
+  const optionTabs = isRigidBoxes
+    ? RIGID_OPTION_TABS
+    : isPaperBags
+      ? PAPER_BAG_OPTION_TABS
+      : STANDARD_BOX_OPTION_TABS;
+  const selectedKey = optionTabs.some((tab) => tab.key === activeKey)
+    ? activeKey
+    : "materials";
+  const activeCategory =
+    optionTabs.find((tab) => tab.key === selectedKey) || optionTabs[0];
 
   const shortProductName = (product?.title || categoryTitle || "custom packaging")
     .replace(/^Custom\s+/i, "")
@@ -253,7 +336,8 @@ export default function ProductMaterialsOptionsSection({
             className="text-[13.5px] sm:text-[14.5px] text-[#5B6E8A] leading-relaxed max-w-[720px]"
             style={{ fontWeight: 300 }}
           >
-            Mix and match materials, print methods, coatings, and finishing touches to create {shortProductName} that are entirely yours.
+            Mix and match materials, print methods, coatings, and finishing touches to create{" "}
+            {isPaperBags ? shortProductName : "a two-piece box"} that&apos;s entirely yours.
           </p>
         </div>
 
@@ -265,10 +349,10 @@ export default function ProductMaterialsOptionsSection({
           <div
             role="tablist"
             aria-label="Customization option categories"
-            className="lg:col-span-3 flex flex-row lg:flex-col lg:justify-between lg:h-full gap-2.5 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 scrollbar-none"
+            className="lg:col-span-3 flex flex-row lg:flex-col gap-2.5 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 scrollbar-none"
           >
-            {OPTION_TABS.map((tab) => {
-              const isActive = activeKey === tab.key;
+            {optionTabs.map((tab) => {
+              const isActive = selectedKey === tab.key;
               return (
                 <button
                   key={tab.key}
@@ -303,9 +387,7 @@ export default function ProductMaterialsOptionsSection({
                 <div className="relative w-full aspect-[3/2] bg-[#F6F4EF] border-b border-[#E5EBF5] overflow-hidden shrink-0">
                   <Image
                     src={
-                      isRigidBoxes && activeKey === "materials"
-                        ? RIGID_BOX_MATERIAL_IMAGES[item.title] || item.image
-                        : item.image
+                      item.image
                     }
                     alt={item.title}
                     fill
