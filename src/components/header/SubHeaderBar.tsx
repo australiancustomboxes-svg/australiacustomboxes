@@ -2,6 +2,8 @@
 
 import React from "react";
 import Link from "next/link";
+import { Mail, Phone } from "lucide-react";
+import { siteConfig } from "@/config/site";
 
 interface FeatureItem {
   label: string;
@@ -91,20 +93,22 @@ export const SubHeaderBar: React.FC = () => {
           ))}
         </div>
 
-        {/* Right Side: Quick Action Links */}
-        <div className="flex items-center gap-4 xl:gap-6 shrink-0 font-medium">
+        {/* Right Side: Contact Links */}
+        <div className="hidden xl:flex items-center gap-4 shrink-0 font-medium">
           <Link
-            href="/get-a-quote"
-            className="text-white/85 hover:text-[#F2B329] transition-colors tracking-wide whitespace-nowrap"
+            href={`tel:${siteConfig.contact.phone.replace(/\s+/g, "")}`}
+            className="flex items-center gap-1.5 text-white/85 hover:text-[#F2B329] transition-colors tracking-wide whitespace-nowrap"
           >
-            Request a quote
+            <Phone className="w-3.5 h-3.5 text-[#F2B329] shrink-0" />
+            <span>{siteConfig.contact.phone}</span>
           </Link>
 
           <Link
-            href="/contact-us"
-            className="text-white/85 hover:text-[#F2B329] transition-colors tracking-wide whitespace-nowrap"
+            href={`mailto:${siteConfig.contact.email}`}
+            className="flex items-center gap-1.5 text-white/85 hover:text-[#F2B329] transition-colors tracking-wide whitespace-nowrap"
           >
-            Contact our team
+            <Mail className="w-3.5 h-3.5 text-[#F2B329] shrink-0" />
+            <span>{siteConfig.contact.email}</span>
           </Link>
         </div>
       </div>

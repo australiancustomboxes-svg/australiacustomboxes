@@ -286,6 +286,15 @@ h6 {
   will-change: transform;
 }
 
+.animate-top-notification-marquee {
+  animation: heroMarqueeLeft 28s linear infinite;
+  will-change: transform;
+}
+
+.top-notification-marquee:hover .animate-top-notification-marquee {
+  animation-play-state: paused;
+}
+
 /* Mobile Horizontal Packaging Infinite Conveyor */
 .animate-mobile-conveyor {
   animation: heroMarqueeLeft 26s linear infinite;
