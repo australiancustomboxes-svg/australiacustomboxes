@@ -329,13 +329,13 @@ export default function ProductDetailView({
                   mainImageZoom.active ? "cursor-move" : "cursor-zoom-in"
                 }`}
               >
-                {/* Top-Right Badges: INSTOCK + FROM 50 (leaves top-left ACB logo unobstructed) */}
-                <div className="absolute top-3 right-3 z-10 flex items-center gap-1.5 pointer-events-none">
-                  <span className="bg-[#041F49] text-white text-[9px] font-bold uppercase tracking-[0.08em] px-2.5 py-1 rounded-[4px] shadow-sm">
-                    INSTOCK
+                {/* Top-Left Badges: FREE SHIPPING + LOW MOQ */}
+                <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-10 flex items-center gap-2 pointer-events-none">
+                  <span className="bg-[#041F49] text-white text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.14em] px-3.5 py-1.5 rounded-[2px] shadow-sm">
+                    FREE SHIPPING
                   </span>
-                  <span className="bg-[#F2B329] text-[#041F49] text-[9px] font-extrabold uppercase tracking-[0.08em] px-2.5 py-1 rounded-[4px] shadow-sm">
-                    FROM 50
+                  <span className="bg-[#F2B329] text-[#041F49] text-[10px] sm:text-[10.5px] font-extrabold uppercase tracking-[0.14em] px-3.5 py-1.5 rounded-[2px] shadow-sm">
+                    LOW MOQ
                   </span>
                 </div>
 
