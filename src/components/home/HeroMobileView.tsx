@@ -155,12 +155,12 @@ export const HeroMobileView: React.FC = () => {
         </div>
 
         {/* Trust Checkpoints (6 Badges in Compact 2-Col Grid) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1 w-full max-w-[340px] mx-auto pt-2 my-1.5 border-t border-white/10 select-none">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 w-full max-w-[340px] mx-auto pt-2 my-1.5 border-t border-white/10 select-none">
           {mobileTrustChecks.map((text) => (
-            <div key={text} className="flex items-center gap-1">
-              <Check className="w-3 h-3 text-[#F6CA65] stroke-[2.8] shrink-0" />
+            <div key={text} className="flex items-start gap-1 min-w-0">
+              <Check className="w-3 h-3 mt-px text-[#F6CA65] stroke-[2.8] shrink-0" />
               <span
-                className="text-white/75 text-[10px] sm:text-[10.5px] font-normal leading-tight truncate"
+                className="text-white/75 text-[10px] sm:text-[10.5px] font-normal leading-[1.25] min-w-0"
                 style={{
                   fontFamily: "var(--font-figtree), 'Figtree', sans-serif",
                 }}

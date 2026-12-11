@@ -145,36 +145,36 @@ export const HeroLeftContent: React.FC = () => {
 
       {/* 6. Trust Checkpoints (3 Columns x 2 Rows) */}
       <div
-        className="w-full max-w-[480px] pt-2.5 sm:pt-3 mb-2.5 sm:mb-3 flex flex-col gap-1.5"
+        className="w-full max-w-[520px] pt-2.5 sm:pt-3 mb-2.5 sm:mb-3 flex flex-col gap-1"
         style={{ borderTop: "1px solid rgba(245, 248, 255, 0.14)" }}
       >
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 sm:gap-x-4 gap-y-1.5">
           {trustItemsRow1.map((text) => (
             <div
               key={text}
-              className="flex items-center gap-1.5 text-[12px] sm:text-[12.5px] font-normal"
+              className="flex items-start gap-1.5 min-w-0 text-[11.5px] sm:text-[12px] font-normal leading-[1.25]"
               style={{
                 fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
                 color: "rgba(245, 248, 255, 0.66)",
               }}
             >
-              <Check className="w-3.5 h-3.5 text-[#F6CA65] shrink-0 stroke-[2.4]" />
-              <span className="whitespace-nowrap">{text}</span>
+              <Check className="w-3.5 h-3.5 mt-px text-[#F6CA65] shrink-0 stroke-[2.4]" />
+              <span className="min-w-0">{text}</span>
             </div>
           ))}
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-3 sm:gap-x-4 gap-y-1.5">
           {trustItemsRow2.map((text) => (
             <div
               key={text}
-              className="flex items-center gap-1.5 text-[12px] sm:text-[12.5px] font-normal"
+              className="flex items-start gap-1.5 min-w-0 text-[11.5px] sm:text-[12px] font-normal leading-[1.25]"
               style={{
                 fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
                 color: "rgba(245, 248, 255, 0.66)",
               }}
             >
-              <Check className="w-3.5 h-3.5 text-[#F6CA65] shrink-0 stroke-[2.4]" />
-              <span className="whitespace-nowrap">{text}</span>
+              <Check className="w-3.5 h-3.5 mt-px text-[#F6CA65] shrink-0 stroke-[2.4]" />
+              <span className="min-w-0">{text}</span>
             </div>
           ))}
         </div>
