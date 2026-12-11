@@ -150,7 +150,7 @@ export default function ProductDetailView({
   const [lightboxZoom, setLightboxZoom] = useState({ active: false, origin: "50% 50%" });
 
   const [showFullDesc, setShowFullDesc] = useState(false);
-  const [activeTab, setActiveTab] = useState<ProductTabKey>("specifications");
+  const [activeTab, setActiveTab] = useState<ProductTabKey>("overview");
 
   // Quote Form State
   const [name, setName] = useState("");
@@ -462,7 +462,7 @@ export default function ProductDetailView({
                   {product.rating.toFixed(1)}
                 </span>
                 <a
-                  href="#product-details"
+                  href="#reviews"
                   onClick={() => setActiveTab("reviews")}
                   className="text-[9px] sm:text-[11.5px] font-bold text-[#041F49] border-b border-[#041F49]/25 hover:text-[#986400] hover:border-[#986400] transition-colors pb-[1px]"
                 >

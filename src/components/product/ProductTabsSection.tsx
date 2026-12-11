@@ -25,12 +25,11 @@ interface ProductTabsSectionProps {
 
 const TABS: { key: ProductTabKey; label: string }[] = [
   { key: "overview", label: "Overview" },
+  { key: "description", label: "Description" },
   { key: "specifications", label: "Specifications" },
   { key: "materials", label: "Materials" },
-  { key: "how-it-works", label: "How it works" },
-  { key: "industries", label: "Industries" },
-  { key: "description", label: "Description" },
   { key: "reviews", label: "Reviews" },
+  { key: "how-it-works", label: "How it works" },
   { key: "faq", label: "FAQ" },
 ];
 
@@ -100,8 +99,9 @@ export function ProductSpecificationsSection({
 
   return (
     <section
+      id="specifications"
       aria-labelledby="product-specification-sheet-heading"
-      className="w-full bg-white pt-2 pb-8 sm:pt-3 sm:pb-10 lg:pt-4 lg:pb-12"
+      className="w-full scroll-mt-24 bg-white pt-2 pb-8 sm:pt-3 sm:pb-10 lg:pt-4 lg:pb-12"
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
       <div className="site-container">
@@ -154,6 +154,7 @@ export default function ProductTabsSection({
   onTabChange,
 }: ProductTabsSectionProps) {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [contentTab, setContentTab] = useState<ProductTabKey>("overview");
   const shortProductName = product.title.replace(/^Custom\s+/i, "");
   const specRows = getProductSpecRows(product, contentDoc);
 
@@ -168,10 +169,8 @@ export default function ProductTabsSection({
          ════════════════════════════════════════════════════════════════ */}
       <div className="w-full border-t border-b border-[#E5EBF5] bg-white sticky top-[56px] sm:top-[64px] lg:top-0 z-30">
         <div className="site-container h-auto min-h-[58px] py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          {/* Left: 8 Switchable Navigation Tabs */}
-          <div
-            role="tablist"
-            aria-label="Product Information Tabs"
+          <nav
+            aria-label="Product information"
             className="flex items-center gap-5 sm:gap-6 xl:gap-7 overflow-x-auto scrollbar-none pb-1 lg:pb-0"
           >
             {TABS.map((tab) => {
@@ -180,16 +179,23 @@ export default function ProductTabsSection({
                 <button
                   key={tab.key}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-current={isActive ? "location" : undefined}
                   onClick={() => {
                     onTabChange(tab.key);
-                    const targetId =
-                      tab.key === "how-it-works"
-                        ? "how-it-works"
-                        : tab.key === "faq"
-                          ? "faq"
-                          : null;
+                    if (tab.key === "overview" || tab.key === "description") {
+                      setContentTab(tab.key);
+                    }
+
+                    const targetIds: Partial<Record<ProductTabKey, string>> = {
+                      overview: "product-details",
+                      specifications: "specifications",
+                      description: "product-details",
+                      materials: "materials",
+                      reviews: "reviews",
+                      "how-it-works": "how-it-works",
+                      faq: "faq",
+                    };
+                    const targetId = targetIds[tab.key];
                     if (targetId) {
                       requestAnimationFrame(() => {
                         document
@@ -214,7 +220,7 @@ export default function ProductTabsSection({
                 </button>
               );
             })}
-          </div>
+          </nav>
 
           {/* Right: Active Product Title & Get a Quote CTA */}
           <div className="hidden lg:flex items-center gap-4 shrink-0">
@@ -238,7 +244,7 @@ export default function ProductTabsSection({
       {/* ════════════════════════════════════════════════════════════════
           2. OVERVIEW SECTION (LIGHT FIGMA LAYOUT) OR WHITE TAB CARD
          ════════════════════════════════════════════════════════════════ */}
-      {activeTab === "overview" ? (
+      {contentTab === "overview" ? (
         <div className="w-full bg-[#F7F8FA] py-8 sm:py-10 lg:py-11 border-b border-gray-100">
           <div className="site-container">
             {/* Top 2-Column Overview Grid */}
@@ -392,7 +398,7 @@ export default function ProductTabsSection({
           <div className="w-full rounded-[28px] sm:rounded-[40px] lg:rounded-[48px] border border-[#E5EBF5] bg-white text-[#041F49] px-6 sm:px-12 lg:px-20 py-8 sm:py-10 lg:py-12 shadow-[0_8px_32px_-12px_rgba(4,31,73,0.12)]">
             <div className="max-w-[760px] mx-auto">
               {/* TAB 1: SPECIFICATIONS (Default Figma View: "Made to your spec sheet.") */}
-              {activeTab === "specifications" && (
+              {contentTab === "specifications" && (
                 <div>
                   <div className="flex items-center gap-2 mb-4">
                     <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
@@ -433,7 +439,7 @@ export default function ProductTabsSection({
               )}
 
             {/* TAB 3: MATERIALS */}
-            {activeTab === "materials" && (
+            {contentTab === "materials" && (
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
@@ -483,7 +489,7 @@ export default function ProductTabsSection({
             )}
 
             {/* TAB 4: HOW IT WORKS */}
-            {activeTab === "how-it-works" && (
+            {contentTab === "how-it-works" && (
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
@@ -533,7 +539,7 @@ export default function ProductTabsSection({
             )}
 
             {/* TAB 5: INDUSTRIES */}
-            {activeTab === "industries" && (
+            {contentTab === "industries" && (
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
@@ -574,7 +580,7 @@ export default function ProductTabsSection({
             )}
 
             {/* TAB 6: DESCRIPTION */}
-            {activeTab === "description" && (
+            {contentTab === "description" && (
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
@@ -611,7 +617,7 @@ export default function ProductTabsSection({
             )}
 
             {/* TAB 7: REVIEWS */}
-            {activeTab === "reviews" && (
+            {contentTab === "reviews" && (
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
@@ -669,7 +675,7 @@ export default function ProductTabsSection({
             )}
 
             {/* TAB 8: FAQ */}
-            {activeTab === "faq" && (
+            {contentTab === "faq" && (
               <div>
                 <div className="flex items-center gap-2 mb-4">
                   <span className="w-1.5 h-1.5 bg-[#F2B329] rotate-45 shrink-0" aria-hidden="true" />
