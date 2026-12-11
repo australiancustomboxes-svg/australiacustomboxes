@@ -870,9 +870,9 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
                 >
                   <div className="text-[11px] text-[#082E63]/65 font-medium leading-tight">
                     <p>
-                      {isHomepage
-                        ? "We reply within 2 Hours"
-                        : "We reply within 2 working hours. No obligation, no spam."}
+                      We reply within 2 Hours. No obligation, no spam.
+                      <br />
+                      Preview only; no details are sent.
                     </p>
                   </div>
 
