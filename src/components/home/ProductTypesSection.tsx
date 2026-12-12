@@ -128,9 +128,9 @@ export const productTypesData: ProductTypeItem[] = [
     href: "/product/custom-lipstick-boxes",
   },
   {
-    id: "display-boxes-lipbalm",
+    id: "rigid-boxes",
     badge: "Best for Luxury",
-    image: "/images/products/lipbalm-display-box.webp",
+    image: "/images/slider/navy-gold-watch-box.webp",
     imageFit: "cover",
     moq: "From 50 boxes",
     leadTime: "6–8 business days",

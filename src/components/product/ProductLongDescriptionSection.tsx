@@ -73,8 +73,9 @@ export default function ProductLongDescriptionSection({
 
   return (
     <section
+      id="description"
       aria-label={`${product.title} detailed description`}
-      className="w-full bg-white py-7 sm:py-9 lg:py-11 select-none"
+      className="w-full scroll-mt-24 bg-white py-7 sm:py-9 lg:py-11 select-none"
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
       <div className="site-container">

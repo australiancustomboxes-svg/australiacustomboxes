@@ -25,8 +25,8 @@ interface ProductTabsSectionProps {
 
 const TABS: { key: ProductTabKey; label: string }[] = [
   { key: "overview", label: "Overview" },
-  { key: "description", label: "Description" },
   { key: "specifications", label: "Specifications" },
+  { key: "description", label: "Description" },
   { key: "materials", label: "Materials" },
   { key: "reviews", label: "Reviews" },
   { key: "how-it-works", label: "How it works" },
@@ -182,14 +182,14 @@ export default function ProductTabsSection({
                   aria-current={isActive ? "location" : undefined}
                   onClick={() => {
                     onTabChange(tab.key);
-                    if (tab.key === "overview" || tab.key === "description") {
-                      setContentTab(tab.key);
+                    if (tab.key === "overview") {
+                      setContentTab("overview");
                     }
 
                     const targetIds: Partial<Record<ProductTabKey, string>> = {
                       overview: "product-details",
                       specifications: "specifications",
-                      description: "product-details",
+                      description: "description",
                       materials: "materials",
                       reviews: "reviews",
                       "how-it-works": "how-it-works",
