@@ -329,8 +329,8 @@ export default function ProductDetailView({
                   mainImageZoom.active ? "cursor-move" : "cursor-zoom-in"
                 }`}
               >
-                {/* Top-Left Badges: FREE SHIPPING + LOW MOQ */}
-                <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-10 flex items-center gap-2 pointer-events-none">
+                {/* Top-Right Badges: FREE SHIPPING + LOW MOQ */}
+                <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 flex items-center gap-2 pointer-events-none">
                   <span className="bg-[#041F49] text-white text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.14em] px-3.5 py-1.5 rounded-[2px] shadow-sm">
                     FREE SHIPPING
                   </span>
