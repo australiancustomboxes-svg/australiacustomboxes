@@ -1,6 +1,7 @@
 import { CATEGORY_CONTENT_LIST } from "./categoryContentData";
 import { INFO_PAGE_DOCS } from "./infoPagesData";
 import { allProducts } from "./productsData";
+import { blogArticles } from "./blogArticlesData";
 
 export interface RouteItem {
   path: string;
@@ -116,5 +117,19 @@ export function getAllRoutes(): RouteItem[] {
     category: product.categorySlug,
   }));
 
-  return [...staticRoutes, ...infoRoutes, ...categoryRoutes, ...productRoutes];
+  const blogRoutes: RouteItem[] = blogArticles.map((article) => ({
+    path: `/blog/${article.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.7,
+    title: article.title,
+    category: "blog",
+  }));
+
+  return [
+    ...staticRoutes,
+    ...infoRoutes,
+    ...categoryRoutes,
+    ...productRoutes,
+    ...blogRoutes,
+  ];
 }

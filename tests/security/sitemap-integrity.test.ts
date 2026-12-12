@@ -4,6 +4,7 @@ import sitemap from "@/app/sitemap";
 import { siteConfig } from "@/config/site";
 import { getAllMegaMenuSlugs, megaMenuData } from "@/config/megaMenuData";
 import { allProducts, getProductBySlug } from "@/config/productsData";
+import { blogArticles } from "@/config/blogArticlesData";
 
 describe("SEO & Sitemap Route Integrity", () => {
   it("verifies all registered routes have proper formatting and valid paths", () => {
@@ -54,6 +55,9 @@ describe("SEO & Sitemap Route Integrity", () => {
     const paths = sitemap().map((entry) => new URL(entry.url).pathname);
 
     expect(paths).toContain("/blog/");
+    blogArticles.forEach((article) => {
+      expect(paths).toContain(`/blog/${article.slug}/`);
+    });
     expect(paths).toContain("/portfolio/");
     expect(paths).not.toContain("/industries/");
   });

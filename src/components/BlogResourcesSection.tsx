@@ -4,48 +4,27 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { blogArticles } from "@/config/blogArticlesData";
 
 export interface ArticleItem {
   id: number;
   tag: string;
   title: string;
   author?: string;
-  date: string;
+  date?: string;
   image: string;
   slug: string;
   isFeatured?: boolean;
 }
 
-const articlesData: ArticleItem[] = [
-  {
-    id: 1,
-    tag: "BOX TYPES",
-    title: "Different types of boxes in the packaging industry",
-    author: "Sarah Ashley",
-    date: "August 4, 2026",
-    image: "/images/blog/types-of-boxes.webp",
-    slug: "/blog/different-types-of-boxes-in-packaging-industry",
-    isFeatured: true,
-  },
-  {
-    id: 2,
-    tag: "PACKAGING GUIDE",
-    title: "What is packaging? A complete guide for beginners and businesses",
-    date: "March 5, 2026",
-    image: "/images/blog/what-is-packaging.webp",
-    slug: "/blog/what-is-packaging-complete-guide",
-    isFeatured: false,
-  },
-  {
-    id: 3,
-    tag: "PRICING GUIDE",
-    title: "How much does packaging cost?",
-    date: "June 13, 2025",
-    image: "/images/blog/packaging-cost.webp",
-    slug: "/blog/how-much-does-packaging-cost",
-    isFeatured: false,
-  },
-];
+const articlesData: ArticleItem[] = blogArticles.map((article, index) => ({
+  id: index + 1,
+  tag: article.category.toUpperCase(),
+  title: article.title,
+  image: article.featuredImage,
+  slug: `/blog/${article.slug}/`,
+  isFeatured: index === 0,
+}));
 
 const categoryTags: string[] = [
   "Packaging guides",
@@ -63,6 +42,11 @@ export const BlogResourcesSection: React.FC = () => {
   const handleTagClick = (tag: string) => {
     setSelectedTag((prev) => (prev === tag ? null : tag));
   };
+  const visibleArticles = selectedTag
+    ? articlesData.filter(
+        (article) => article.tag.toLowerCase() === selectedTag.toLowerCase()
+      )
+    : articlesData;
 
   return (
     <section
@@ -145,7 +129,7 @@ export const BlogResourcesSection: React.FC = () => {
             Desktop: [1.3fr, 1fr, 1fr] | Tablet: 2-col | Mobile: 1-col
            ════════════════════════════════════════════════════════════════ */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr] gap-7 sm:gap-8 lg:gap-9 items-start">
-          {articlesData.map((article, idx) => {
+          {visibleArticles.map((article, idx) => {
             const isFeatured = article.isFeatured;
 
             return (
@@ -194,23 +178,26 @@ export const BlogResourcesSection: React.FC = () => {
                   </h3>
 
                   {/* Meta: Author & Date */}
-                  <div
-                    className="mt-2.5 sm:mt-3 text-[12px] sm:text-[12.5px] text-[#94A3B8] font-normal"
-                    style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
-                  >
-                    {article.author ? (
-                      <span>
-                        {article.author} · {article.date}
-                      </span>
-                    ) : (
-                      <span>{article.date}</span>
-                    )}
-                  </div>
+                  {(article.author || article.date) && (
+                    <div
+                      className="mt-2.5 sm:mt-3 text-[12px] sm:text-[12.5px] text-[#94A3B8] font-normal"
+                      style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
+                    >
+                      {article.author && article.date
+                        ? `${article.author} · ${article.date}`
+                        : article.author || article.date}
+                    </div>
+                  )}
                 </div>
               </article>
             );
           })}
         </div>
+        {visibleArticles.length === 0 && (
+          <p className="mt-6 text-[13px] text-[#64748B]">
+            No articles in this topic yet. More packaging guides are coming soon.
+          </p>
+        )}
 
         {/* ════════════════════════════════════════════════════════════════
             BOTTOM ROW: Category Filter Pills
