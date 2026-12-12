@@ -165,10 +165,10 @@ export default function ProductTabsSection({
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
       {/* ════════════════════════════════════════════════════════════════
-          1. TOP SWITCHABLE TABS BAR + RIGHT PRODUCT NAME & GET A QUOTE
+          1. TOP SWITCHABLE TABS BAR
          ════════════════════════════════════════════════════════════════ */}
       <div className="w-full border-t border-b border-[#E5EBF5] bg-white sticky top-[56px] sm:top-[64px] lg:top-0 z-30">
-        <div className="site-container h-auto min-h-[58px] py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="site-container h-auto min-h-[58px] py-2.5 flex items-center">
           <nav
             aria-label="Product information"
             className="flex items-center gap-5 sm:gap-6 xl:gap-7 overflow-x-auto scrollbar-none pb-1 lg:pb-0"
@@ -221,23 +221,6 @@ export default function ProductTabsSection({
               );
             })}
           </nav>
-
-          {/* Right: Active Product Title & Get a Quote CTA */}
-          <div className="hidden lg:flex items-center gap-4 shrink-0">
-            <span className="text-[12.5px] font-bold text-[#041F49] tracking-tight">
-              {shortProductName}
-            </span>
-
-            <a
-              href="#pdp-quote-form"
-              className="group inline-flex items-center gap-2.5 bg-[#F2B329] hover:bg-[#e3a51f] text-[#041F49] font-bold text-[12px] pl-4 pr-1 py-1 rounded-full shadow-[0_8px_20px_-4px_rgba(242,179,41,0.5)] transition-all active:scale-95"
-            >
-              <span>Get a Quote</span>
-              <span className="w-7 h-7 rounded-full bg-[#041F49] text-[#F2B329] flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.3]" />
-              </span>
-            </a>
-          </div>
         </div>
       </div>
 
