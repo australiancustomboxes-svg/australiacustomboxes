@@ -182,7 +182,7 @@ export default function CategoryProductGrid({
             >
               <span>Find your </span>
               <span
-                className="text-[#B18D46] italic font-normal"
+                className="text-[#F2B329] italic font-normal"
                 style={{ fontFamily: "Georgia, serif" }}
               >
                 perfect fit.

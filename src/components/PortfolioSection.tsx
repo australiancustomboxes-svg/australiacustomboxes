@@ -121,14 +121,14 @@ export const PortfolioSection: React.FC = () => {
             >
               Packaging made{" "}
               <span
-                className="italic text-[#986400]"
+                className="italic text-[#F2B329]"
                 style={{ fontWeight: 300 }}
               >
                 for
               </span>
               <br />
               <span
-                className="italic text-[#986400]"
+                className="italic text-[#F2B329]"
                 style={{ fontWeight: 300 }}
               >
                 brands like yours.

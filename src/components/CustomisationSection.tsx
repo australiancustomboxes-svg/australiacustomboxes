@@ -217,7 +217,7 @@ export const CustomisationSection: React.FC = () => {
               <br />
               boxes{" "}
               <span
-                className="italic text-[#986400]"
+                className="italic text-[#F2B329]"
                 style={{ fontWeight: 300 }}
               >
                 uniquely yours.

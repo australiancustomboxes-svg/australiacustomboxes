@@ -254,7 +254,7 @@ export default function ProductTabsSection({
                     >
                       <span>What are {normalPart} </span>
                       <span
-                        className="text-[#986400] italic"
+                        className="text-[#F2B329] italic"
                         style={{ fontFamily: "Georgia, serif" }}
                       >
                         {italicPart}?

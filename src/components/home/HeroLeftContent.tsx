@@ -131,7 +131,7 @@ export const HeroLeftContent: React.FC = () => {
 
         {/* Secondary CTA */}
         <Link
-          href="/products"
+          href="/#product-types"
           className="w-auto sm:w-[180px] h-[44px] sm:h-[48px] px-5 sm:px-6 rounded-full text-white font-semibold text-[14px] sm:text-[14.8px] tracking-[0.152px] flex items-center justify-center transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap"
           style={{
             background: "rgba(255, 255, 255, 0.002)",

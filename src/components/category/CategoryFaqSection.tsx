@@ -88,14 +88,14 @@ export default function CategoryFaqSection({ faqs: propFaqs }: CategoryFaqSectio
               <span>Before you </span>
               <br />
               <span
-                className="text-[#B18D46] italic font-normal"
+                className="text-[#F2B329] italic font-normal"
                 style={{ fontFamily: "Georgia, serif" }}
               >
                 choose your
               </span>
               <br />
               <span
-                className="text-[#B18D46] italic font-normal"
+                className="text-[#F2B329] italic font-normal"
                 style={{ fontFamily: "Georgia, serif" }}
               >
                 box.

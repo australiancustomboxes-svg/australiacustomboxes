@@ -446,7 +446,7 @@ export default function ProductDetailView({
               >
                 <span className="block text-[#041F49]">{titleLineOne}</span>
                 {titleLineTwo && (
-                  <span className="block text-[#986400] italic">{titleLineTwo}</span>
+                  <span className="block text-[#F2B329] italic">{titleLineTwo}</span>
                 )}
               </h1>
 
@@ -872,7 +872,7 @@ export default function ProductDetailView({
                   style={{ fontWeight: 300 }}
                 >
                   <span className="text-[#041F49]">More </span>
-                  <span className="text-[#986400] italic">
+                  <span className="text-[#F2B329] italic">
                     {product.categoryTitle.toLowerCase()}.
                   </span>
                 </h2>

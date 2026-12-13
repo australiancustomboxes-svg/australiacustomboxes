@@ -76,7 +76,7 @@ export const WhyACBSection: React.FC = () => {
               <br />
               brands{" "}
               <span
-                className="italic text-[#B5882D]"
+                className="italic text-[#F2B329]"
                 style={{
                   fontFamily:
                     "var(--font-libre-franklin), 'Libre Franklin', sans-serif",

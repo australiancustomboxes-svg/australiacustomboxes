@@ -134,7 +134,7 @@ export default function CategoryEditorialGuideSection({
             <h2 className="text-[28px] font-semibold leading-[1.15] tracking-tight text-[#041F49] sm:text-[34px]">
               {displayTitle}{" "}
               <span
-                className="font-normal italic text-[#B18D46]"
+                className="font-normal italic text-[#F2B329]"
                 style={{ fontFamily: "Georgia, serif" }}
               >
                 Spec Guide.

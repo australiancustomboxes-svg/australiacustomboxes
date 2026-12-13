@@ -159,7 +159,7 @@ export default function ProductIndustriesUsesSection() {
             >
               <span className="text-[#041F49]">Where presentation</span>
               <br />
-              <span className="text-[#986400] italic">sells the product.</span>
+              <span className="text-[#F2B329] italic">sells the product.</span>
             </h2>
 
             <p

@@ -117,7 +117,7 @@ export const HeroMobileView: React.FC = () => {
 
           {/* Secondary CTA: Explore Packaging */}
           <Link
-            href="/products"
+            href="/#product-types"
             className="flex-1 h-[38px] px-3 rounded-full flex items-center justify-center transition-all duration-200 text-white text-[12px] font-semibold tracking-wide border border-white/25 hover:border-white/50 active:scale-95 bg-white/5 whitespace-nowrap"
             style={{
               fontFamily:

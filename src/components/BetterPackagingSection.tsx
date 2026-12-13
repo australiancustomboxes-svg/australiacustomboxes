@@ -49,7 +49,7 @@ export const BetterPackagingSection: React.FC = () => {
             className="text-white font-light tracking-[-0.025em] text-[26px] sm:text-[32px] lg:text-[38px] leading-[1.15]"
           >
             Better packaging.{" "}
-            <span className="italic text-[#F2BE44] font-normal">
+            <span className="italic text-[#F2B329] font-normal">
               Better future.
             </span>
           </h2>

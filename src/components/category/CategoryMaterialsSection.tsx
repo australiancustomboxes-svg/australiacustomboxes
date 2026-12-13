@@ -70,7 +70,7 @@ export default function CategoryMaterialsSection() {
               <span>The material makes </span>
               <br className="hidden sm:inline" />
               <span
-                className="text-[#B18D46] italic font-normal"
+                className="text-[#F2B329] italic font-normal"
                 style={{ fontFamily: "Georgia, serif" }}
               >
                 the difference.
