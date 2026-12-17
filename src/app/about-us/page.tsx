@@ -14,18 +14,18 @@ export const metadata: Metadata = {
   description:
     "Melbourne packaging team making custom printed boxes since 2019. Made in Australia from 50 units, with free shipping Australia-wide. Meet the team behind ACB.",
   alternates: {
-    canonical: "https://australiancustomboxes.com.au/about-us/",
+    canonical: "https://www.australiancustomboxes.com.au/about-us/",
   },
 };
 
 const ABOUT_PAGE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  url: "https://australiancustomboxes.com.au/about-us/",
+  url: "https://www.australiancustomboxes.com.au/about-us/",
   mainEntity: {
     "@type": "Organization",
     name: "Australian Custom Boxes",
-    url: "https://australiancustomboxes.com.au/",
+    url: "https://www.australiancustomboxes.com.au/",
     foundingDate: "2019",
     areaServed: "AU",
     address: {

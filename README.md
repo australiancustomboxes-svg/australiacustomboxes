@@ -7,8 +7,8 @@
 Australian-made printed boxes and paper bags for businesses that want their packaging
 to protect the product, represent the brand, and make a stronger first impression.
 
-[Explore the range](https://australiancustomboxes.com.au/) ·
-[Request a quote](https://australiancustomboxes.com.au/get-a-quote/)
+[Explore the range](https://www.australiancustomboxes.com.au/) ·
+[Request a quote](https://www.australiancustomboxes.com.au/get-a-quote/)
 
 </div>
 
@@ -39,22 +39,22 @@ that fits the product and the way customers receive it.
 
 Explore the range by product type:
 
-- [Mailer boxes](https://australiancustomboxes.com.au/custom-mailer-boxes/) for
+- [Mailer boxes](https://www.australiancustomboxes.com.au/custom-mailer-boxes/) for
   e-commerce, subscriptions, and shipping.
-- [Food boxes](https://australiancustomboxes.com.au/custom-food-boxes/) and
-  [bakery boxes](https://australiancustomboxes.com.au/custom-bakery-boxes/) for
+- [Food boxes](https://www.australiancustomboxes.com.au/custom-food-boxes/) and
+  [bakery boxes](https://www.australiancustomboxes.com.au/custom-bakery-boxes/) for
   takeaway, cafes, and product presentation.
-- [Rigid boxes](https://australiancustomboxes.com.au/custom-rigid-boxes/) and
-  [gift boxes](https://australiancustomboxes.com.au/custom-gift-boxes/) for premium
+- [Rigid boxes](https://www.australiancustomboxes.com.au/custom-rigid-boxes/) and
+  [gift boxes](https://www.australiancustomboxes.com.au/custom-gift-boxes/) for premium
   gifting and keepsake packaging.
-- [Folding cartons](https://australiancustomboxes.com.au/custom-folding-cartons/),
-  [cosmetics boxes](https://australiancustomboxes.com.au/custom-cosmetics-boxes/),
-  and [retail boxes](https://australiancustomboxes.com.au/custom-retail-boxes/) for
+- [Folding cartons](https://www.australiancustomboxes.com.au/custom-folding-cartons/),
+  [cosmetics boxes](https://www.australiancustomboxes.com.au/custom-cosmetics-boxes/),
+  and [retail boxes](https://www.australiancustomboxes.com.au/custom-retail-boxes/) for
   shelf-ready products.
-- [Candle boxes](https://australiancustomboxes.com.au/custom-candle-boxes/) for
+- [Candle boxes](https://www.australiancustomboxes.com.au/custom-candle-boxes/) for
   candles, gift sets, and shipping protection.
-- [Paper bags](https://australiancustomboxes.com.au/custom-paper-bags/) and
-  [packaging accessories](https://australiancustomboxes.com.au/packaging-accessories/)
+- [Paper bags](https://www.australiancustomboxes.com.au/custom-paper-bags/) and
+  [packaging accessories](https://www.australiancustomboxes.com.au/packaging-accessories/)
   to complete the customer experience.
 
 ## From brief to finished packaging
@@ -66,8 +66,8 @@ Explore the range by product type:
 3. **Approve and produce** — once approved, your custom packaging moves into
    production and delivery.
 
-Have a project in mind? [Request a quote](https://australiancustomboxes.com.au/get-a-quote/)
-or visit [Australian Custom Boxes](https://australiancustomboxes.com.au/).
+Have a project in mind? [Request a quote](https://www.australiancustomboxes.com.au/get-a-quote/)
+or visit [Australian Custom Boxes](https://www.australiancustomboxes.com.au/).
 
 ## About this private platform
 
@@ -105,7 +105,7 @@ npm run build
 
 <div align="center">
 
-**Australian Custom Boxes** · [australiancustomboxes.com.au](https://australiancustomboxes.com.au/)
+**Australian Custom Boxes** · [australiancustomboxes.com.au](https://www.australiancustomboxes.com.au/)
 
 © 2026 Australian Custom Boxes. All rights reserved.
 

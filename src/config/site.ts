@@ -5,7 +5,7 @@ export const siteConfig = {
   shortName: "AusCustomBoxes",
   description:
     "Premium custom printed packaging boxes in Australia. High quality custom mailer boxes, product boxes, retail packaging, and eco-friendly shipping boxes.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://australiancustomboxes.com.au",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.australiancustomboxes.com.au",
   ogImage: "/images/logo/Australian-Custom-Boxes-Logo-Profile.png",
   branding: {
     logo: "/images/logo/Australian-Custom-Box-Logo.png",

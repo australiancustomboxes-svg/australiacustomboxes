@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Login | Australian Custom Boxes",
+  title: { absolute: "Login | Australian Custom Boxes" },
   robots: {
     index: false,
     follow: false,

@@ -1,4 +1,10 @@
 {
+  "rewrites": [
+    {
+      "source": "/googlec6acbbf5f02877ca.html",
+      "destination": "/googlec6acbbf5f02877ca"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

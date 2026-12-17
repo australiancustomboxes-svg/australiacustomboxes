@@ -82,3 +82,11 @@ describe("SEO & Sitemap Route Integrity", () => {
   });
 });
 
+
+describe("Canonical host", () => {
+  it("uses the www host for every sitemap URL", () => {
+    for (const entry of sitemap()) {
+      expect(entry.url.startsWith("https://www.australiancustomboxes.com.au/")).toBe(true);
+    }
+  });
+});

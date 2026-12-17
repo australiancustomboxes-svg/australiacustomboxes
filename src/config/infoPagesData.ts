@@ -171,7 +171,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
     metaDescription:
       "Compare the paperboard, kraft, corrugated, rigid and paper bag materials we use, with thicknesses, best uses and honest notes on recycling.",
     canonicalUrl:
-      "https://australiancustomboxes.com.au/materials/",
+      "https://www.australiancustomboxes.com.au/materials/",
     h1: "Our Packaging Materials",
     atAGlance: [
       "We make packaging from paperboard, cardstock, kraft, corrugated board, rigid greyboard and paper, all made in Australia. Food board is grease-resistant with no added PFAS. Most paper-based packaging can go in kerbside recycling when clean.",
@@ -274,7 +274,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
     metaDescription:
       "How to set up packaging artwork: dielines, 3 mm bleed, safe zones, CMYK and Pantone, 300 dpi images, fonts and file types for print-ready boxes.",
     canonicalUrl:
-      "https://australiancustomboxes.com.au/artwork-guidelines/",
+      "https://www.australiancustomboxes.com.au/artwork-guidelines/",
     h1: "Packaging Artwork Guidelines",
     atAGlance: [
       "Print-ready packaging artwork needs our dieline, 3 mm bleed past every cut, 3 mm safe zones inside folds, CMYK or Pantone colour, 300 dpi images, and fonts outlined. Vector PDF or AI files work best.",
@@ -377,7 +377,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
     metaTitle: "Custom Packaging FAQ | Minimums, Turnaround, Shipping",
     metaDescription:
       "Answers on minimum orders, production time, free samples, artwork, materials, payment and free shipping for custom packaging made in Australia.",
-    canonicalUrl: "https://australiancustomboxes.com.au/faq/",
+    canonicalUrl: "https://www.australiancustomboxes.com.au/faq/",
     h1: "Frequently Asked Questions",
     atAGlance: [
       "Quick answers on ordering custom packaging from Australian Custom Boxes: 50-unit minimums, 6 to 8 business day production, free dieline, proof and sample, free Australia-wide shipping, and accepted payment methods.",
@@ -422,7 +422,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
     metaTitle: "Free Printed Packaging Sample | Australian Custom Boxes",
     metaDescription:
       "Hold a printed sample of your custom box before the full run. The sample is free; you only cover sample shipping. Check size, colour and fit first.",
-    canonicalUrl: "https://australiancustomboxes.com.au/samples/",
+    canonicalUrl: "https://www.australiancustomboxes.com.au/samples/",
     h1: "Request a Free Printed Sample",
     atAGlance: [
       "Get a free printed sample of your custom box, printed with your artwork, before the full run. You only cover sample shipping. Check the size, colour, board strength and fit before you commit.",
@@ -499,7 +499,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
     metaTitle: "How It Works | Custom Packaging From Quote to Door",
     metaDescription:
       "How to order custom packaging in six steps: quote, dieline, proof, free sample, 6 to 8 day production and free delivery anywhere in Australia.",
-    canonicalUrl: "https://australiancustomboxes.com.au/how-it-works/",
+    canonicalUrl: "https://www.australiancustomboxes.com.au/how-it-works/",
     h1: "How Ordering Custom Packaging Works",
     atAGlance: [
       "Ordering takes six steps: quote, dieline, artwork, proof and free sample, production, and delivery. Production takes 6 to 8 business days after proof approval, and every order ships free Australia-wide.",
@@ -624,7 +624,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
     metaTitle: "Industries We Serve | Custom Packaging for Business",
     metaDescription:
       "Custom packaging for food, bakery, cosmetics, candles, retail, e-commerce and corporate gifting. Made in Australia from 50 units, free shipping.",
-    canonicalUrl: "https://australiancustomboxes.com.au/industries/",
+    canonicalUrl: "https://www.australiancustomboxes.com.au/industries/",
     h1: "Custom Packaging for Every Industry",
     atAGlance: [
       "Australian Custom Boxes makes custom packaging for cafes, bakeries, cosmetics and candle brands, retailers, online stores and corporate teams. Every order is made in Australia from 50 units, with free shipping Australia-wide.",
@@ -764,7 +764,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
     metaTitle: "Customer Reviews | Australian Custom Boxes Melbourne",
     metaDescription:
       "Read feedback from Australian businesses using custom printed boxes, or share your own experience.",
-    canonicalUrl: "https://australiancustomboxes.com.au/reviews/",
+    canonicalUrl: "https://www.australiancustomboxes.com.au/reviews/",
     h1: "What Our Customers Say",
     atAGlance: [
       "Read customer feedback from skincare, candle, bakery, e-commerce, fragrance and nutrition brands.",
@@ -826,7 +826,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
     metaTitle: "Custom Packaging Portfolio | Australian Custom Boxes",
     metaDescription:
       "Explore custom printed mailer boxes, rigid gift boxes, food packaging, and retail cartons crafted for Australian brands.",
-    canonicalUrl: "https://australiancustomboxes.com.au/portfolio/",
+    canonicalUrl: "https://www.australiancustomboxes.com.au/portfolio/",
     h1: "Packaging Made for Australian Brands",
     atAGlance: [
       "See real packaging formats we manufacture in Australia — from 50-unit ecommerce mailers and food-grade takeaway cartons to rigid gift presentation boxes.",
@@ -859,7 +859,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
     metaTitle: "Free Custom Box Dieline Templates | Australian Custom Boxes",
     metaDescription:
       "Request a free custom dieline template sized to your exact product dimensions in millimetres, ready for Adobe Illustrator or PDF artwork.",
-    canonicalUrl: "https://australiancustomboxes.com.au/dieline-templates/",
+    canonicalUrl: "https://www.australiancustomboxes.com.au/dieline-templates/",
     h1: "Free Custom Dieline Templates",
     atAGlance: [
       "Every quote and order includes a free custom dieline sized to your product's exact internal dimensions in millimetres, plus a free digital proof before printing.",

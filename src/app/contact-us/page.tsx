@@ -11,14 +11,14 @@ export const metadata: Metadata = {
   description:
     "Contact our Melbourne packaging team by phone, email or WhatsApp, Monday to Friday 9am to 5pm. Quotes answered within 2 working hours. Free shipping.",
   alternates: {
-    canonical: "https://australiancustomboxes.com.au/contact-us/",
+    canonical: "https://www.australiancustomboxes.com.au/contact-us/",
   },
 };
 
 const CONTACT_PAGE_SCHEMA = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
-  url: "https://australiancustomboxes.com.au/contact-us/",
+  url: "https://www.australiancustomboxes.com.au/contact-us/",
   mainEntity: {
     "@type": "Organization",
     name: "Australian Custom Boxes",

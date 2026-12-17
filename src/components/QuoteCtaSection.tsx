@@ -77,7 +77,7 @@ export const QuoteCtaSection: React.FC = () => {
 
             {/* Secondary Button: "Request a Sample" */}
             <Link
-              href="/request-a-sample"
+              href="/samples/"
               className="h-[42px] sm:h-[50px] w-auto sm:w-[180px] rounded-full bg-transparent ring-[1.5px] ring-inset ring-[#041F49] text-[#041F49] font-semibold text-[13px] sm:text-[14.5px] leading-[22px] tracking-[0.01em] px-4 sm:px-[24px] flex items-center justify-center transition-colors hover:bg-[#041F49]/5 select-none"
               style={{
                 fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",

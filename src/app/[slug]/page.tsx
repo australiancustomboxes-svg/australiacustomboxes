@@ -19,6 +19,7 @@ import {
 import { CATEGORY_CONTENT_LIST, getCategoryContent } from "@/config/categoryContentData";
 import { getProductContentDoc } from "@/config/productContentData";
 import { getAllInfoPageSlugs, getInfoPageDoc } from "@/config/infoPagesData";
+import { siteConfig } from "@/config/site";
 import PolicyPageLayout from "@/components/policy/PolicyPageLayout";
 import CategoryProductGrid from "@/components/category/CategoryProductGrid";
 import CategoryCustomSignatureSection from "@/components/category/CategoryCustomSignatureSection";
@@ -162,7 +163,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const product = getProductBySlug(slug);
   if (product) {
     const productDoc = getProductContentDoc(product.slug);
-    const canonical = `https://australiancustomboxes.com.au/product/${product.slug}/`;
+    const canonical = `https://www.australiancustomboxes.com.au/product/${product.slug}/`;
     return {
       title: productDoc?.metaTitle
         ? { absolute: productDoc.metaTitle }
@@ -179,9 +180,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
   const catDoc = getCategoryContent(slug);
   if (catDoc) {
+    // Aliases (e.g. /mailer-boxes/) point at the primary category URL.
+    const canonical = `${siteConfig.url}/${catDoc.slug}/`;
     return {
       title: { absolute: catDoc.metaTitle },
       description: catDoc.metaDescription,
+      alternates: { canonical },
+      openGraph: {
+        title: catDoc.metaTitle,
+        description: catDoc.metaDescription,
+        url: canonical,
+        type: "website",
+      },
     };
   }
   const infoDoc = getInfoPageDoc(slug);
@@ -197,6 +207,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: ctx.title,
     description: ctx.description,
+    alternates: { canonical: `${siteConfig.url}/${slug}/` },
   };
 }
 

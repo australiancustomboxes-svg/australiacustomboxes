@@ -19,7 +19,34 @@ import {
   BlogResourcesSection,
   BrandBuilderCtaSection,
 } from "@/components/home";
+import type { Metadata } from "next";
+import { siteConfig } from "@/config/site";
 import { buildHomepageSchema, serializeJsonLd } from "@/lib/seo/schema";
+
+const HOME_TITLE = "Australian Custom Boxes | Wholesale Custom Packaging Boxes";
+const HOME_DESCRIPTION =
+  "Australian Custom Boxes are Australian-made custom printed boxes, wholesale packaging boxes made to fit your product and printed with your logo.";
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_AU",
+    siteName: siteConfig.name,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: "/",
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [siteConfig.ogImage],
+  },
+};
 
 const homepageSchema = buildHomepageSchema();
 

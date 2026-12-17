@@ -42,6 +42,12 @@ export const staticRoutes: RouteItem[] = [
     title: "Get a Free Quote",
   },
   {
+    path: "/products",
+    changeFrequency: "weekly",
+    priority: 0.9,
+    title: "All Products",
+  },
+  {
     path: "/about-us",
     changeFrequency: "monthly",
     priority: 0.8,

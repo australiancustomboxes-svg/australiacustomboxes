@@ -51,7 +51,7 @@ export const POLICY_DOCUMENTS: Record<
     metaTitle: "Privacy Policy | Australian Custom Boxes",
     metaDescription:
       "How Australian Custom Boxes collects, uses, and protects your personal information, including cookies, analytics, payments, and marketing emails.",
-    canonicalUrl: "https://australiancustomboxes.com.au/privacy-policy/",
+    canonicalUrl: "https://www.australiancustomboxes.com.au/privacy-policy/",
     h1: "Privacy Policy",
     lastUpdated: "December 2026",
     atAGlance: [
@@ -206,7 +206,7 @@ export const POLICY_DOCUMENTS: Record<
     metaTitle: "Return Policy | Australian Custom Boxes",
     metaDescription:
       "Our return policy for custom printed packaging: how to report a defect or transit damage, what we fix, and your rights under Australian Consumer Law.",
-    canonicalUrl: "https://australiancustomboxes.com.au/return-policy/",
+    canonicalUrl: "https://www.australiancustomboxes.com.au/return-policy/",
     h1: "Return Policy",
     lastUpdated: "December 2026",
     atAGlance: [
@@ -303,7 +303,7 @@ export const POLICY_DOCUMENTS: Record<
     metaTitle: "Shipping Policy | Free Delivery Australia-Wide | Australian Custom Boxes",
     metaDescription:
       "Free shipping on every custom packaging order, Australia-wide. Production 6–8 business days, tracked delivery, transit damage reprinted. Read our policy.",
-    canonicalUrl: "https://australiancustomboxes.com.au/shipping-policy/",
+    canonicalUrl: "https://www.australiancustomboxes.com.au/shipping-policy/",
     h1: "Shipping and Delivery Policy",
     lastUpdated: "December 2026",
     atAGlance: [
@@ -444,7 +444,7 @@ export const POLICY_DOCUMENTS: Record<
     metaTitle: "Terms and Conditions | Australian Custom Boxes",
     metaDescription:
       "The terms that apply to quotes, proofs, payment, production, cancellation, and delivery for custom packaging ordered from Australian Custom Boxes.",
-    canonicalUrl: "https://australiancustomboxes.com.au/terms-and-conditions/",
+    canonicalUrl: "https://www.australiancustomboxes.com.au/terms-and-conditions/",
     h1: "Terms and Conditions",
     lastUpdated: "December 2026",
     atAGlance: [

@@ -133,6 +133,8 @@ export interface CategorySchemaInput {
   heroImage?: string;
   products: ProductItem[];
   faqs?: { question: string; answer: string }[];
+  /** ItemList name; defaults to "<Category name> styles". */
+  listName?: string;
   /** Resolves the display name used for each product (matches product page schema). */
   getProductName?: (product: ProductItem) => string;
 }
@@ -163,7 +165,7 @@ export function buildCategorySchema(input: CategorySchemaInput) {
     {
       "@type": "ItemList",
       "@id": `${categoryUrl}#itemlist`,
-      name: `${stylesName} styles`,
+      name: input.listName ?? `${stylesName} styles`,
       numberOfItems: input.products.length,
       itemListElement: input.products.map((product, index) => ({
         "@type": "ListItem",

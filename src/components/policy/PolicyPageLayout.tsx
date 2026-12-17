@@ -25,7 +25,7 @@ export default function PolicyPageLayout({ policy }: PolicyPageLayoutProps) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://australiancustomboxes.com.au/",
+        item: "https://www.australiancustomboxes.com.au/",
       },
       {
         "@type": "ListItem",

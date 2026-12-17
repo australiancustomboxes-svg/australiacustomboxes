@@ -19,7 +19,7 @@ describe("Product JSON-LD", () => {
   it("builds Organization, WebPage, Product and BreadcrumbList for every product", () => {
     for (const product of allProducts) {
       const schema = buildProductSchema(product, getProductContentDoc(product.slug));
-      const url = `https://australiancustomboxes.com.au/product/${product.slug}/`;
+      const url = `https://www.australiancustomboxes.com.au/product/${product.slug}/`;
       const productNode = nodeOfType(schema, "Product")!;
 
       expect(nodeOfType(schema, "Organization")).toBeDefined();
@@ -73,7 +73,7 @@ describe("Homepage JSON-LD", () => {
     const schema = buildHomepageSchema();
     expect(nodeOfType(schema, "Organization")?.contactPoint).toBeDefined();
     expect(nodeOfType(schema, "WebSite")?.publisher).toEqual({
-      "@id": "https://australiancustomboxes.com.au/#organization",
+      "@id": "https://www.australiancustomboxes.com.au/#organization",
     });
     expect(nodeOfType(schema, "WebPage")?.inLanguage).toBe("en-AU");
   });

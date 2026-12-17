@@ -29,13 +29,13 @@ const BREADCRUMB_SCHEMA = {
       "@type": "ListItem",
       position: 1,
       name: "Home",
-      item: "https://australiancustomboxes.com.au/",
+      item: "https://www.australiancustomboxes.com.au/",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "About Us",
-      item: "https://australiancustomboxes.com.au/about-us/",
+      item: "https://www.australiancustomboxes.com.au/about-us/",
     },
   ],
 };

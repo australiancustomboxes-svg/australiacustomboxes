@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   alternates: {
-    canonical: "https://australiancustomboxes.com.au/thank-you/",
+    canonical: "https://www.australiancustomboxes.com.au/thank-you/",
   },
 };
 

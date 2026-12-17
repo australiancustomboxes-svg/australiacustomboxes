@@ -1,8 +1,8 @@
 # Australian Custom Boxes - Search Engine & AI Crawler Policy
-# Website: https://australiancustomboxes.com.au/
-# XML Sitemap: https://australiancustomboxes.com.au/sitemap.xml
-# LLMs Context: https://australiancustomboxes.com.au/llms.txt
-# Markdown Pricing Guide: https://australiancustomboxes.com.au/pricing.md
+# Website: https://www.australiancustomboxes.com.au/
+# XML Sitemap: https://www.australiancustomboxes.com.au/sitemap.xml
+# LLMs Context: https://www.australiancustomboxes.com.au/llms.txt
+# Markdown Pricing Guide: https://www.australiancustomboxes.com.au/pricing.md
 
 User-agent: *
 Allow: /
@@ -87,5 +87,5 @@ Allow: /
 Allow: /llms.txt
 Allow: /pricing.md
 
-# LLMs-Txt: https://australiancustomboxes.com.au/llms.txt
-Sitemap: https://australiancustomboxes.com.au/sitemap.xml
+# LLMs-Txt: https://www.australiancustomboxes.com.au/llms.txt
+Sitemap: https://www.australiancustomboxes.com.au/sitemap.xml

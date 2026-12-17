@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "Get a free quote for custom printed boxes, bags and accessories from 50 units. Made in Australia, free shipping, reply within 2 working hours.",
   alternates: {
-    canonical: "https://australiancustomboxes.com.au/get-a-quote/",
+    canonical: "https://www.australiancustomboxes.com.au/get-a-quote/",
   },
 };
 

@@ -30,7 +30,7 @@ export async function generateMetadata({
   const description =
     productDoc?.metaDescription ||
     `Order ${product.title.toLowerCase()} printed with your branding in Australia. Minimum order ${product.minQty}, starting from ${product.startingPrice} per unit.`;
-  const canonical = `https://australiancustomboxes.com.au/product/${product.slug}/`;
+  const canonical = `https://www.australiancustomboxes.com.au/product/${product.slug}/`;
 
   return {
     title: { absolute: title },
