@@ -19,10 +19,18 @@ import {
   BlogResourcesSection,
   BrandBuilderCtaSection,
 } from "@/components/home";
+import { buildHomepageSchema, serializeJsonLd } from "@/lib/seo/schema";
+
+const homepageSchema = buildHomepageSchema();
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homepageSchema) }}
+      />
+
       {/* 1. Hero Section (Height: 1,032px | Background: #041F49) */}
       <HeroSection />
 

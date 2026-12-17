@@ -30,6 +30,7 @@ import HowItWorksSection from "@/components/HowItWorksSection";
 import { QuoteFormSection } from "@/components/home/QuoteFormSection";
 import ProductDetailView from "@/components/product/ProductDetailView";
 import { CustomerReviewsSection } from "@/components/CustomerReviewsSection";
+import { buildCategorySchema, buildProductSchema, serializeJsonLd } from "@/lib/seo/schema";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -209,60 +210,7 @@ export default async function CategoryPage({ params }: PageProps) {
     const related = categoryList.filter((p) => p.id !== product.id);
     const productDoc = getProductContentDoc(product.slug);
 
-    const productSchema = productDoc
-      ? {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "Product",
-              name: productDoc.h1 || product.title,
-              description: productDoc.schemaProductDescription,
-              brand: { "@type": "Brand", name: "Australian Custom Boxes" },
-              material: productDoc.schemaMaterial || product.material,
-              category: productDoc.schemaCategory || product.categoryTitle,
-              url: `https://australiancustomboxes.com.au/${product.slug}/`,
-              offers: {
-                "@type": "Offer",
-                price: productDoc.schemaPrice || product.startingPrice.replace(/^\$/, ""),
-                priceCurrency: "AUD",
-                eligibleQuantity: { "@type": "QuantitativeValue", minValue: 1000 },
-                availability: "https://schema.org/MadeToOrder",
-                itemCondition: "https://schema.org/NewCondition",
-              },
-            },
-            {
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: "https://australiancustomboxes.com.au/" },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: product.categoryTitle,
-                  item: `https://australiancustomboxes.com.au/${product.categorySlug}/`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: productDoc.h1 || product.title,
-                  item: `https://australiancustomboxes.com.au/${product.slug}/`,
-                },
-              ],
-            },
-            ...(productDoc.faqs.length > 0
-              ? [
-                  {
-                    "@type": "FAQPage",
-                    mainEntity: productDoc.faqs.map((f) => ({
-                      "@type": "Question",
-                      name: f.question,
-                      acceptedAnswer: { "@type": "Answer", text: f.answer },
-                    })),
-                  },
-                ]
-              : []),
-          ],
-        }
-      : null;
+    const productSchema = buildProductSchema(product, productDoc);
 
     return (
       <div className="w-full bg-white select-none">
@@ -272,12 +220,10 @@ export default async function CategoryPage({ params }: PageProps) {
           relatedProducts={related}
           contentDoc={productDoc}
         />
-        {productSchema && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-          />
-        )}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(productSchema) }}
+        />
       </div>
     );
   }
@@ -301,39 +247,15 @@ export default async function CategoryPage({ params }: PageProps) {
   const categoryProducts = getProductsByCategory(slug);
 
   const schemaPayload = catDoc
-    ? {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Product",
-            name: ctx.title,
-            description: catDoc.atAGlance,
-            brand: { "@type": "Brand", name: "Australian Custom Boxes" },
-            material: catDoc.materialSummary,
-            url: `https://australiancustomboxes.com.au/${catDoc.slug}/`,
-          },
-          {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://australiancustomboxes.com.au/" },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: ctx.title,
-                item: `https://australiancustomboxes.com.au/${catDoc.slug}/`,
-              },
-            ],
-          },
-          {
-            "@type": "FAQPage",
-            mainEntity: catDoc.faqs.map((f) => ({
-              "@type": "Question",
-              name: f.question,
-              acceptedAnswer: { "@type": "Answer", text: f.answer },
-            })),
-          },
-        ],
-      }
+    ? buildCategorySchema({
+        slug: catDoc.slug,
+        name: ctx.title,
+        description: catDoc.atAGlance,
+        heroImage: catDoc.heroImage,
+        products: categoryProducts,
+        faqs: catDoc.faqs,
+        getProductName: (p) => getProductContentDoc(p.slug)?.h1 || p.title,
+      })
     : null;
 
   return (
@@ -638,7 +560,7 @@ export default async function CategoryPage({ params }: PageProps) {
       {schemaPayload && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaPayload) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaPayload) }}
         />
       )}
     </div>
