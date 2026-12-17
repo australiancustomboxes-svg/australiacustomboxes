@@ -8,7 +8,7 @@ import { buildCategorySchema, serializeJsonLd } from "@/lib/seo/schema";
 
 const PAGE_TITLE = "All Custom Packaging Products | Australian Custom Boxes";
 const PAGE_DESCRIPTION =
-  "Browse every custom packaging product in one place: mailer, food, bakery, candle, cosmetic, gift, retail and rigid boxes, folding cartons, paper bags and accessories. Made in Australia from 50 units.";
+  "Browse all custom packaging in one place: mailer, food, bakery, candle, cosmetic, gift and rigid boxes, paper bags and more. Made in Australia from 50 units.";
 
 export const metadata: Metadata = {
   title: { absolute: PAGE_TITLE },

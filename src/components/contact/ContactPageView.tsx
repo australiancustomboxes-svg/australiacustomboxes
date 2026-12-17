@@ -18,6 +18,7 @@ import { HoneypotField } from "@/components/security/HoneypotField";
 import { generateFormToken, verifySubmission } from "@/lib/security/anti-bot";
 import { sanitizePlainText } from "@/lib/security/sanitize";
 import { siteConfig } from "@/config/site";
+import { submitLead } from "@/lib/forms/web3forms";
 
 const CONTACT_STEPS = [
   {
@@ -62,7 +63,7 @@ export default function ContactPageView() {
     formSessionRef.current = generateFormToken();
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
 
@@ -92,6 +93,20 @@ export default function ContactPageView() {
 
     setIsSubmitting(true);
 
+    const result = await submitLead({
+      subject: "New enquiry from the Contact page",
+      formName: "Contact page",
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      fields: { "Message": cleanMessage },
+    });
+    if (!result.ok) {
+      setIsSubmitting(false);
+      setFormError(result.error ?? "Something went wrong. Please try again.");
+      return;
+    }
+
     const referenceId = `ACB-${Math.floor(100000 + Math.random() * 900000)}`;
     try {
       sessionStorage.setItem(
@@ -106,10 +121,8 @@ export default function ContactPageView() {
       // Ignore storage errors if disabled
     }
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      router.push("/thank-you");
-    }, 350);
+    setIsSubmitting(false);
+    router.push("/thank-you/");
   };
 
   return (

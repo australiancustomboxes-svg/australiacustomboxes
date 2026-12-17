@@ -6,15 +6,25 @@ import Link from "next/link";
 import { Phone, Mail, ShieldCheck, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { HoneypotField } from "@/components/security/HoneypotField";
+import { submitLead } from "@/lib/forms/web3forms";
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email || honeypot.trim()) return;
+    const result = await submitLead({
+      subject: "New newsletter signup",
+      formName: "Footer newsletter",
+      email: email.trim(),
+    });
+    if (!result.ok) {
+      alert(result.error);
+      return;
+    }
     setSubscribed(true);
     setTimeout(() => {
       setEmail("");

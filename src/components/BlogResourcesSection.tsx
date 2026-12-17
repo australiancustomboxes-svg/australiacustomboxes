@@ -36,7 +36,15 @@ const categoryTags: string[] = [
   "Industry trends",
 ];
 
-export const BlogResourcesSection: React.FC = () => {
+interface BlogResourcesSectionProps {
+  /** Render the heading as the page H1 (used on /blog/). */
+  isPageHeading?: boolean;
+}
+
+export const BlogResourcesSection: React.FC<BlogResourcesSectionProps> = ({
+  isPageHeading = false,
+}) => {
+  const HeadingTag = isPageHeading ? "h1" : "h2";
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
   const handleTagClick = (tag: string) => {
@@ -80,7 +88,7 @@ export const BlogResourcesSection: React.FC = () => {
             </div>
 
             {/* H2 Title */}
-            <h2
+            <HeadingTag
               id="resources-heading"
               className="text-[#041F49] tracking-[-0.035em]"
               style={{
@@ -99,7 +107,7 @@ export const BlogResourcesSection: React.FC = () => {
               >
                 package smarter.
               </span>
-            </h2>
+            </HeadingTag>
 
             {/* Subtitle */}
             <p

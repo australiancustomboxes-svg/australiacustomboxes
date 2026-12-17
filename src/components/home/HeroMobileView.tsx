@@ -55,7 +55,9 @@ export const HeroMobileView: React.FC = () => {
       {/* Top Brand Header: responsive headline + subtitle */}
       <div className="w-full px-4 sm:px-6 flex flex-col items-center text-center">
         {/* Main Headline */}
-        <h1
+        <p
+          role="heading"
+          aria-level={1}
           className="text-white text-[25px] sm:text-[30px] font-extrabold tracking-[-0.8px] leading-[1.14] mb-1.5 max-w-[340px] sm:max-w-[420px]"
           style={{
             fontFamily: "var(--font-archivo), 'Archivo', sans-serif",
@@ -64,7 +66,7 @@ export const HeroMobileView: React.FC = () => {
         >
           Custom Boxes <br className="sm:hidden" />
           Made for Australian Brands
-        </h1>
+        </p>
 
         {/* Subtitle */}
         <p

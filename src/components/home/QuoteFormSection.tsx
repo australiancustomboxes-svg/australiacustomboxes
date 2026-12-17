@@ -16,6 +16,7 @@ import { HoneypotField } from "@/components/security/HoneypotField";
 import { generateFormToken, verifySubmission } from "@/lib/security/anti-bot";
 import { sanitizePlainText } from "@/lib/security/sanitize";
 import { siteConfig } from "@/config/site";
+import { describeArtwork, submitLead } from "@/lib/forms/web3forms";
 
 type DimensionUnit = "in" | "cm" | "mm";
 type PrintedSides = "Outside" | "Inside" | "Inside & Outside" | "No Print";
@@ -115,7 +116,7 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
 
@@ -147,6 +148,40 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
     setIsSubmitting(true);
 
     const referenceId = `ACB-${Math.floor(100000 + Math.random() * 900000)}`;
+    const chosenStyle = boxType === boxStyles[0] ? "" : boxType;
+    const dimensions = [length, width, height].some((v) => v.trim())
+      ? `${length || "?"} × ${width || "?"} × ${height || "?"} ${unit}`
+      : "";
+
+    const result = await submitLead({
+      subject: `New quote request${chosenStyle ? `: ${chosenStyle}` : ""} (${referenceId})`,
+      formName: isStandalonePage
+        ? "Get a Quote page"
+        : categoryTitle
+          ? `Category page quote form (${categoryTitle})`
+          : "Homepage quote form",
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      fields: {
+        "Reference": referenceId,
+        "Company": sanitizePlainText(company),
+        "Box style": chosenStyle,
+        "Quantity": cleanQuantity,
+        "Dimensions (L × W × H)": dimensions,
+        "Printed sides": printedSides,
+        "Finishes": selectedFinishes.join(", "),
+        "Artwork": describeArtwork(artworkFile),
+        "Message": cleanMessage,
+      },
+    });
+
+    if (!result.ok) {
+      setIsSubmitting(false);
+      setFormError(result.error ?? "Something went wrong. Please try again.");
+      return;
+    }
+
     try {
       sessionStorage.setItem(
         "acb_last_quote",
@@ -161,11 +196,9 @@ export const QuoteFormSection: React.FC<QuoteFormSectionProps> = ({
       // Ignore storage errors if disabled
     }
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-      router.push("/thank-you");
-    }, 350);
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+    router.push("/thank-you/");
   };
 
   const HeadingTag = isStandalonePage ? "h1" : "h2";

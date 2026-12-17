@@ -158,6 +158,8 @@ function resolvePageContext(slug: string): PageContext {
   };
 }
 
+const RETIRED_INFO_SLUGS = new Set(["industries"]);
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = getProductBySlug(slug);
@@ -200,6 +202,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: { absolute: infoDoc.metaTitle },
       description: infoDoc.metaDescription,
       alternates: { canonical: infoDoc.canonicalUrl },
+      // Retired pages stay reachable but are kept out of search results.
+      ...(RETIRED_INFO_SLUGS.has(infoDoc.slug)
+        ? { robots: { index: false, follow: true } }
+        : {}),
     };
   }
   const ctx = resolvePageContext(slug);
@@ -208,6 +214,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: ctx.title,
     description: ctx.description,
     alternates: { canonical: `${siteConfig.url}/${slug}/` },
+    // Auto-generated template pages (no dedicated content) are not indexed.
+    robots: { index: false, follow: true },
   };
 }
 

@@ -226,7 +226,7 @@ export const ProductTypesSection: React.FC = () => {
                 >
                   <img
                     src={item.image}
-                    alt=""
+                    alt={item.title}
                     className={`h-full w-full ${
                       item.imageFit === "cover" ? "object-cover" : "object-contain"
                     }`}

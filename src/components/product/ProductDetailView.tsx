@@ -30,6 +30,7 @@ import ProductLongDescriptionSection from "./ProductLongDescriptionSection";
 import { FaqSection } from "@/components/FaqSection";
 import { BrandBuilderCtaSection } from "@/components/BrandBuilderCtaSection";
 import { CustomerReviewsSection } from "@/components/CustomerReviewsSection";
+import { describeArtwork, submitLead } from "@/lib/forms/web3forms";
 
 interface ProductDetailViewProps {
   product: ProductItem;
@@ -208,7 +209,7 @@ export default function ProductDetailView({
     }
   };
 
-  const handleQuoteSubmit = (e: React.FormEvent) => {
+  const handleQuoteSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
 
@@ -235,10 +236,31 @@ export default function ProductDetailView({
     }
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 500);
+    const dimensions = [length, width, depth].some((v) => v.trim())
+      ? `${length || "?"} × ${width || "?"} × ${depth || "?"} ${unit}`.trim()
+      : "";
+    const result = await submitLead({
+      subject: `New quote request: ${displayTitle}`,
+      formName: "Product page quote form",
+      name: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      fields: {
+        "Product": displayTitle,
+        "Dimensions (L × W × D)": dimensions,
+        "Material": material,
+        "Quantity": quantityRange,
+        "Printed side": printedSide,
+        "Artwork": describeArtwork(artworkFile),
+        "Message": cleanMessage,
+      },
+    });
+    setIsSubmitting(false);
+    if (!result.ok) {
+      setFormError(result.error ?? "Something went wrong. Please try again.");
+      return;
+    }
+    setIsSubmitted(true);
   };
 
   const inputBaseClass =

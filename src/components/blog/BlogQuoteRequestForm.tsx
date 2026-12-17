@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { sanitizePlainText } from "@/lib/security/sanitize";
+import { submitLead } from "@/lib/forms/web3forms";
 
 interface BlogQuoteRequestFormProps {
   articleTitle: string;
@@ -9,33 +11,36 @@ interface BlogQuoteRequestFormProps {
 export default function BlogQuoteRequestForm({
   articleTitle,
 }: BlogQuoteRequestFormProps) {
-  const [preparedRequest, setPreparedRequest] = useState("");
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
-    const phone = String(formData.get("phone") || "").trim();
-    const request = [
-      "Hi Australian Custom Boxes,",
-      "",
-      "I'd like help choosing packaging and would like a quote.",
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${phone}`,
-      `Article: ${articleTitle}`,
-    ].join("\n");
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    // Hidden honeypot: real visitors never fill it.
+    if (String(formData.get("company_website") || "").trim()) return;
 
-    setPreparedRequest(request);
-    setStatus("");
+    const name = sanitizePlainText(String(formData.get("name") || ""));
+    const email = sanitizePlainText(String(formData.get("email") || ""));
+    const phone = sanitizePlainText(String(formData.get("phone") || ""));
 
-    try {
-      await navigator.clipboard.writeText(request);
-      setStatus("Request copied. Paste it into a message to send.");
-    } catch {
-      setStatus("Request ready below. Select and copy it to send.");
+    setStatus("sending");
+    setError("");
+    const result = await submitLead({
+      subject: `New quote request from blog: ${articleTitle}`,
+      formName: "Blog article quote form",
+      name,
+      email,
+      phone,
+      fields: { "Article": articleTitle },
+    });
+    if (result.ok) {
+      setStatus("sent");
+      form.reset();
+    } else {
+      setStatus("error");
+      setError(result.error ?? "Something went wrong. Please try again.");
     }
   };
 
@@ -51,10 +56,18 @@ export default function BlogQuoteRequestForm({
         Get a packaging quote
       </h2>
       <p className="mt-1 text-[10px] leading-relaxed text-[#64748B]">
-        Prepare a request you can copy and send.
+        Leave your details and our team will get back to you.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-2.5 space-y-2">
+        <input
+          type="text"
+          name="company_website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <div>
           <label
             htmlFor="blog-quote-name"
@@ -105,25 +118,22 @@ export default function BlogQuoteRequestForm({
         </div>
         <button
           type="submit"
-          className="w-full rounded-full bg-[#F2B329] px-3 py-2 text-[10px] font-bold text-[#041F49] transition-colors hover:bg-[#e3a51f]"
+          disabled={status === "sending"}
+          className="w-full rounded-full bg-[#F2B329] px-3 py-2 text-[10px] font-bold text-[#041F49] transition-colors hover:bg-[#e3a51f] disabled:opacity-60"
         >
-          Prepare request
+          {status === "sending" ? "Sending..." : "Request a quote"}
         </button>
       </form>
 
-      {status && (
-        <p role="status" className="mt-2 text-[10px] leading-relaxed text-[#475569]">
-          {status}
+      {status === "sent" && (
+        <p role="status" className="mt-2 text-[10px] leading-relaxed text-[#15803D]">
+          Thanks! Your request has been sent. Our team will be in touch shortly.
         </p>
       )}
-      {preparedRequest && (
-        <textarea
-          aria-label="Prepared quote request"
-          readOnly
-          rows={5}
-          value={preparedRequest}
-          className="mt-2.5 w-full resize-y rounded-md border border-[#DCE3EB] bg-[#F8FAFC] p-2 text-[10px] leading-relaxed text-[#334155]"
-        />
+      {status === "error" && (
+        <p role="alert" className="mt-2 text-[10px] leading-relaxed text-[#B91C1C]">
+          {error}
+        </p>
       )}
     </section>
   );

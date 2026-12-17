@@ -300,7 +300,7 @@ export const POLICY_DOCUMENTS: Record<
   shipping: {
     slug: "shipping-policy",
     breadcrumbLabel: "Shipping Policy",
-    metaTitle: "Shipping Policy | Free Delivery Australia-Wide | Australian Custom Boxes",
+    metaTitle: "Shipping Policy | Free Delivery Australia-Wide | ACB",
     metaDescription:
       "Free shipping on every custom packaging order, Australia-wide. Production 6–8 business days, tracked delivery, transit damage reprinted. Read our policy.",
     canonicalUrl: "https://www.australiancustomboxes.com.au/shipping-policy/",

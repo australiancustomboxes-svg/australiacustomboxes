@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  return <BlogResourcesSection />;
+  return <BlogResourcesSection isPageHeading />;
 }
