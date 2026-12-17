@@ -1788,6 +1788,333 @@ export const blogArticles: BlogArticle[] = [
       ctaHref: "/get-a-quote",
     },
   },
+  {
+    slug: "kraft-vs-white-board",
+    category: "Material Guides",
+    title: "Kraft vs White Board: How Your Colours Will Really Print",
+    seoTitle: "Kraft vs White Board: Which Is Better for Printing?",
+    metaDescription:
+      "Compare kraft vs white board for custom packaging. Learn how each affects print colours, white ink, logo design and the final appearance of your boxes.",
+    excerpt:
+      "Compare kraft and white board by colour accuracy, white ink, logo design and finish, so your packaging prints the way you expect.",
+    featuredImage: "/images/blog/kraft-vs-white-board.webp",
+    keyTakeaways: [
+      "White board is the more predictable choice for bright, accurate brand colours, pastels, photographs and detailed logos.",
+      "Kraft board suits a natural brown finish and designs that use bold, dark colours or a simple logo.",
+      "Most CMYK inks are not fully opaque, so the brown kraft surface makes many colours look darker, warmer or less saturated.",
+      "Standard CMYK printing does not include white ink. On kraft, white areas show the brown board unless an opaque white process is used.",
+      "Board colour does not determine box strength or price. Compare quotes and printed samples on both materials before ordering.",
+    ],
+    introduction: [
+      "Choose white board when your brand colours need to look bright and accurate, especially if your artwork includes pastels, photographs or light-coloured logos. Choose kraft board when you want a natural brown finish and your design uses bold, dark colours or a simple logo.",
+      "The difference matters because the same artwork can look noticeably different on each surface. A colour that looks vibrant on your screen may become muted or almost disappear when printed on brown kraft. This guide is part of our packaging materials guide, helping Australian brands choose packaging materials with fewer surprises after production.",
+    ],
+    sections: [
+      {
+        heading: "1. What is the difference between kraft and white board?",
+        blocks: [
+          p(
+            "The main difference is the colour and surface of the material that receives the ink."
+          ),
+          p(
+            "White board has a white outer surface, which may be coated, uncoated or bleached depending on the board grade. It provides a neutral-looking base that helps printed colours appear brighter and closer to the intended artwork."
+          ),
+          p(
+            "Kraft board has a natural brown appearance, generally associated with unbleached paper fibres. It gives packaging a more understated, textured look and changes how printed colours appear."
+          ),
+          p(
+            "The term kraft can refer to several packaging materials, including kraft paperboard, brown corrugated liners and kraft paper used for bags. They are not interchangeable specifications. Always confirm the exact material and outer surface with your packaging supplier."
+          ),
+          p(
+            "Some products also use a brown outer layer with a lighter inner surface, or a white outer liner over a corrugated core. If the inside and outside appearance matters, specify both when requesting a quote."
+          ),
+        ],
+      },
+      {
+        heading: "2. White board: Better for bright and accurate brand colours",
+        blocks: [
+          p(
+            "White board is usually the more predictable option when your packaging design depends on colour reproduction."
+          ),
+          p(
+            "Because the surface is white, it does not introduce the same brown tint that affects printing on kraft. CMYK colours can therefore appear brighter, cleaner and closer to the intended design."
+          ),
+          p("White board is particularly suitable for:"),
+          ul(
+            "Pastel colours: Light pink, pale blue, lavender and soft beige.",
+            "Bright brand colours: Colours that need to stand out clearly.",
+            "Photographs and gradients: Artwork with multiple tones and subtle transitions.",
+            "Detailed logos: Fine text, small graphics and more complex designs.",
+            "Colour-sensitive branding: Packaging where visual consistency across product ranges matters."
+          ),
+          p(
+            "For example, a skincare brand using pale pink and white artwork may find white board a better starting point than brown kraft. The lighter surface gives those colours more visibility."
+          ),
+          p(
+            "There is one practical consideration: white surfaces can make dirt, handling marks and certain scuffs more noticeable. Large areas of dark solid printing can also show rubbing or edge wear during handling and transport, depending on the ink, coating and finish."
+          ),
+          p(
+            "If your design relies on exact brand colours, ask for a printed proof or sample on the actual white board rather than approving it from a screen mock-up alone."
+          ),
+        ],
+      },
+      {
+        heading: "3. Kraft board: Better for natural-looking, simple designs",
+        blocks: [
+          p(
+            "Kraft board is popular with brands that want the packaging material itself to contribute to the visual identity."
+          ),
+          p(
+            "Its brown surface creates a natural, understated appearance. Instead of covering the entire box with colour, a brand can use the kraft background as part of the design."
+          ),
+          p("Kraft is often a good fit for:"),
+          ul(
+            "Coffee, bakery and food brands.",
+            "Candles, soap and handmade products.",
+            "Brands using earthy colours and minimal graphics.",
+            "Packaging with one or two strong print colours.",
+            "Businesses that prefer a natural-looking, uncoated finish."
+          ),
+          p(
+            "Dark colours such as black, deep navy, forest green and burgundy generally provide better contrast against brown kraft than pale shades."
+          ),
+          p(
+            "Kraft can also make minor marks less noticeable than they would be on a bright white surface. However, this does not make every kraft board scuff-proof or more durable. Surface texture, ink, coating and handling all affect the final result."
+          ),
+          p(
+            "If your design needs a large photograph, soft gradients or several light colours, kraft may create limitations that are better avoided by choosing white board."
+          ),
+        ],
+      },
+      {
+        heading: "4. Why do colours look different when printed on kraft?",
+        blocks: [
+          p(
+            "The reason is straightforward: most CMYK printing inks are not fully opaque."
+          ),
+          p(
+            "CMYK stands for cyan, magenta, yellow and black. These inks combine to create the colours in your artwork. When they are printed on a white surface, the white board provides a relatively neutral background."
+          ),
+          p(
+            "On brown kraft, the underlying material remains visible through the ink. The brown surface influences the final colour, making many printed shades look darker, warmer or less saturated."
+          ),
+          p(
+            "This is why the same artwork can produce different results on white and kraft board."
+          ),
+          h3("How different colours behave on kraft"),
+          table(
+            ["Artwork colour", "Likely result on brown kraft"],
+            [
+              ["Pastel pink and pale blue", "Can become muted or difficult to see"],
+              ["Yellow and light grey", "May lose contrast against the brown"],
+              ["Mid-tone red and blue", "Often appear darker and warmer"],
+              ["Black and deep navy", "Usually provide strong contrast"],
+              ["Forest green and burgundy", "Often suit the natural brown background"],
+              ["White", "Shows the brown board unless opaque white ink is printed"],
+            ]
+          ),
+          p(
+            "These are general expectations, not guaranteed colour results. The exact appearance depends on the kraft shade, surface, ink system, print method and artwork."
+          ),
+        ],
+      },
+      {
+        heading: "5. Kraft vs white board: Which is better for your packaging?",
+        blocks: [
+          table(
+            ["Comparison", "White board", "Kraft board"],
+            [
+              ["Colour accuracy", "Better for bright, predictable colours", "Colours are influenced by the brown base"],
+              ["Pastel colours", "Generally reproduce more clearly", "Can appear muted or disappear"],
+              ["Dark colours", "Print clearly, subject to the process", "Usually provide strong contrast"],
+              ["White artwork", "Unprinted areas can appear white", "Unprinted areas show brown"],
+              ["Photographs", "Generally better suited", "Can look darker and less detailed"],
+              ["Overall appearance", "Clean, bright and modern", "Natural, earthy and understated"],
+              ["Surface marks", "Some marks can be more visible", "Brown surface can make some marks less noticeable"],
+              ["Best suited to", "Beauty, retail, gifts and colour-led branding", "Coffee, bakery, candles and minimal designs"],
+            ]
+          ),
+          note(
+            "Quick answer: Choose white board for colour accuracy and detailed artwork. Choose kraft board when you want a brown natural-looking surface and your design works with darker, simpler colours."
+          ),
+          p(
+            "One important distinction: board colour does not determine box strength. Strength depends on the board construction, liners, flute and other material specifications. If you are choosing a corrugated mailer, compare its flute separately in our guide to E-flute vs B-flute."
+          ),
+        ],
+      },
+      {
+        heading: "6. Can you print white ink on kraft boxes?",
+        blocks: [
+          p(
+            "Yes, white ink can be printed on kraft using suitable printing processes and equipment. However, it is not available through every digital printing service."
+          ),
+          p(
+            "This distinction matters because standard four-colour CMYK printing does not include white ink. In a CMYK-only process, white areas in the artwork are usually treated as unprinted spaces."
+          ),
+          p(
+            "On white board, those spaces reveal the white surface. On brown kraft, they reveal the brown material instead."
+          ),
+          p("There are three practical options:"),
+          {
+            type: "list",
+            ordered: true,
+            items: [
+              "Choose white board: The simplest option when your design depends on white areas or bright colours.",
+              "Redesign around the kraft surface: Use the brown material as part of your colour palette and replace light artwork with darker, high-contrast elements.",
+              "Ask about opaque white printing: Depending on the equipment, material and production quantity, a supplier may offer screen printing or another suitable process that can apply white ink.",
+            ],
+          },
+          p(
+            "Do not assume that a printer offering full-colour digital printing can also print white. Ask which process is available, whether a white underlayer is possible and whether it changes the minimum order or price."
+          ),
+        ],
+      },
+      {
+        heading: "7. How to design a logo for kraft packaging",
+        blocks: [
+          p(
+            "A logo that works on a white background may not work equally well on kraft. The brown surface changes the contrast and visibility of the artwork, so the design should be prepared for the material."
+          ),
+          p("Use these practical guidelines:"),
+          ul(
+            "Choose darker colours. Black, deep navy, dark green and burgundy are useful starting points because they contrast more clearly with brown.",
+            "Keep the design simple. A strong logo with one or two colours often looks more effective than a complex design with many small elements.",
+            "Avoid relying on pale details. Thin white lines, light grey text and pastel elements can become difficult to see.",
+            "Use the kraft surface as part of the palette. Leaving areas of the board unprinted can create a deliberate, minimal look.",
+            "Check small text and fine lines. Details that look clear on a computer screen may lose visibility on a textured or absorbent surface."
+          ),
+          p(
+            "If your branding uses a white logo, do not simply upload the artwork and assume the printer will reproduce it in white. Confirm the available white-ink process first."
+          ),
+        ],
+      },
+      {
+        heading: "8. How to choose between kraft and white board",
+        blocks: [
+          p("Use these three questions before selecting your packaging material."),
+          h3("1. Do your brand colours need to match closely?"),
+          p(
+            "If your packaging uses specific brand colours, pastels, gradients or photographs, start with white board. It offers a more neutral base for colour reproduction."
+          ),
+          h3("2. Does your logo use white or other light colours?"),
+          p(
+            "White board is generally the simpler option. Kraft can still work, but you may need a darker logo variation or a suitable white-ink printing process."
+          ),
+          h3("3. Does your brand suit a natural brown finish?"),
+          p(
+            "If your design uses dark colours, simple graphics and an earthy visual identity, kraft may be the better choice."
+          ),
+          h3("Which board suits different products?"),
+          table(
+            ["Product or brand", "Suggested starting point", "Why"],
+            [
+              ["Skincare and cosmetics", "White board", "Supports light colours and detailed branding"],
+              ["Fragrance and premium gifts", "White board or kraft", "Depends on the brand's visual direction"],
+              ["Candles and handmade soap", "Either", "Both can work with suitable artwork"],
+              ["Coffee and bakery", "Kraft", "Often complements a natural, understated look"],
+              ["Subscription packaging", "White board", "Useful when consistent, colour-led branding matters"],
+              ["Minimalist retail products", "Kraft", "Works well with simple, high-contrast designs"],
+            ]
+          ),
+          p(
+            "These are design recommendations, not fixed material rules. The right choice still depends on the artwork, packaging construction and print method."
+          ),
+          p(
+            "You can also ask about a combination such as a kraft outer surface with a white insert or another white internal component. Confirm that the construction is available before using it as a design assumption."
+          ),
+        ],
+      },
+      {
+        heading: "9. Does kraft board cost less than white board?",
+        blocks: [
+          p(
+            "Not necessarily. Kraft is not automatically cheaper than white board, and the final price depends on more than the colour of the material."
+          ),
+          p("Factors that can affect a packaging quote include:"),
+          ul(
+            "Board grade and material specification.",
+            "Box dimensions and construction.",
+            "Print method and number of colours.",
+            "Print coverage and artwork complexity.",
+            "Coatings, lamination and other finishes.",
+            "Order quantity and production setup."
+          ),
+          p(
+            "For example, our current pricing lists white mailer boxes from $1.65 per unit at 1,000+ units. It does not include a directly comparable kraft mailer price, so there is no sound basis for claiming that either board colour is cheaper."
+          ),
+          p(
+            "Our current pricing also lists kraft paper bags at $0.95 per unit and luxury laminated paper bags at $2.20 per unit at 1,000+ units. These are different constructions and finishes, so the difference should not be attributed to kraft versus white colour alone."
+          ),
+        ],
+      },
+      {
+        heading: "10. Mistakes to avoid when choosing kraft or white",
+        blocks: [
+          ul(
+            "Approving colours from a screen mock-up alone. A digital mock-up helps you check layout, but it cannot reliably show how ink will look on the final physical board.",
+            "Choosing kraft for a pastel-heavy design. Light shades can lose visibility against the brown surface.",
+            "Assuming white areas will print white. In a CMYK-only process, unprinted areas reveal the board underneath.",
+            "Expecting Pantone colours to match automatically. A colour reference does not remove the influence of the substrate or guarantee a match across different printing processes.",
+            "Ignoring the actual board specification. Kraft paperboard, kraft corrugated liner and kraft bag paper are different materials. Confirm what will be used.",
+            "Ordering a large quantity without checking a physical sample. A sample helps identify colour, contrast and surface issues before approving a full production run."
+          ),
+        ],
+      },
+      {
+        heading: "11. When should you avoid each board?",
+        blocks: [
+          p(
+            "Avoid white board when the main design goal is an exposed natural brown surface, or when a large amount of visible handling wear would undermine the intended appearance."
+          ),
+          p(
+            "Avoid kraft board when accurate light colours, white artwork, detailed photographs or close brand-colour matching are essential and the required printing process is unavailable."
+          ),
+          p(
+            "Neither material is universally better. The right choice is the one that supports the design and can be reproduced consistently using the supplier's actual production process."
+          ),
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "1. Can you print white on kraft paper or boxes?",
+        answer:
+          "Yes, but the printer needs a suitable process that supports opaque white ink. Standard CMYK-only digital printing does not include white, so unprinted areas show the brown kraft surface. Ask your supplier about white-ink availability, minimum quantities and sample options before approving artwork.",
+      },
+      {
+        question: "2. Why do my colours look darker on kraft?",
+        answer:
+          "Most CMYK inks are partly transparent, allowing the brown kraft surface to influence the printed colour. This makes many shades appear darker, warmer and less saturated than they would on white board. Pale colours are usually affected more noticeably than dark, bold colours.",
+      },
+      {
+        question: "3. Is kraft cheaper than white board?",
+        answer:
+          "Not always. The price depends on the board grade, dimensions, construction, printing method, finishes and order quantity. A reliable comparison requires quotes for the same box design, size, print coverage and quantity on both materials.",
+      },
+      {
+        question: "4. Which is better for a logo, kraft or white?",
+        answer:
+          "White board is generally better for detailed, colourful or light-coloured logos. Kraft is a good option for simple designs using dark, high-contrast colours. A white logo can also work on kraft if the supplier offers a suitable opaque white-ink printing process.",
+      },
+      {
+        question: "5. Can I get printed samples on both kraft and white before ordering?",
+        answer:
+          "Ask your packaging supplier whether printed samples or colour swatches are available for both materials. Comparing the same artwork on the actual board surfaces is more useful than relying only on a digital proof, particularly when brand-colour accuracy matters.",
+      },
+    ],
+    conclusion: {
+      heading: "Choose the right board before production",
+      paragraphs: [
+        "Your packaging should look as intended when it reaches your customer, not just on a computer screen. If you are deciding between kraft and white, compare the same logo and artwork on both surfaces before committing to a larger order.",
+        "Request a printed sample: Ask to see your design on kraft and white board so you can compare the actual colours, contrast and finish.",
+      ],
+      ctaTitle: "Get a free mailer box quote",
+      ctaText:
+        "Share your box dimensions, quantity and artwork requirements to discuss the most suitable material and printing method.",
+      ctaLabel: "Get a free quote",
+      ctaHref: "/get-a-quote",
+    },
+  },
 ];
 
 export function getBlogArticleBySlug(slug: string): BlogArticle | undefined {
