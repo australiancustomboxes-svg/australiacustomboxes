@@ -40,7 +40,7 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         href: "/custom-mailer-boxes",
         showAll: true,
         items: [
-          { label: "Full Colour Mailer Boxes", href: "/product/custom-full-colour-mailer-boxes" },
+          { label: "Full Colour Mailer Boxes", href: "/product/custom-full-color-mailer-boxes" },
           { label: "Kraft Mailer Boxes", href: "/product/custom-kraft-mailer-boxes", isNew: true },
           { label: "White Mailer Boxes", href: "/product/custom-white-mailer-boxes" },
           { label: "Black Mailer Boxes", href: "/product/custom-black-mailer-boxes" },
@@ -84,7 +84,7 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         showAll: true,
         items: [
           { label: "Kraft Paper Bags", href: "/product/custom-kraft-paper-bags" },
-          { label: "Paper Bags with Handles", href: "/product/custom-paper-bags-with-handles" },
+          { label: "Paper Bags with Handles", href: "/product/custom-paper-bags-with-handle" },
           { label: "Luxury Paper Bags", href: "/product/custom-luxury-paper-bags" },
           { label: "Retail Paper Bags", href: "/product/custom-retail-paper-bags" },
           { label: "Gift Paper Bags", href: "/product/custom-gift-paper-bags" },
@@ -99,9 +99,9 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         showAll: true,
         items: [
           { label: "Custom Tissue Paper", href: "/product/custom-tissue-paper" },
-          { label: "Custom Labels & Stickers", href: "/product/custom-labels-stickers" },
+          { label: "Custom Labels & Stickers", href: "/product/custom-stickers" },
           { label: "Greaseproof Paper", href: "/product/custom-greaseproof-paper" },
-          { label: "Baking Paper", href: "/product/custom-baking-paper" },
+          { label: "Baking Paper", href: "/product/custom-parchment-paper" },
         ],
       },
     ],
@@ -126,13 +126,13 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         items: [
           { label: "Burger Boxes", href: "/product/custom-burger-boxes" },
           { label: "Pizza Boxes", href: "/product/custom-pizza-boxes" },
-          { label: "Hot Chip Boxes", href: "/product/custom-hot-chip-boxes" },
+          { label: "Hot Chip Boxes", href: "/product/custom-french-fry-boxes" },
           { label: "Fried Chicken Boxes", href: "/product/custom-fried-chicken-boxes" },
           { label: "Sandwich Boxes", href: "/product/custom-sandwich-boxes" },
           { label: "Coffee Boxes", href: "/product/custom-coffee-boxes" },
           { label: "Tea Boxes", href: "/product/custom-tea-boxes" },
           { label: "Popcorn Boxes", href: "/product/custom-popcorn-boxes" },
-          { label: "Pet Food & Treat Boxes", href: "/product/custom-pet-food-boxes" },
+          { label: "Pet Food & Treat Boxes", href: "/product/custom-dog-food-boxes" },
         ],
       },
       {

@@ -17,13 +17,24 @@ export const siteConfig = {
   contact: {
     email: "sales@australiancustomboxes.com.au",
     phone: "+61 470 300 318",
-    address: "Sydney, NSW, Australia",
+    address: "20 Directions Drive, Greenvale VIC 3059, Australia",
+    addressParts: {
+      streetAddress: "20 Directions Drive",
+      addressLocality: "Greenvale",
+      addressRegion: "VIC",
+      postalCode: "3059",
+      addressCountry: "AU",
+    },
+    mapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=20+Directions+Drive+Greenvale+VIC+3059",
   },
   links: {
-    twitter: "https://twitter.com/auscustomboxes",
-    facebook: "https://facebook.com/australiancustomboxes",
-    instagram: "https://instagram.com/australiancustomboxes",
-    linkedin: "https://linkedin.com/company/australiancustomboxes",
+    facebook: "https://www.facebook.com/people/Australian-Custom-Boxes/61597649287917/",
+    instagram: "https://www.instagram.com/australiancustomboxes/",
+    linkedin: "https://www.linkedin.com/company/australian-custom-boxes",
+    pinterest: "https://au.pinterest.com/australiancustomboxes/",
+    youtube: "https://www.youtube.com/channel/UCG9j-R2jyf5wEc5OTO4CTeA",
+    twitter: "https://x.com/auscustomboxes",
   },
   security: {
     // Honeypot field name (bots will fill this, humans won't see it)

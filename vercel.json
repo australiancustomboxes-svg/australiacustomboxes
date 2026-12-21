@@ -1,4 +1,17 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "australiacustomboxes.vercel.app"
+        }
+      ],
+      "destination": "https://www.australiancustomboxes.com.au/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/googlec6acbbf5f02877ca.html",
@@ -34,7 +47,21 @@
           "value": "1; mode=block"
         }
       ]
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<sub>.+)\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }
-

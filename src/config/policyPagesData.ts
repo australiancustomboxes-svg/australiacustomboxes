@@ -193,7 +193,7 @@ export const POLICY_DOCUMENTS: Record<
         id: "contact-us",
         heading: "11. Contact Us",
         paragraphs: [
-          `Australian Custom Boxes, Melbourne VIC · Email: ${CONTACT_EMAIL} · Phone: ${CONTACT_PHONE}`,
+          `Australian Custom Boxes, 20 Directions Drive, Greenvale VIC 3059 · Email: ${CONTACT_EMAIL} · Phone: ${CONTACT_PHONE}`,
         ],
         relatedLinks: [{ label: "Contact our Melbourne team", href: "/contact-us" }],
       },

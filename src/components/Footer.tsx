@@ -3,15 +3,18 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Mail, ShieldCheck, ArrowUpRight } from "lucide-react";
+import { Phone, Mail, ShieldCheck, ArrowUpRight, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { HoneypotField } from "@/components/security/HoneypotField";
+import { useRouter } from "next/navigation";
 import { submitLead } from "@/lib/forms/web3forms";
+import { THANK_YOU_PATH, saveQuoteSummary } from "@/lib/forms/thankYou";
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const router = useRouter();
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,7 +28,9 @@ export const Footer: React.FC = () => {
       alert(result.error);
       return;
     }
+    saveQuoteSummary({ kind: "newsletter" });
     setSubscribed(true);
+    router.push(THANK_YOU_PATH);
     setTimeout(() => {
       setEmail("");
       setSubscribed(false);
@@ -61,6 +66,17 @@ export const Footer: React.FC = () => {
               Australia since 2019, starting from 50 units with free design support and delivery
               Australia-wide.
             </p>
+
+            {/* Business address */}
+            <a
+              href={siteConfig.contact.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 flex items-start gap-2 text-white/70 text-[13px] leading-[1.5] font-light hover:text-[#F2B329] transition-colors"
+            >
+              <MapPin className="w-4 h-4 mt-[2px] shrink-0 text-[#F2B329]" aria-hidden="true" />
+              <span>{siteConfig.contact.address}</span>
+            </a>
           </div>
 
           {/* 4 Link Columns (Span 8: 2 cols each on desktop) */}
@@ -291,7 +307,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-2.5">
             {/* Facebook */}
             <a
-              href="https://facebook.com"
+              href={siteConfig.links.facebook}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow us on Facebook"
@@ -304,7 +320,7 @@ export const Footer: React.FC = () => {
 
             {/* Instagram */}
             <a
-              href="https://instagram.com"
+              href={siteConfig.links.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow us on Instagram"
@@ -328,7 +344,7 @@ export const Footer: React.FC = () => {
 
             {/* LinkedIn */}
             <a
-              href="https://linkedin.com"
+              href={siteConfig.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow us on LinkedIn"
@@ -341,7 +357,7 @@ export const Footer: React.FC = () => {
 
             {/* Pinterest */}
             <a
-              href="https://pinterest.com"
+              href={siteConfig.links.pinterest}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Follow us on Pinterest"
@@ -349,6 +365,32 @@ export const Footer: React.FC = () => {
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345-.09.375-.291 1.199-.332 1.357-.053.211-.174.256-.402.155-1.499-.696-2.435-2.885-2.435-4.647 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" />
+              </svg>
+            </a>
+
+            {/* YouTube */}
+            <a
+              href={siteConfig.links.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Subscribe on YouTube"
+              className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F2B329] hover:text-[#041F49] flex items-center justify-center text-white transition-all duration-200"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+              </svg>
+            </a>
+
+            {/* X (Twitter) */}
+            <a
+              href={siteConfig.links.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow us on X"
+              className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F2B329] hover:text-[#041F49] flex items-center justify-center text-white transition-all duration-200"
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.933zm-1.291 19.49h2.039L6.486 3.24H4.298l13.312 17.403z" />
               </svg>
             </a>
           </div>

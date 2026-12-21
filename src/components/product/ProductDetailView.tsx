@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -31,6 +32,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { BrandBuilderCtaSection } from "@/components/BrandBuilderCtaSection";
 import { CustomerReviewsSection } from "@/components/CustomerReviewsSection";
 import { describeArtwork, submitLead } from "@/lib/forms/web3forms";
+import { THANK_YOU_PATH, newReferenceId, saveQuoteSummary } from "@/lib/forms/thankYou";
 
 interface ProductDetailViewProps {
   product: ProductItem;
@@ -172,18 +174,21 @@ export default function ProductDetailView({
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     formSessionRef.current = generateFormToken();
   }, []);
 
+  const closeLightbox = () => {
+    setLightboxOpen(false);
+    setLightboxZoom((current) => ({ ...current, active: false }));
+  };
+
   useEffect(() => {
-    if (!lightboxOpen) {
-      setLightboxZoom((current) => ({ ...current, active: false }));
-      return;
-    }
+    if (!lightboxOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setLightboxOpen(false);
+      if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowRight") {
         setSelectedIndex((prev) => (prev + 1) % galleryImages.length);
       }
@@ -239,13 +244,15 @@ export default function ProductDetailView({
     const dimensions = [length, width, depth].some((v) => v.trim())
       ? `${length || "?"} × ${width || "?"} × ${depth || "?"} ${unit}`.trim()
       : "";
+    const referenceId = newReferenceId();
     const result = await submitLead({
-      subject: `New quote request: ${displayTitle}`,
+      subject: `New quote request: ${displayTitle} (${referenceId})`,
       formName: "Product page quote form",
       name: cleanName,
       email: cleanEmail,
       phone: cleanPhone,
       fields: {
+        "Reference": referenceId,
         "Product": displayTitle,
         "Dimensions (L × W × D)": dimensions,
         "Material": material,
@@ -260,7 +267,14 @@ export default function ProductDetailView({
       setFormError(result.error ?? "Something went wrong. Please try again.");
       return;
     }
+    saveQuoteSummary({
+      name: cleanName,
+      boxType: displayTitle,
+      quantity: quantityRange,
+      referenceId,
+    });
     setIsSubmitted(true);
+    router.push(THANK_YOU_PATH);
   };
 
   const inputBaseClass =
@@ -960,12 +974,12 @@ export default function ProductDetailView({
           role="dialog"
           aria-modal="true"
           aria-label={`${product.title} image preview`}
-          onClick={() => setLightboxOpen(false)}
+          onClick={closeLightbox}
           className="fixed inset-0 z-50 bg-[#041F49]/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
         >
           <button
             type="button"
-            onClick={() => setLightboxOpen(false)}
+            onClick={closeLightbox}
             aria-label="Close image preview"
             className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white text-[#041F49] flex items-center justify-center shadow-lg hover:bg-[#F2B329] transition-colors cursor-pointer z-10"
           >

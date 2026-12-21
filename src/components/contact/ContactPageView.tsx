@@ -221,7 +221,7 @@ export default function ContactPageView() {
 
                 <div className="flex items-center gap-2.5 text-white/75 font-normal">
                   <MapPin className="w-4 h-4 text-white/85 stroke-[2]" />
-                  <span>Melbourne VIC · Monday–Friday, 9am–5pm AEST/AEDT</span>
+                  <span>{siteConfig.contact.address.replace(/, Australia$/, "")} · Monday–Friday, 9am–5pm AEST/AEDT</span>
                 </div>
               </div>
             </div>
@@ -419,7 +419,14 @@ export default function ContactPageView() {
                           Location
                         </td>
                         <td className="px-4 py-3 text-[#334155]">
-                          Melbourne, VIC
+                          <a
+                            href={siteConfig.contact.mapsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-[#B88B32] transition-colors"
+                          >
+                            {siteConfig.contact.address}
+                          </a>
                         </td>
                       </tr>
                       <tr>
@@ -517,8 +524,8 @@ export default function ContactPageView() {
         <div className="site-container">
           <div className="relative w-full h-[360px] sm:h-[420px] lg:h-[460px] overflow-hidden rounded-2xl border border-[#DCE4EF] bg-[#EEF2F7] shadow-[0_16px_44px_-12px_rgba(4,31,73,0.12)]">
             <iframe
-              title="Australian Custom Boxes — Melbourne, VIC Map"
-              src="https://maps.google.com/maps?q=Melbourne%20VIC%20Australia&t=&z=12&ie=UTF8&iwloc=&output=embed"
+              title={`Australian Custom Boxes — ${siteConfig.contact.address} map`}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(siteConfig.contact.address)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
               className="h-full w-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -531,7 +538,7 @@ export default function ContactPageView() {
                 Australian Custom Boxes
               </p>
               <p className="mt-1 text-[12px] text-[#475569] leading-snug">
-                Melbourne, VIC, Australia · Free shipping Australia-wide (no
+                {siteConfig.contact.address} · Free shipping Australia-wide (no
                 pickup)
               </p>
               <div className="mt-2 flex items-center gap-1.5 text-[11.5px] text-[#475569]">

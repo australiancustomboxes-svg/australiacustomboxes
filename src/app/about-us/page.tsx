@@ -30,10 +30,9 @@ const ABOUT_PAGE_SCHEMA = {
     areaServed: "AU",
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Melbourne",
-      addressRegion: "VIC",
-      addressCountry: "AU",
+      ...siteConfig.contact.addressParts,
     },
+    sameAs: Object.values(siteConfig.links),
     email: siteConfig.contact.email,
     telephone: siteConfig.contact.phone,
   },

@@ -7,6 +7,7 @@ import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import ContactSocialPillBar from "@/components/shared/ContactSocialPillBar";
 
 export interface StoredQuoteSummary {
+  kind?: "quote" | "newsletter";
   name?: string;
   boxType?: string;
   quantity?: string;
@@ -141,7 +142,9 @@ export default function ThankYouView() {
                 aria-hidden="true"
               />
               <span className="text-[13px] sm:text-[15.5px] font-bold text-[#041F49] tracking-tight">
-                Your quote request has been submitted successfully!
+                {quoteSummary?.kind === "newsletter"
+                  ? "You're subscribed! Thanks for joining our newsletter."
+                  : "Your quote request has been submitted successfully!"}
               </span>
             </div>
           </div>

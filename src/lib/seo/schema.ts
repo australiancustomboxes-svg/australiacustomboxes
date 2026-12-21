@@ -194,7 +194,7 @@ export function buildCategorySchema(input: CategorySchemaInput) {
 
 export function buildHomepageSchema() {
   const homeUrl = `${SITE_URL}/`;
-  const sameAs = [siteConfig.links.facebook, siteConfig.links.instagram].filter(Boolean);
+  const sameAs = Object.values(siteConfig.links).filter(Boolean);
 
   return {
     "@context": "https://schema.org",
@@ -207,6 +207,7 @@ export function buildHomepageSchema() {
         logo: { "@type": "ImageObject", url: toAbsoluteUrl(siteConfig.branding.logo) },
         description:
           "Custom printed packaging made in Australia from 50 units. Mailer boxes, food boxes, bakery boxes, candle boxes, rigid boxes, paper bags and more, with free dieline, digital proof and Australia-wide shipping.",
+        address: { "@type": "PostalAddress", ...siteConfig.contact.addressParts },
         areaServed: { "@type": "Country", name: "Australia" },
         contactPoint: {
           "@type": "ContactPoint",

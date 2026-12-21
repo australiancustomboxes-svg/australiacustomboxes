@@ -2,7 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import { sanitizePlainText } from "@/lib/security/sanitize";
+import { useRouter } from "next/navigation";
 import { submitLead } from "@/lib/forms/web3forms";
+import { THANK_YOU_PATH, newReferenceId, saveQuoteSummary } from "@/lib/forms/thankYou";
 
 interface BlogQuoteRequestFormProps {
   articleTitle: string;
@@ -13,6 +15,7 @@ export default function BlogQuoteRequestForm({
 }: BlogQuoteRequestFormProps) {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
+  const router = useRouter();
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -27,17 +30,20 @@ export default function BlogQuoteRequestForm({
 
     setStatus("sending");
     setError("");
+    const referenceId = newReferenceId();
     const result = await submitLead({
-      subject: `New quote request from blog: ${articleTitle}`,
+      subject: `New quote request from blog: ${articleTitle} (${referenceId})`,
       formName: "Blog article quote form",
       name,
       email,
       phone,
-      fields: { "Article": articleTitle },
+      fields: { "Reference": referenceId, "Article": articleTitle },
     });
     if (result.ok) {
+      saveQuoteSummary({ name, referenceId });
       setStatus("sent");
       form.reset();
+      router.push(THANK_YOU_PATH);
     } else {
       setStatus("error");
       setError(result.error ?? "Something went wrong. Please try again.");

@@ -26,10 +26,9 @@ const CONTACT_PAGE_SCHEMA = {
     email: siteConfig.contact.email,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Melbourne",
-      addressRegion: "VIC",
-      addressCountry: "AU",
+      ...siteConfig.contact.addressParts,
     },
+    sameAs: Object.values(siteConfig.links),
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
