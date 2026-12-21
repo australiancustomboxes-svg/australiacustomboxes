@@ -130,7 +130,7 @@ export const productTypesData: ProductTypeItem[] = [
   {
     id: "rigid-boxes",
     badge: "Best for Luxury",
-    image: "/images/slider/navy-gold-watch-box.webp",
+    image: "/images/products/rigid-boxes/Custom Magnetic Closure Boxes/Magnetic Closure Boxes.webp",
     imageFit: "cover",
     moq: "From 50 boxes",
     leadTime: "6–8 business days",
