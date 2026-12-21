@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Star } from "lucide-react";
 import { ProductItem } from "@/config/productsData";
 import type { ProductContentDoc } from "@/config/productContentData";
+import LinkedText from "@/components/shared/LinkedText";
 
 export type ProductTabKey =
   | "overview"
@@ -19,8 +20,6 @@ export type ProductTabKey =
 interface ProductTabsSectionProps {
   product: ProductItem;
   contentDoc?: ProductContentDoc;
-  activeTab: ProductTabKey;
-  onTabChange: (tab: ProductTabKey) => void;
 }
 
 const TABS: { key: ProductTabKey; label: string }[] = [
@@ -135,7 +134,7 @@ export function ProductSpecificationsSection({
                     {row.label}
                   </div>
                   <div className="text-[12px] leading-[1.5] text-white/90 sm:col-span-9 sm:text-[13px]">
-                    {row.value}
+                    <LinkedText text={row.value} />
                   </div>
                 </div>
               ))}
@@ -147,14 +146,118 @@ export function ProductSpecificationsSection({
   );
 }
 
+const TAB_TARGETS: Record<ProductTabKey, string> = {
+  overview: "product-details",
+  specifications: "specifications",
+  description: "description",
+  materials: "materials",
+  reviews: "reviews",
+  "how-it-works": "how-it-works",
+  faq: "faq",
+  industries: "product-details",
+};
+
+/** Pixels covered at the top of the viewport: sticky header (mobile) + tabs bar. */
+function getStickyOffset(bar: HTMLElement | null) {
+  if (!bar) return 0;
+  return (parseFloat(window.getComputedStyle(bar).top) || 0) + bar.offsetHeight;
+}
+
+interface ProductTabsBarProps {
+  activeTab: ProductTabKey;
+  onTabChange: (tab: ProductTabKey) => void;
+}
+
+/**
+ * Sticky product tabs bar. Rendered by ProductDetailView in a wrapper that also
+ * holds every tab's section, so it stays pinned while the visitor reads them and
+ * highlights the section currently on screen.
+ */
+export function ProductTabsBar({ activeTab, onTabChange }: ProductTabsBarProps) {
+  const barRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = getStickyOffset(barRef.current) + 12;
+      let current: ProductTabKey = "overview";
+      for (const tab of TABS) {
+        const el = document.getElementById(TAB_TARGETS[tab.key]);
+        if (el && el.getBoundingClientRect().top <= line) current = tab.key;
+      }
+      onTabChange(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [onTabChange]);
+
+  return (
+    <div
+      ref={barRef}
+      className="w-full border-t border-b border-[#E5EBF5] bg-white sticky top-[56px] sm:top-[64px] lg:top-0 z-30"
+    >
+      <div className="site-container h-auto min-h-[58px] py-2.5 flex items-center">
+        <nav
+          aria-label="Product information"
+          className="flex items-center gap-5 sm:gap-6 xl:gap-7 overflow-x-auto scrollbar-none pb-1 lg:pb-0"
+        >
+          {TABS.map((tab) => {
+            const isActive = activeTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                aria-current={isActive ? "location" : undefined}
+                onClick={() => {
+                  onTabChange(tab.key);
+                  const target = document.getElementById(TAB_TARGETS[tab.key]);
+                  if (target) {
+                    window.scrollTo({
+                      top:
+                        target.getBoundingClientRect().top +
+                        window.scrollY -
+                        getStickyOffset(barRef.current),
+                      behavior: "smooth",
+                    });
+                  }
+                }}
+                className={`relative py-2 text-[12.5px] sm:text-[13px] whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+                  isActive
+                    ? "font-bold text-[#041F49]"
+                    : "font-medium text-[#334155] hover:text-[#041F49]"
+                }`}
+              >
+                <span>{tab.label}</span>
+                {isActive && (
+                  <span
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F2B329] rounded-full"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </nav>
+      </div>
+    </div>
+  );
+}
+
 export default function ProductTabsSection({
   product,
   contentDoc,
-  activeTab,
-  onTabChange,
 }: ProductTabsSectionProps) {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-  const [contentTab, setContentTab] = useState<ProductTabKey>("overview");
+  const [contentTab] = useState<ProductTabKey>("overview");
   const shortProductName = product.title.replace(/^Custom\s+/i, "");
   const specRows = getProductSpecRows(product, contentDoc);
 
@@ -164,66 +267,6 @@ export default function ProductTabsSection({
       className="w-full bg-white select-none"
       style={{ fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif" }}
     >
-      {/* ════════════════════════════════════════════════════════════════
-          1. TOP SWITCHABLE TABS BAR
-         ════════════════════════════════════════════════════════════════ */}
-      <div className="w-full border-t border-b border-[#E5EBF5] bg-white sticky top-[56px] sm:top-[64px] lg:top-0 z-30">
-        <div className="site-container h-auto min-h-[58px] py-2.5 flex items-center">
-          <nav
-            aria-label="Product information"
-            className="flex items-center gap-5 sm:gap-6 xl:gap-7 overflow-x-auto scrollbar-none pb-1 lg:pb-0"
-          >
-            {TABS.map((tab) => {
-              const isActive = activeTab === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  aria-current={isActive ? "location" : undefined}
-                  onClick={() => {
-                    onTabChange(tab.key);
-                    if (tab.key === "overview") {
-                      setContentTab("overview");
-                    }
-
-                    const targetIds: Partial<Record<ProductTabKey, string>> = {
-                      overview: "product-details",
-                      specifications: "specifications",
-                      description: "description",
-                      materials: "materials",
-                      reviews: "reviews",
-                      "how-it-works": "how-it-works",
-                      faq: "faq",
-                    };
-                    const targetId = targetIds[tab.key];
-                    if (targetId) {
-                      requestAnimationFrame(() => {
-                        document
-                          .getElementById(targetId)
-                          ?.scrollIntoView({ behavior: "smooth", block: "start" });
-                      });
-                    }
-                  }}
-                  className={`relative py-2 text-[12.5px] sm:text-[13px] whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
-                    isActive
-                      ? "font-bold text-[#041F49]"
-                      : "font-medium text-[#334155] hover:text-[#041F49]"
-                  }`}
-                >
-                  <span>{tab.label}</span>
-                  {isActive && (
-                    <span
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#F2B329] rounded-full"
-                      aria-hidden="true"
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-      </div>
-
       {/* ════════════════════════════════════════════════════════════════
           2. OVERVIEW SECTION (LIGHT FIGMA LAYOUT) OR WHITE TAB CARD
          ════════════════════════════════════════════════════════════════ */}
@@ -265,13 +308,21 @@ export default function ProductTabsSection({
 
                 <div className="mt-3.5 space-y-2.5 text-[13px] sm:text-[13.5px] text-[#334155] font-light leading-[1.6] max-w-[500px]">
                   <p>
-                    {contentDoc?.descriptionTabParagraphs?.[0] ||
-                      contentDoc?.shortDescription ||
-                      product.description}
+                    <LinkedText
+                      text={
+                        contentDoc?.descriptionTabParagraphs?.[0] ||
+                        contentDoc?.shortDescription ||
+                        product.description
+                      }
+                    />
                   </p>
                   <p>
-                    {contentDoc?.descriptionTabParagraphs?.[1] ||
-                      `Custom sized around your actual item in ${product.material.toLowerCase()}, available from ${product.minQty.toLowerCase()} with free dieline, digital proof, and printed sample (sample shipping only).`}
+                    <LinkedText
+                      text={
+                        contentDoc?.descriptionTabParagraphs?.[1] ||
+                        `Custom sized around your actual item in ${product.material.toLowerCase()}, available from ${product.minQty.toLowerCase()} with free dieline, digital proof, and printed sample (sample shipping only).`
+                      }
+                    />
                   </p>
                 </div>
 
@@ -413,7 +464,7 @@ export default function ProductTabsSection({
                           className="sm:col-span-8 text-[12.5px] sm:text-[13.5px] text-[#334155] leading-[1.55]"
                           style={{ fontWeight: 300 }}
                         >
-                          {row.value}
+                          <LinkedText text={row.value} />
                         </div>
                       </div>
                     ))}
@@ -583,7 +634,7 @@ export default function ProductTabsSection({
                 <div className="space-y-4 text-[14px] sm:text-[15px] text-[#556987] font-light leading-[1.75]">
                   {contentDoc?.descriptionTabParagraphs && contentDoc.descriptionTabParagraphs.length > 0 ? (
                     contentDoc.descriptionTabParagraphs.map((para, idx) => (
-                      <p key={idx}>{para}</p>
+                      <p key={idx}><LinkedText text={para} /></p>
                     ))
                   ) : (
                     <>

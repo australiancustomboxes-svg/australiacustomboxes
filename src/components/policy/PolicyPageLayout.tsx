@@ -4,6 +4,7 @@ import { ArrowRight, Check, Mail, Phone, ShieldCheck } from "lucide-react";
 import type { PolicyDocumentData } from "@/config/policyPagesData";
 import { siteConfig } from "@/config/site";
 import { BrandBuilderCtaSection } from "@/components/BrandBuilderCtaSection";
+import LinkedText from "@/components/shared/LinkedText";
 
 interface PolicyPageLayoutProps {
   policy: PolicyDocumentData;
@@ -201,7 +202,7 @@ export default function PolicyPageLayout({ policy }: PolicyPageLayoutProps) {
                   {sec.paragraphs && (
                     <div className="space-y-3 text-[14.5px] sm:text-[15.5px] leading-[1.7] text-[#334155]">
                       {sec.paragraphs.map((p) => (
-                        <p key={p}>{p}</p>
+                        <p key={p}><LinkedText text={p} /></p>
                       ))}
                     </div>
                   )}
@@ -237,7 +238,7 @@ export default function PolicyPageLayout({ policy }: PolicyPageLayoutProps) {
                                       : "text-[#334155]"
                                   }`}
                                 >
-                                  {cell}
+                                  <LinkedText text={cell} />
                                 </td>
                               ))}
                             </tr>
@@ -255,7 +256,7 @@ export default function PolicyPageLayout({ policy }: PolicyPageLayoutProps) {
                             className="w-4 h-4 text-[#B88B32] stroke-[2.5] shrink-0 mt-1"
                             aria-hidden="true"
                           />
-                          <span className="leading-[1.6]">{bullet}</span>
+                          <span className="leading-[1.6]"><LinkedText text={bullet} /></span>
                         </li>
                       ))}
                     </ul>
@@ -269,7 +270,7 @@ export default function PolicyPageLayout({ policy }: PolicyPageLayoutProps) {
                             {faq.question}
                           </dt>
                           <dd className="text-[14px] sm:text-[14.5px] text-[#334155] leading-[1.65]">
-                            {faq.answer}
+                            <LinkedText text={faq.answer} />
                           </dd>
                         </div>
                       ))}
@@ -279,7 +280,7 @@ export default function PolicyPageLayout({ policy }: PolicyPageLayoutProps) {
                   {sec.afterParagraphs && (
                     <div className="mt-4 space-y-3 text-[14.5px] sm:text-[15px] leading-[1.7] text-[#334155]">
                       {sec.afterParagraphs.map((p) => (
-                        <p key={p}>{p}</p>
+                        <p key={p}><LinkedText text={p} /></p>
                       ))}
                     </div>
                   )}

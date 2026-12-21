@@ -13,6 +13,8 @@ export interface CategoryGuideSection {
   paragraphs: string[];
   bullets?: string[];
   table?: CategoryTableData;
+  /** Show the table after this many paragraphs (default: after all paragraphs and bullets). */
+  tableAfter?: number;
 }
 
 export interface CategoryContentItem {
@@ -137,14 +139,20 @@ export const CATEGORY_CONTENT_LIST: CategoryContentItem[] = [
         "heading": "How Much Do Custom Printed Mailer Boxes Cost in Australia",
         "paragraphs": [
           "Price per box comes down to five things:",
-          "Quantity matters most. Setup costs are shared across more boxes, so 500 boxes cost much less each than 50.",
-          "Box size: more board means more cost.",
-          "Board type: B-flute costs more than E-flute, and double wall costs more again.",
-          "Print coverage: outside-only printing is the cheapest. Printing inside as well adds cost, often a lot on short runs.",
-          "Extras: inserts, foil, soft-touch lamination and spot UV each add a setup step.",
           "To give you a feel for the market, we checked public price lists from Australian mailer box printers in November 2026. A small, digitally printed box in a run of 100 sat at around $2.50 to $5 each. Runs of 10 to 25 boxes often cost $12 to $40 or more per box. Above about 500 boxes, offset printing usually brings the unit price down further. Treat these as rough market ranges, not our prices, since size and print change everything.",
           "Our orders start at 50 boxes. Every Australian Custom Boxes quote includes GST and shows prices at two or three quantities, so you can see where the savings start."
-        ]
+        ],
+        "tableAfter": 1,
+        "table": {
+          "headers": ["Cost factor", "How it changes your price per box"],
+          "rows": [
+            ["Quantity", "Matters most. Setup costs are shared across more boxes, so 500 boxes cost much less each than 50."],
+            ["Box size", "More board means more cost."],
+            ["Board type", "B-flute costs more than E-flute, and double wall costs more again."],
+            ["Print coverage", "Outside-only printing is the cheapest. Printing inside as well adds cost, often a lot on short runs."],
+            ["Extras", "Inserts, foil, soft-touch lamination and spot UV each add a setup step."]
+          ]
+        }
       },
       {
         "heading": "Size Your Mailer Boxes to Cut Australia Post Cubic Weight",

@@ -91,7 +91,7 @@ const FAQ_SECTIONS_LIST = [
       {
         question: "What materials do you use?",
         answer:
-          "Paperboard and cardstock, kraft paperboard in brown, white and black, corrugated board in E-flute, B-flute and double wall, rigid greyboard from 1.5 to 3 mm, and kraft, art paper and greaseproof paper for bags.",
+          "Paperboard and cardstock, kraft paperboard in brown, white and black, corrugated board in E-flute, B-flute and double wall, rigid greyboard from 1.5 to 3 mm, and kraft, art paper and greaseproof paper for bags. See materials.",
       },
       {
         question: "Is your food packaging food safe?",
@@ -145,7 +145,7 @@ const FAQ_SECTIONS_LIST = [
       {
         question: "What if there's a print defect?",
         answer:
-          "Tell us within 14 days of delivery, with photos. If it's our error, we reprint, or refund if a reprint isn't possible.",
+          "Tell us within 14 days of delivery, with photos. If it's our error, we reprint, or refund if a reprint isn't possible. See our return policy.",
       },
       {
         question: "Can I return boxes if I change my mind?",
@@ -155,7 +155,7 @@ const FAQ_SECTIONS_LIST = [
       {
         question: "Can I cancel an order?",
         answer:
-          "Yes. If work has started, we charge for the work already completed and refund the rest.",
+          "Yes. If work has started, we charge for the work already completed and refund the rest. See our terms.",
       },
     ],
   },
@@ -798,7 +798,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
           "No paid reviews. We don't offer discounts, gifts or credit in exchange for a review.",
           "Published as written. We may correct an obvious typo, but we never change what a review says.",
           "The good and the bad. We don't hide reviews because they're critical. If something went wrong, we reply publicly with what we did about it.",
-          "Your privacy. We only show your first name and business name, with your permission.",
+          "Your privacy. We only show your first name and business name, with your permission. See our privacy policy.",
         ],
         relatedLinks: [
           { label: "Read our Privacy Policy", href: "/privacy-policy" },

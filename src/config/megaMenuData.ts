@@ -41,7 +41,7 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         showAll: true,
         items: [
           { label: "Full Colour Mailer Boxes", href: "/product/custom-full-color-mailer-boxes" },
-          { label: "Kraft Mailer Boxes", href: "/product/custom-kraft-mailer-boxes", isNew: true },
+          { label: "Kraft Mailer Boxes", href: "/custom-mailer-boxes" },
           { label: "White Mailer Boxes", href: "/product/custom-white-mailer-boxes" },
           { label: "Black Mailer Boxes", href: "/product/custom-black-mailer-boxes" },
           { label: "Mailer Shipping Boxes", href: "/product/custom-mailer-shipping-boxes" },
@@ -100,7 +100,7 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         items: [
           { label: "Custom Tissue Paper", href: "/product/custom-tissue-paper" },
           { label: "Custom Labels & Stickers", href: "/product/custom-stickers" },
-          { label: "Greaseproof Paper", href: "/product/custom-greaseproof-paper" },
+          { label: "Greaseproof Paper", href: "/product/custom-butter-paper" },
           { label: "Baking Paper", href: "/product/custom-parchment-paper" },
         ],
       },
@@ -186,8 +186,6 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         items: [
           { label: "Christmas Gift Boxes", href: "/product/custom-christmas-gift-boxes" },
           { label: "Corporate Gift Boxes", href: "/product/custom-corporate-gift-boxes" },
-          { label: "Hamper Boxes", href: "/product/custom-hamper-boxes", isNew: true },
-          { label: "Wine Boxes", href: "/product/custom-wine-boxes", isNew: true },
           { label: "Favour Boxes", href: "/product/custom-favour-boxes" },
         ],
       },

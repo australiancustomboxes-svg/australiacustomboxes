@@ -332,14 +332,14 @@ export const CustomisationSection: React.FC = () => {
 
                 {/* Card Title & Caption (Stacked on Separate Lines) */}
                 <div className="mt-2.5 sm:mt-3 flex flex-col">
-                  <h3
-                    className="font-bold text-[#041F49] text-[13.5px] sm:text-[15px] lg:text-[16px] leading-snug"
+                  <p
+                    className="capitalize font-bold text-[#041F49] text-[13.5px] sm:text-[15px] lg:text-[16px] leading-snug"
                     style={{
                       fontFamily: "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
                     }}
                   >
                     {card.title}
-                  </h3>
+                  </p>
                   <span
                     className="text-[9.5px] sm:text-[10.5px] lg:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.15em] font-semibold text-[#082E63]/60 mt-0.5"
                     style={{

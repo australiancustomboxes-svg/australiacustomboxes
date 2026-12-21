@@ -139,6 +139,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} ${figtree.variable} ${libreFranklin.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        {/* Keep *.vercel.app copies out of search: noindex everywhere, and send the
+            production alias to the real domain (vercel.json redirects don't reach static pages). */}
+        <Script id="vercel-host-guard" strategy="beforeInteractive">
+          {`(function(){var h=location.hostname;if(!/\\.vercel\\.app$/.test(h))return;var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);if(h==='australiacustomboxes.vercel.app'){location.replace('https://www.australiancustomboxes.com.au'+location.pathname+location.search+location.hash);}})();`}
+        </Script>
         {/* Google Tag Manager — beforeInteractive scripts are injected into the initial HTML <head> */}
         <Script id="gtm-init" strategy="beforeInteractive">
           {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});`}

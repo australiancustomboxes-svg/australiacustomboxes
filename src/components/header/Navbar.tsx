@@ -8,6 +8,7 @@ import { ChevronDown, ArrowUpRight, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { headerMegaMenuData, MegaMenuCategory } from "@/config/megaMenuData";
 import { MegaMenuPanel } from "./MegaMenuPanel";
+import { HeaderSearch } from "./HeaderSearch";
 
 interface NavItem {
   label: string;
@@ -136,6 +137,15 @@ export const Navbar: React.FC = () => {
 
         {/* 3. Right: Contact Team Link & Get a Quote Button */}
         <div className="hidden sm:flex items-center gap-4 lg:gap-6 shrink-0">
+          {/* Site search (opens a panel under the navbar) */}
+          <HeaderSearch
+            onOpen={() => {
+              closeMegaMenu();
+              setMobileMenuOpen(false);
+            }}
+            buttonClassName="w-[38px] h-[38px] xl:w-[40px] xl:h-[40px]"
+          />
+
           {/* Contact our team link with phone vector */}
           <Link
             href="/contact-us"
@@ -182,6 +192,12 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile Hamburger Toggle & Quick Quote */}
         <div className="flex lg:hidden items-center gap-2 sm:gap-3">
+          <div className="sm:hidden flex items-center">
+            <HeaderSearch
+              onOpen={() => setMobileMenuOpen(false)}
+              buttonClassName="w-[32px] h-[32px]"
+            />
+          </div>
           <Link
             href={quoteHref}
             className="sm:hidden h-[32px] px-3 rounded-full bg-[#F2B329] text-[#041F49] font-bold text-[11px] flex items-center gap-1 shadow-sm active:scale-95 transition-transform"

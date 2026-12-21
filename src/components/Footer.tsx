@@ -83,9 +83,9 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
             {/* Col 1: COMPANY */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-white/90 mb-4">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/90 mb-4">
                 COMPANY
-              </h3>
+              </p>
               <ul className="space-y-2.5 text-[13.5px] text-white/70 font-light">
                 <li>
                   <Link href="/about-us" className="hover:text-[#F2B329] transition-colors">
@@ -117,9 +117,9 @@ export const Footer: React.FC = () => {
 
             {/* Col 2: CUSTOM BOXES */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-white/90 mb-4">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/90 mb-4">
                 CUSTOM BOXES
-              </h3>
+              </p>
               <ul className="space-y-2.5 text-[13.5px] text-white/70 font-light">
                 <li>
                   <Link href="/custom-mailer-boxes" className="hover:text-[#F2B329] transition-colors">
@@ -151,9 +151,9 @@ export const Footer: React.FC = () => {
 
             {/* Col 3: RESOURCES */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-white/90 mb-4">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/90 mb-4">
                 RESOURCES
-              </h3>
+              </p>
               <ul className="space-y-2.5 text-[13.5px] text-white/70 font-light">
                 <li>
                   <Link href="/dieline-templates" className="hover:text-[#F2B329] transition-colors">
@@ -185,9 +185,9 @@ export const Footer: React.FC = () => {
 
             {/* Col 4: POLICIES */}
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-white/90 mb-4">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/90 mb-4">
                 POLICIES
-              </h3>
+              </p>
               <ul className="space-y-2.5 text-[13.5px] text-white/70 font-light">
                 <li>
                   <Link href="/terms-and-conditions" className="hover:text-[#F2B329] transition-colors">

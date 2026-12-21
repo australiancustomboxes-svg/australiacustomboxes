@@ -8,6 +8,11 @@ export interface ProductFaqEntry {
   answer: string;
 }
 
+export interface ProductContentTable {
+  after: number;
+  rows: string[][];
+}
+
 export interface ProductContentDoc {
   slug: string;
   metaTitle: string;
@@ -23,6 +28,8 @@ export interface ProductContentDoc {
     headingNormal: string;
     headingItalic?: string;
     paragraphs: string[];
+    /** Tables from the content doc; `after` = number of paragraphs shown before the table. */
+    tables?: ProductContentTable[];
   }[];
   faqs: ProductFaqEntry[];
   schemaProductDescription: string;
@@ -119,13 +126,41 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "by Board",
         "paragraphs": [
           "None of the competitor pages we read put a number on load. Most say \"heavier items\" and stop. Here's the starting guide we work from, for cartons under about 150 mm on the longest side. It isn't a test rating. Carton size, how the box is carried and stacking all shift the real figure.",
-          "300 gsm SBS paperboard — Starting guide for product weight: Up to about 400 g — Typical products: Serum bottles, small supplement tubs, tea tins",
-          "350 gsm SBS or kraft paperboard — Starting guide for product weight: About 400 to 700 g — Typical products: 200 to 300 ml candle jars, sauce jars, skincare jars",
-          "400 gsm SBS or kraft paperboard — Starting guide for product weight: About 700 g to 1 kg — Typical products: Large candles, 500 ml glass bottles, multi-packs",
-          "E-flute corrugated (about 1.6 mm) — Starting guide for product weight: Above 1 kg, or any carton that ships in a satchel — Typical products: Heavy glass, gift sets, product that posts in its own box",
           "Above about 1 kg, a paperboard crash lock is working hard, so we move you to E-flute. The lock itself rarely fails first. What goes is the board around it: thin board flexes, the locking tab slides off its partner flap and the base sags in the middle.",
           "Two things help more than adding gsm. Keep the base close to square, since a long thin base flexes more under the same weight. And size the carton snugly, with 1 to 2 mm clearance each side, so the product sits on the centre of the floor instead of rocking onto one flap.",
           "Glass candles are a common heavy fill in this style. For jar sizing and inserts, see our custom candle jar boxes."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Board",
+                "Starting guide for product weight",
+                "Typical products"
+              ],
+              [
+                "300 gsm SBS paperboard",
+                "Up to about 400 g",
+                "Serum bottles, small supplement tubs, tea tins"
+              ],
+              [
+                "350 gsm SBS or kraft paperboard",
+                "About 400 to 700 g",
+                "200 to 300 ml candle jars, sauce jars, skincare jars"
+              ],
+              [
+                "400 gsm SBS or kraft paperboard",
+                "About 700 g to 1 kg",
+                "Large candles, 500 ml glass bottles, multi-packs"
+              ],
+              [
+                "E-flute corrugated (about 1.6 mm)",
+                "Above 1 kg, or any carton that ships in a satchel",
+                "Heavy glass, gift sets, product that posts in its own box"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -320,11 +355,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Most round bath bombs sold in Australia are pressed in moulds of about 50 to 80 mm across. One Australian soapmaking supplier lists stainless steel moulds at 51, 63, 69 and 76 mm, and rates its 63 mm mould at about 70 g per bomb (checked 17 November 2026).",
           "Weight climbs much faster than diameter, because a sphere's volume rises with the cube of its width. Scale that 70 g figure and a 76 mm bomb lands near 123 g, nearly twice the weight for 13 mm more width. That matters when you stack six in one carton.",
           "Our sizing method is simple. Measure five finished bombs, take the largest, and add 3 mm for the cell. Hand-pressed bombs vary by a millimetre or two, the seam ridge sticks out, and shrink film adds a little. Each cardstock divider adds about 1 mm.",
-          "51 mm — Estimated weight: about 37 g — Single cube (inside): 54 x 54 x 54 mm — 3-pack in a row (inside): about 164 x 54 x 54 mm — 6-pack, 3 x 2 (inside): about 164 x 109 x 54 mm",
-          "63 mm — Estimated weight: about 70 g — Single cube (inside): 66 x 66 x 66 mm — 3-pack in a row (inside): about 200 x 66 x 66 mm — 6-pack, 3 x 2 (inside): about 200 x 133 x 66 mm",
-          "69 mm — Estimated weight: about 92 g — Single cube (inside): 72 x 72 x 72 mm — 3-pack in a row (inside): about 218 x 72 x 72 mm — 6-pack, 3 x 2 (inside): about 218 x 145 x 72 mm",
-          "76 mm — Estimated weight: about 123 g — Single cube (inside): 79 x 79 x 79 mm — 3-pack in a row (inside): about 239 x 79 x 79 mm — 6-pack, 3 x 2 (inside): about 239 x 159 x 79 mm",
           "Weights other than 63 mm are our estimates, so weigh your own. Shaped bombs (hearts, donuts, cupcake tops) need their own measurements: send us the longest length, widest width and full height."
+        ],
+        "tables": [
+          {
+            "after": 3,
+            "rows": [
+              [
+                "Mould diameter",
+                "Estimated weight",
+                "Single cube (inside)",
+                "3-pack in a row (inside)",
+                "6-pack, 3 x 2 (inside)"
+              ],
+              [
+                "51 mm",
+                "about 37 g",
+                "54 x 54 x 54 mm",
+                "about 164 x 54 x 54 mm",
+                "about 164 x 109 x 54 mm"
+              ],
+              [
+                "63 mm",
+                "about 70 g",
+                "66 x 66 x 66 mm",
+                "about 200 x 66 x 66 mm",
+                "about 200 x 133 x 66 mm"
+              ],
+              [
+                "69 mm",
+                "about 92 g",
+                "72 x 72 x 72 mm",
+                "about 218 x 72 x 72 mm",
+                "about 218 x 145 x 72 mm"
+              ],
+              [
+                "76 mm",
+                "about 123 g",
+                "79 x 79 x 79 mm",
+                "about 239 x 79 x 79 mm",
+                "about 239 x 159 x 79 mm"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -332,14 +405,50 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Bomb Packaging",
         "paragraphs": [
           "Each format solves a different problem. Pick the one that matches where the bomb is sold and how much it gets handled.",
-          "Tuck end cube carton — Best for: Single bombs at markets and online; the cheapest per unit — Watch out for: No view of the colour unless you print it on",
-          "Window carton (film patch) — Best for: Shelf and stall sales where colour sells the bomb — Watch out for: Film adds a plastic part; the bomb still needs its own seal",
-          "Open die-cut window (no film) — Best for: Showing texture and letting scent out — Watch out for: Fingers reach the bomb, so it crumbles on busy stalls",
-          "Hexagon box — Best for: Gift singles, or a ring of six bombs around one centre — Watch out for: More glue lines and board per unit than a cube",
-          "Sleeve over a tray or insert — Best for: Multi-packs where you want to change the sleeve per scent — Watch out for: Sleeve can slide off if sized loose",
-          "Rigid lid-and-base set — Best for: High-value Christmas and Mother's Day gift sets — Watch out for: Higher unit price and more freight space",
           "Our opinion: for anything sold face-to-face, use a film window or a closed cube. An open window looks lovely in photos and gets poked by every second shopper. A few small die-cut holes in a side panel let the scent out instead.",
           "For hexagons, our custom hexagon boxes page covers the folding carton side. Seven round bombs pack neatly into a hexagon tray, six around one, which makes a good centrepiece set."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Format",
+                "Best for",
+                "Watch out for"
+              ],
+              [
+                "Tuck end cube carton",
+                "Single bombs at markets and online; the cheapest per unit",
+                "No view of the colour unless you print it on"
+              ],
+              [
+                "Window carton (film patch)",
+                "Shelf and stall sales where colour sells the bomb",
+                "Film adds a plastic part; the bomb still needs its own seal"
+              ],
+              [
+                "Open die-cut window (no film)",
+                "Showing texture and letting scent out",
+                "Fingers reach the bomb, so it crumbles on busy stalls"
+              ],
+              [
+                "Hexagon box",
+                "Gift singles, or a ring of six bombs around one centre",
+                "More glue lines and board per unit than a cube"
+              ],
+              [
+                "Sleeve over a tray or insert",
+                "Multi-packs where you want to change the sleeve per scent",
+                "Sleeve can slide off if sized loose"
+              ],
+              [
+                "Rigid lid-and-base set",
+                "High-value Christmas and Mother's Day gift sets",
+                "Higher unit price and more freight space"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -390,6 +499,63 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "Brown kraft darkens every colour printed on it, and most digital presses can't lay down white ink on it. If your bombs are pastel and your logo is white, choose white SBS, or black kraft with gold or silver foil."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Board",
+                "White SBS (solid bleached sulphate) paperboard; brown, white or black kraft paperboard; rigid greyboard",
+                "300 gsm for singles, 350 gsm for 3 and 6-packs; rigid 1.5 to 3 mm for gift sets"
+              ],
+              [
+                "Inserts",
+                "Cardstock cavity inserts or dividers",
+                "Sized to your bomb diameter"
+              ],
+              [
+                "Formats",
+                "Tuck end cube, window carton, hexagon, sleeve and tray, rigid lid and base",
+                "Cartons ship flat-packed"
+              ],
+              [
+                "Print",
+                "CMYK digital, offset or flexo; Pantone matching",
+                "Inside print adds cost on short runs"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil; spot UV; embossing",
+                "Lamination helps resist oil marks"
+              ],
+              [
+                "Window",
+                "Film patch window or open die-cut",
+                "Film recommended for handled stock"
+              ],
+              [
+                "Minimum order",
+                "50 units",
+                "Lower unit price as quantity rises"
+              ],
+              [
+                "Production",
+                "6 to 8 business days after proof approval",
+                "Delivery time on top"
+              ],
+              [
+                "Free services",
+                "Dieline, digital proof, printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -540,12 +706,44 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Black kraft is board that is dyed black through the fibre. We supply it as black kraft paperboard, which suits light tuck-top mailers. A crack at a fold shows more black, not white, and a scuff shows as a slightly lighter mark rather than a bright streak. The trade-off is colour: black kraft is a softer, slightly brown-black, and it can vary a little between batches.",
           "Flood-printed black means printing solid black ink over a white or kraft liner on E-flute or B-flute corrugated board. You get a deep, even black, and you can match a brand black to a Pantone reference or build a rich black in CMYK. The trade-off is that every crease and corner has pale board under the ink. Bare, it will show cracks and rubs first.",
-          "Colour — Black kraft paperboard: Soft, slightly warm black — Flood-printed black on corrugated: Deep, even black, Pantone or CMYK",
-          "Fold cracks — Black kraft paperboard: Show as black on black, barely visible — Flood-printed black on corrugated: Can show white or brown lines if bare",
-          "Scuffs — Black kraft paperboard: Low contrast — Flood-printed black on corrugated: High contrast unless laminated",
-          "Light logo — Black kraft paperboard: Foil, or white ink where available — Flood-printed black on corrugated: Knock-out logo shows the liner for free",
-          "Best for — Black kraft paperboard: Light, flat items in tuck-top mailers — Flood-printed black on corrugated: E-flute or B-flute mailers that need strength",
           "If you need a corrugated mailer that is black right through, ask in your quote and we'll confirm what's available in your size and flute. For most corrugated orders, printed black with matte lamination is the reliable route."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "",
+                "Black kraft paperboard",
+                "Flood-printed black on corrugated"
+              ],
+              [
+                "Colour",
+                "Soft, slightly warm black",
+                "Deep, even black, Pantone or CMYK"
+              ],
+              [
+                "Fold cracks",
+                "Show as black on black, barely visible",
+                "Can show white or brown lines if bare"
+              ],
+              [
+                "Scuffs",
+                "Low contrast",
+                "High contrast unless laminated"
+              ],
+              [
+                "Light logo",
+                "Foil, or white ink where available",
+                "Knock-out logo shows the liner for free"
+              ],
+              [
+                "Best for",
+                "Light, flat items in tuck-top mailers",
+                "E-flute or B-flute mailers that need strength"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -567,11 +765,44 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Shipping Boxes",
         "paragraphs": [
           "A scuff on black reflects light differently from the surface around it, so your finish decides how much your customer sees.",
-          "No lamination — Rub and scuff in courier networks: Weakest; marks show as grey streaks — Fingerprints: Low — Best use: Black kraft only, or boxes inside an outer carton",
-          "Matte lamination — Rub and scuff in courier networks: Good; the usual choice for bare parcels — Fingerprints: Some show — Best use: Parcels that travel through Australia Post or couriers",
-          "Gloss lamination — Rub and scuff in courier networks: Good, but scratches catch the light — Fingerprints: Show clearly — Best use: Shelf or gift use more than shipping",
-          "Soft-touch lamination — Rub and scuff in courier networks: Velvety, but friction can leave shiny patches — Fingerprints: Show clearly — Best use: Hand-delivered, retail or inside a satchel or carton",
           "Soft-touch deserves an honest warning. Friction can burnish the surface into shiny spots at corners and edges, and that change doesn't rub out. On a black box, burnishing looks like damage. If your mailers travel bare through sorting centres, choose matte lamination. If you want soft-touch, send the box inside a plain carton or satchel, or keep it for boxes you hand over in person."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Finish on black",
+                "Rub and scuff in courier networks",
+                "Fingerprints",
+                "Best use"
+              ],
+              [
+                "No lamination",
+                "Weakest; marks show as grey streaks",
+                "Low",
+                "Black kraft only, or boxes inside an outer carton"
+              ],
+              [
+                "Matte lamination",
+                "Good; the usual choice for bare parcels",
+                "Some show",
+                "Parcels that travel through Australia Post or couriers"
+              ],
+              [
+                "Gloss lamination",
+                "Good, but scratches catch the light",
+                "Show clearly",
+                "Shelf or gift use more than shipping"
+              ],
+              [
+                "Soft-touch lamination",
+                "Velvety, but friction can leave shiny patches",
+                "Show clearly",
+                "Hand-delivered, retail or inside a satchel or carton"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -599,6 +830,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Every box is made to your inside measurements, to the millimetre. B-flute adds about 3 mm to each outside measurement, which feeds into Australia Post cubic weight, so don't pick the thicker board for looks alone.",
           "Black inside and out doubles the heavy ink coverage and adds cost on short runs; a printed message on the plain liner can look just as deliberate. If you want a full-colour design rather than a solid black, see our custom full color mailer boxes. For a flat-folding, glue-free build, our custom one piece mailer boxes page covers the construction in detail."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Option",
+                "Choices"
+              ],
+              [
+                "Styles",
+                "Roll end tuck front (RETF), RETF with cherry locks, tuck-top mailer, tear strip"
+              ],
+              [
+                "Board",
+                "Black kraft paperboard (tuck-top, 350 to 400 gsm); E-flute corrugated (about 1.6 mm) or B-flute (about 3 mm), flood-printed black"
+              ],
+              [
+                "Print",
+                "Outside, or black inside and out; CMYK rich black or Pantone (PMS) matched black"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil stamping; spot UV; embossing"
+              ],
+              [
+                "Light logos",
+                "Knock-out on printed black, foil, or white ink where available"
+              ],
+              [
+                "Minimum order",
+                "50 boxes"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days after proof approval, delivery on top"
+              ],
+              [
+                "Free services",
+                "Dieline, digital proof, printed sample (you pay sample shipping)"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -758,15 +1032,51 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "to Stacked",
         "paragraphs": [
           "The table shows typical inside sizes we'd start from. Every box gets adjusted to your actual burger.",
-          "Slider — Typical bun or widest point: 60 to 70 mm — Typical inside size (L x W x H): 80 x 80 x 60 mm",
-          "Slider trio (3 in a row) — Typical bun or widest point: 60 to 70 mm each — Typical inside size (L x W x H): 240 x 85 x 60 mm",
-          "Classic single — Typical bun or widest point: 95 to 105 mm — Typical inside size (L x W x H): 115 x 115 x 75 mm",
-          "Gourmet brioche single — Typical bun or widest point: 110 to 120 mm — Typical inside size (L x W x H): 130 x 130 x 90 mm",
-          "Double stack — Typical bun or widest point: 110 to 120 mm — Typical inside size (L x W x H): 130 x 130 x 105 mm",
-          "Triple or loaded tower — Typical bun or widest point: 115 to 125 mm — Typical inside size (L x W x H): 140 x 140 x 125 mm",
           "To size one, measure the widest point of the burger as served. That's often the cheese or patty overhang, not the bun. Add 10 mm (about 5 mm each side) for length and width. Then measure the assembled stack height and add 5 to 10 mm for the lid.",
           "Worked example: a smash burger on a 105 mm bun, with cheese spreading to 112 mm and a built height of 70 mm. The box needs about 122 x 122 x 80 mm inside. A 106 mm stock box would squash the cheese against the walls.",
           "Too much room is a problem too. Past 10 mm spare on a side, the burger slides when the rider brakes."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Burger",
+                "Typical bun or widest point",
+                "Typical inside size (L x W x H)"
+              ],
+              [
+                "Slider",
+                "60 to 70 mm",
+                "80 x 80 x 60 mm"
+              ],
+              [
+                "Slider trio (3 in a row)",
+                "60 to 70 mm each",
+                "240 x 85 x 60 mm"
+              ],
+              [
+                "Classic single",
+                "95 to 105 mm",
+                "115 x 115 x 75 mm"
+              ],
+              [
+                "Gourmet brioche single",
+                "110 to 120 mm",
+                "130 x 130 x 90 mm"
+              ],
+              [
+                "Double stack",
+                "110 to 120 mm",
+                "130 x 130 x 105 mm"
+              ],
+              [
+                "Triple or loaded tower",
+                "115 to 125 mm",
+                "140 x 140 x 125 mm"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -999,14 +1309,46 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "They're Cut",
         "paragraphs": [
           "Most Australian greaseproof starts life as a full ream sheet of about 400 x 660 mm or 380 x 660 mm. Wholesalers then cut it into halves, thirds and quarters. That's why the same sizes appear on every list, and why a size that divides the big sheet cleanly wastes the least paper. For custom printing, paper is usually printed on the reel and then sheeted to size, so an odd size is possible but leaves more offcut to pay for.",
-          "Single burger, small roll — Common market sizes (mm): 250 x 300, 250 x 350, 300 x 330 — Notes: Burger wrap sizes listed by AU and UK suppliers; foil wraps around 330 x 300",
-          "Sandwich, wrap, pastry — Common market sizes (mm): 190 x 310 to 190 x 330 (quarter cut) — Notes: Cheapest per sheet, fits most rolls",
-          "Deli meats, large rolls, baguettes — Common market sizes (mm): 310 x 380 to 380 x 330 (half cut) — Notes: Room to fold and add a label",
-          "Butter block, 250 g — Common market sizes (mm): About 150 x 215 (worked example below) — Notes: Sized to your block",
-          "Parcels, fish and chips — Common market sizes (mm): 400 x 660 (full ream) or 500 x 750 — Notes: Wraps a whole order",
           "Sizes are from Australian wholesale listings (Nisbets, Hospitality Superstore, Detpak, PR Packaging) checked between 17 and 18 November 2026. We confirm every size in your quote.",
           "Sizing a burger wrap. Take the burger's width, add its height twice so the paper climbs both sides, then add about 60 mm so the edges overlap on top. A 100 mm burger that stands 60 mm tall needs 100 + 60 + 60 + 60 = 280 mm. A 300 x 300 mm square, or a 250 x 350 mm sheet folded on the diagonal, covers it.",
           "Sizing a butter block wrap (hypothetical example). Say your 250 g block measures 100 x 65 x 35 mm. The sheet has to go right around the block's girth with an overlap: 2 x (65 + 35) + 15 mm = 215 mm. Along the length, each end needs flaps of about two-thirds of the block's height to fold closed: 100 + 23 + 23 = 146 mm, so round to 150 mm. That gives a 150 x 215 mm sheet. Test-wrap a plain sheet before you order."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Wrap job",
+                "Common market sizes (mm)",
+                "Notes"
+              ],
+              [
+                "Single burger, small roll",
+                "250 x 300, 250 x 350, 300 x 330",
+                "Burger wrap sizes listed by AU and UK suppliers; foil wraps around 330 x 300"
+              ],
+              [
+                "Sandwich, wrap, pastry",
+                "190 x 310 to 190 x 330 (quarter cut)",
+                "Cheapest per sheet, fits most rolls"
+              ],
+              [
+                "Deli meats, large rolls, baguettes",
+                "310 x 380 to 380 x 330 (half cut)",
+                "Room to fold and add a label"
+              ],
+              [
+                "Butter block, 250 g",
+                "About 150 x 215 (worked example below)",
+                "Sized to your block"
+              ],
+              [
+                "Parcels, fish and chips",
+                "400 x 660 (full ream) or 500 x 750",
+                "Wraps a whole order"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -1179,11 +1521,35 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Bottle Packaging",
         "paragraphs": [
           "Work out your lane before you brief a designer, and verify current with your regulatory adviser.",
-          "CBD medicine (prescription-only Schedule 4, or Schedule 3 if ARTG-approved) — Who regulates it: TGA — What that means for the box: No public advertising. Names, the letters CBD or THC and leaf graphics on the pack can count as advertising. Label content set by TGO 93, with TGO 91 or 92 as best practice",
-          "Hemp seed oil sold as food — Who regulates it: FSANZ (Food Standards Code), enforced by state health departments — What that means for the box: No leaf images, no words \"cannabis\" or \"marijuana\", no health claims about CBD. THC limit 10 mg/kg for hemp seed oil, CBD no more than 75 mg/kg",
-          "Hemp seed oil skincare with no added CBD — Who regulates it: Cosmetic rules (ingredient labelling, no therapeutic claims) — What that means for the box: Ingredient list space needed. A therapeutic claim can pull the product into TGA territory",
           "Sources, checked 17 November 2026: TGA Schedule 3 CBD and medicinal cannabis advertising pages; TGA TGO 93 webinar (1 February 2023); WA Health \"Low-THC hemp as food\" (reviewed 12 December 2022).",
           "Low-dose CBD was moved to Schedule 3 (Pharmacist Only Medicine), capped at 150 mg a day for adults. Only products on the ARTG (Australian Register of Therapeutic Goods) qualify, and when we checked, the TGA said none met the criteria. So most CBD oil here is still supplied on prescription through the Special Access Scheme or Authorised Prescribers, and the sponsor sets the label."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "What's in the bottle",
+                "Who regulates it",
+                "What that means for the box"
+              ],
+              [
+                "CBD medicine (prescription-only Schedule 4, or Schedule 3 if ARTG-approved)",
+                "TGA",
+                "No public advertising. Names, the letters CBD or THC and leaf graphics on the pack can count as advertising. Label content set by TGO 93, with TGO 91 or 92 as best practice"
+              ],
+              [
+                "Hemp seed oil sold as food",
+                "FSANZ (Food Standards Code), enforced by state health departments",
+                "No leaf images, no words \"cannabis\" or \"marijuana\", no health claims about CBD. THC limit 10 mg/kg for hemp seed oil, CBD no more than 75 mg/kg"
+              ],
+              [
+                "Hemp seed oil skincare with no added CBD",
+                "Cosmetic rules (ingredient labelling, no therapeutic claims)",
+                "Ingredient list space needed. A therapeutic claim can pull the product into TGA territory"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -1216,12 +1582,45 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "ml Droppers",
         "paragraphs": [
           "Size from the assembled bottle, never the bottle alone. A pipette dropper or child-resistant cap often adds about 20 to 40 mm of height, and that decides whether the tuck flap closes. Bottle figures below come from a European glass maker's published 18 mm neck dropper range (checked November 2026). Measure yours.",
-          "10 ml — Typical bottle diameter: 24 to 26 mm — Typical bottle height (no dropper): 59 to 64 mm — Typical inside carton with insert: about 32 x 32 x 95 mm",
-          "15 ml — Typical bottle diameter: 27 to 29 mm — Typical bottle height (no dropper): 62 to 69 mm — Typical inside carton with insert: about 35 x 35 x 100 mm",
-          "30 ml — Typical bottle diameter: 32 to 34 mm — Typical bottle height (no dropper): 73 to 85 mm — Typical inside carton with insert: about 40 x 40 x 115 mm",
-          "50 ml — Typical bottle diameter: 36 to 39 mm — Typical bottle height (no dropper): 87 to 92 mm — Typical inside carton with insert: about 46 x 46 x 125 mm",
           "Worked example: a 30 ml bottle 32 mm wide and 110 mm tall with its dropper fitted. Allow about 3 mm of insert wall each side plus 1 mm clearance, so 32 + 6 + 2 = 40 mm square inside, and 110 + 5 mm headroom = 115 mm tall. Too tight and the insert crushes. Too loose and the bottle knocks the board in transit.",
           "Then test your real bottle in the free printed sample before the run."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Bottle",
+                "Typical bottle diameter",
+                "Typical bottle height (no dropper)",
+                "Typical inside carton with insert"
+              ],
+              [
+                "10 ml",
+                "24 to 26 mm",
+                "59 to 64 mm",
+                "about 32 x 32 x 95 mm"
+              ],
+              [
+                "15 ml",
+                "27 to 29 mm",
+                "62 to 69 mm",
+                "about 35 x 35 x 100 mm"
+              ],
+              [
+                "30 ml",
+                "32 to 34 mm",
+                "73 to 85 mm",
+                "about 40 x 40 x 115 mm"
+              ],
+              [
+                "50 ml",
+                "36 to 39 mm",
+                "87 to 92 mm",
+                "about 46 x 46 x 125 mm"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -1256,6 +1655,43 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Most CBD tincture boxes are folding cartons in SBS (solid bleached sulphate) paperboard, a white board with a smooth print surface. A 300 to 350 gsm board holds a 30 ml glass bottle well. Go lighter for 10 ml singles and heavier for 50 ml or multi-bottle sets.",
           "Kraft prints darker and usually can't take white ink, so a clinical white look needs SBS. Most medicine cartons skip a window to keep panel space. For structure, our custom auto lock bottom boxes page explains the crash-lock base that suits heavier glass."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Board",
+                "White SBS paperboard 250 to 400 gsm; brown, white or black kraft paperboard; E-flute shipper",
+                "300 to 350 gsm for 15 and 30 ml droppers"
+              ],
+              [
+                "Structure",
+                "Reverse tuck end, straight tuck end, auto lock bottom, sleeve",
+                "Auto lock bottom suits heavier glass"
+              ],
+              [
+                "Insert",
+                "Die-cut cardstock collar, cradle or multi-cavity",
+                "Sized to the assembled bottle"
+              ],
+              [
+                "Print",
+                "Digital, offset or flexo; CMYK plus Pantone matching; inside or outside",
+                "Digital suits 50 to a few hundred units"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil; spot UV; embossing",
+                "Ask about an unlaminated patch for batch coding"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -1411,11 +1847,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "50-box minimum per design. A custom maker we checked in November 2026 asked for 1,000 cake boxes and 3 to 4 weeks by air after sign-off.",
           "Food-grade paperboard, no added PFAS. 350 to 400 gsm board for most single cakes, E-flute corrugated when the base would bow.",
           "Free dieline, digital proof and printed sample. Test the sample box with a real cake before the run. You pay only sample shipping.",
-          "6 inch — In mm: 152 mm — Common board (2 inch larger): 8 inch (203 mm) — Stock heights you'll find: 152 mm — Custom height worth asking for: 180 to 230 mm for toppers or a tall single tier",
-          "8 inch — In mm: 203 mm — Common board (2 inch larger): 10 inch (254 mm) — Stock heights you'll find: 152 or 254 mm — Custom height worth asking for: 180 to 230 mm for a drip cake with topper",
-          "10 inch — In mm: 254 mm — Common board (2 inch larger): 12 inch (305 mm) — Stock heights you'll find: 152, 254 or 305 mm — Custom height worth asking for: 200 to 280 mm for layer cakes with florals",
-          "12 inch — In mm: 305 mm — Common board (2 inch larger): 14 inch (356 mm) — Stock heights you'll find: 152 or 305 mm — Custom height worth asking for: Corrugated, height to the stack",
           "The \"2 inch larger\" board is the rule many decorators use (Wilton's transport guide suggests a board at least 2 inches bigger than the cake). If you use flush boards, size from the cake instead."
+        ],
+        "tables": [
+          {
+            "after": 7,
+            "rows": [
+              [
+                "Cake size",
+                "In mm",
+                "Common board (2 inch larger)",
+                "Stock heights you'll find",
+                "Custom height worth asking for"
+              ],
+              [
+                "6 inch",
+                "152 mm",
+                "8 inch (203 mm)",
+                "152 mm",
+                "180 to 230 mm for toppers or a tall single tier"
+              ],
+              [
+                "8 inch",
+                "203 mm",
+                "10 inch (254 mm)",
+                "152 or 254 mm",
+                "180 to 230 mm for a drip cake with topper"
+              ],
+              [
+                "10 inch",
+                "254 mm",
+                "12 inch (305 mm)",
+                "152, 254 or 305 mm",
+                "200 to 280 mm for layer cakes with florals"
+              ],
+              [
+                "12 inch",
+                "305 mm",
+                "14 inch (356 mm)",
+                "152 or 305 mm",
+                "Corrugated, height to the stack"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -1438,12 +1912,50 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Tall",
         "paragraphs": [
           "The format decides how the cake goes in and comes out, which matters more as the cake gets heavier.",
-          "Lid-and-base (two-piece) — How the cake goes in: Lowered into the base, lid lifts off — Best for: Single tiers up to 10 inch, cheesecakes, gift cakes — Watch out for: You lift the cake down past the walls; fingers can mark buttercream",
-          "One-piece tuck (hinged lid) — How the cake goes in: Lowered in, lid folds over and tucks — Best for: Everyday counter cakes and slices; fastest to assemble — Watch out for: Low heights only; a lid that flexes can touch tall decoration",
-          "Front-opening (drop-front) — How the cake goes in: Slid in from the front on its board — Best for: Tall, heavy, double barrel and tiered cakes — Watch out for: Board must sit flush at the front edge so it can't slide back out",
-          "Tall box with window lid — How the cake goes in: Slid in or lowered, depending on build — Best for: Drip and celebration cakes on display — Watch out for: Window film adds a plastic part",
-          "Corrugated (E-flute or B-flute) — How the cake goes in: Usually front-opening — Best for: 12 inch, tiered and wedding cakes — Watch out for: Bulkier flat-packed; plain kraft or white unless printed",
           "One stock E-flute box we looked at in November 2026 uses a drop-down front wall for horizontal loading, and some stock tall boxes have a side opening. Custom lets you combine that opening with your height and print."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Format",
+                "How the cake goes in",
+                "Best for",
+                "Watch out for"
+              ],
+              [
+                "Lid-and-base (two-piece)",
+                "Lowered into the base, lid lifts off",
+                "Single tiers up to 10 inch, cheesecakes, gift cakes",
+                "You lift the cake down past the walls; fingers can mark buttercream"
+              ],
+              [
+                "One-piece tuck (hinged lid)",
+                "Lowered in, lid folds over and tucks",
+                "Everyday counter cakes and slices; fastest to assemble",
+                "Low heights only; a lid that flexes can touch tall decoration"
+              ],
+              [
+                "Front-opening (drop-front)",
+                "Slid in from the front on its board",
+                "Tall, heavy, double barrel and tiered cakes",
+                "Board must sit flush at the front edge so it can't slide back out"
+              ],
+              [
+                "Tall box with window lid",
+                "Slid in or lowered, depending on build",
+                "Drip and celebration cakes on display",
+                "Window film adds a plastic part"
+              ],
+              [
+                "Corrugated (E-flute or B-flute)",
+                "Usually front-opening",
+                "12 inch, tiered and wedding cakes",
+                "Bulkier flat-packed; plain kraft or white unless printed"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -1639,12 +2151,40 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Your Set",
         "paragraphs": [
           "Both styles are rigid boxes: a greyboard (also called chipboard) shell wrapped in printed art paper, glued into a fixed shape. The difference is how the buyer opens it.",
-          "Magnetic closure — How it opens: Hinged front flap held shut by magnets hidden under the wrap — Best for: Gift sets that get opened in store or on camera, then kept — Trade-off: Higher cost than a lid and base; the hinge adds a wrap seam",
-          "Lid and base (two-piece) — How it opens: Lid lifts straight off the base — Best for: Trios and quads, shelf stacking, hampers — Trade-off: Lid can slide off if the box is picked up by the lid alone",
-          "Drawer (sliding) — How it opens: Tray slides out of an outer sleeve — Best for: Slim sets of two votives or tins — Trade-off: Less depth for tall jars with lids",
           "The magnets go in before the paper wrap, so you never see them. That also means the closure is fixed at the build stage. You can't add magnets to a lid and base box later.",
           "Board thickness should follow set weight. As a starting point, 1.5 mm greyboard suits a pair of small tins or votives, and 2 mm suits most trios of glass jars. Use 3 mm for four jars or heavy ceramic vessels, where thinner walls can bow when the box is carried by one end. We confirm the board on your quote.",
           "For a broader look at hinged builds, see our custom magnetic closure boxes."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Style",
+                "How it opens",
+                "Best for",
+                "Trade-off"
+              ],
+              [
+                "Magnetic closure",
+                "Hinged front flap held shut by magnets hidden under the wrap",
+                "Gift sets that get opened in store or on camera, then kept",
+                "Higher cost than a lid and base; the hinge adds a wrap seam"
+              ],
+              [
+                "Lid and base (two-piece)",
+                "Lid lifts straight off the base",
+                "Trios and quads, shelf stacking, hampers",
+                "Lid can slide off if the box is picked up by the lid alone"
+              ],
+              [
+                "Drawer (sliding)",
+                "Tray slides out of an outer sleeve",
+                "Slim sets of two votives or tins",
+                "Less depth for tall jars with lids"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -1714,10 +2254,6 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Cost",
         "paragraphs": [
           "Our starting prices for custom candle gift boxes are $9.90 a box at 50, $7.50 at 100, $5.40 at 250, $4.20 at 500 and $3.30 at 1,000 or more, inc GST. These are estimates for a standard size with basic print, and your exact price comes in a free quote. For comparison, we found no public Australian price list for custom rigid candle gift boxes on 17 November 2026; most AU suppliers quote only. Here's what overseas listings showed.",
-          "Makesy (US) — What it is: Stock magnetic box with foam insert for four small candles, no custom print — Quantity: Case of 6, 1 to 4 cases — Listed price: USD 10.49 each, falling to USD 9.44 at 100+ cases",
-          "Packhelp (EU) — What it is: Custom printed magnetic box, 1.9 mm board, 200 x 200 x 90 mm — Quantity: 120 — Listed price: EUR 11.17 each",
-          "The Product Boxes (UK) — What it is: Custom rigid candle box — Quantity: From 100 — Listed price: \"From GBP 2\" per box, size and spec not stated",
-          "Vivo Packaging (AU), PakFactory (US) — What it is: Custom candle and rigid gift boxes — Quantity: MOQ 1,000; selector from 500 — Listed price: Quote only",
           "What moves the price of a candle gift box:",
           "Style. A magnetic closure costs more than a lid and base of the same size.",
           "Size and board. A quad in 3 mm greyboard uses far more board than a pair in 1.5 mm.",
@@ -1725,6 +2261,43 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Finishes. Foil, embossing and soft-touch each add a step.",
           "Add-ons. Sleeves, belly bands, tissue and stickers are separate printed parts.",
           "Our quotes include GST and can show two or three quantities, so you can see where the unit price drops."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Source (checked 17 Nov 2026)",
+                "What it is",
+                "Quantity",
+                "Listed price"
+              ],
+              [
+                "Makesy (US)",
+                "Stock magnetic box with foam insert for four small candles, no custom print",
+                "Case of 6, 1 to 4 cases",
+                "USD 10.49 each, falling to USD 9.44 at 100+ cases"
+              ],
+              [
+                "Packhelp (EU)",
+                "Custom printed magnetic box, 1.9 mm board, 200 x 200 x 90 mm",
+                "120",
+                "EUR 11.17 each"
+              ],
+              [
+                "The Product Boxes (UK)",
+                "Custom rigid candle box",
+                "From 100",
+                "\"From GBP 2\" per box, size and spec not stated"
+              ],
+              [
+                "Vivo Packaging (AU), PakFactory (US)",
+                "Custom candle and rigid gift boxes",
+                "MOQ 1,000; selector from 500",
+                "Quote only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -1890,14 +2463,42 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "600 g",
         "paragraphs": [
           "Heavy glass jars commonly weigh somewhere between 300 and 600 g empty, before any wax goes in. Add a 440 to 450 g wax fill, the capacity Aussie Candle Supplies lists for its large Infinity and apothecary jars, and a single candle can come close to 1 kg. Weigh yours, because the filled weight decides the insert.",
-          "Cardstock collar — What it is: A flat card piece with a round cut-out that drops over the jar and grips it at the shoulder — Filled jar weight it suits: Light jars and tins, roughly under 400 g filled — Where it falls short: Holds side to side only; a heavy jar can still bounce on the box base",
-          "Die-cut paperboard insert — What it is: A folded paperboard cradle that locks the base and holds the shoulder, often with a lid-height wall — Filled jar weight it suits: Mid-weight glass and ceramic, roughly 400 to 800 g filled — Where it falls short: Needs accurate jar sizes; tapered jars need a second contact point",
-          "Corrugated insert — What it is: E-flute or B-flute board cut into a cradle or cell, with a top pad — Filled jar weight it suits: Heavy glass and double-wick jars, roughly 800 g and over, and any box that gets posted — Where it falls short: Adds 3 to 6 mm per wall to the box size, and its cut edges are rougher",
           "These bands are a working guide, confirmed on your printed sample. Three habits matter as much as the insert type:",
           "Hold the jar in two places. One US candle packaging guide we read in November 2026 recommends top and bottom pads so the jar can't \"pump\" up and down under vibration, plus a centre wall between jars wider than about 75 mm. We agree, and add a lid-height contact for loose lids.",
           "Keep clearance tight. The same guide suggests about 1.5 to 3 mm per side between jar and insert. More than that and the jar starts to move again.",
           "Protect the label and stop glass-on-glass contact. In multi-jar boxes, dividers keep jars apart. Where corrugated touches a printed or foiled label, line the cavity with smooth cardstock or turn the printed side of the board inwards.",
           "Shake test and tip test every sample. If you hear the jar or lid, the fit isn't done."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Insert type",
+                "What it is",
+                "Filled jar weight it suits",
+                "Where it falls short"
+              ],
+              [
+                "Cardstock collar",
+                "A flat card piece with a round cut-out that drops over the jar and grips it at the shoulder",
+                "Light jars and tins, roughly under 400 g filled",
+                "Holds side to side only; a heavy jar can still bounce on the box base"
+              ],
+              [
+                "Die-cut paperboard insert",
+                "A folded paperboard cradle that locks the base and holds the shoulder, often with a lid-height wall",
+                "Mid-weight glass and ceramic, roughly 400 to 800 g filled",
+                "Needs accurate jar sizes; tapered jars need a second contact point"
+              ],
+              [
+                "Corrugated insert",
+                "E-flute or B-flute board cut into a cradle or cell, with a top pad",
+                "Heavy glass and double-wick jars, roughly 800 g and over, and any box that gets posted",
+                "Adds 3 to 6 mm per wall to the box size, and its cut edges are rougher"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -2084,11 +2685,44 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "of Glass",
         "paragraphs": [
           "Weigh one packed parcel, not the candle. Glass jars, lids and wax make candles heavy for their size, and that density is what pushes a box up a grade. Our custom mailer shipping boxes page explains flutes and edge crush for any product. This is the candle-specific version.",
-          "1 jar or tin — Packed parcel weight (typical): Under about 1 kg — Board: E-flute — Insert: Die-cut cradle that grips the jar",
-          "2 or 3 jars — Packed parcel weight (typical): About 1 to 3 kg — Board: B-flute — Insert: Corrugated divider between every jar",
-          "4 to 6 jars — Packed parcel weight (typical): About 2.5 to 5 kg — Board: B-flute; double wall near 5 kg or on long interstate routes — Insert: Full-height cross partition",
-          "Heavy ceramic vessels, or over about 5 kg — Packed parcel weight (typical): 5 kg and up — Board: Double wall (E+B) — Insert: Partition plus a base pad, or split into two parcels",
           "These bands are our working guide. Distance moves a box up a grade too: a Melbourne to Perth parcel passes through more depots than a metro send. If B-flute passes your drop test, don't pay for double wall. It costs more as board and again as postage, because the walls make the outside bigger."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Candles per box",
+                "Packed parcel weight (typical)",
+                "Board",
+                "Insert"
+              ],
+              [
+                "1 jar or tin",
+                "Under about 1 kg",
+                "E-flute",
+                "Die-cut cradle that grips the jar"
+              ],
+              [
+                "2 or 3 jars",
+                "About 1 to 3 kg",
+                "B-flute",
+                "Corrugated divider between every jar"
+              ],
+              [
+                "4 to 6 jars",
+                "About 2.5 to 5 kg",
+                "B-flute; double wall near 5 kg or on long interstate routes",
+                "Full-height cross partition"
+              ],
+              [
+                "Heavy ceramic vessels, or over about 5 kg",
+                "5 kg and up",
+                "Double wall (E+B)",
+                "Partition plus a base pad, or split into two parcels"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -2337,13 +2971,45 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "g Fills",
         "paragraphs": [
           "The board has to hold its shape on a shelf, survive stacking in a storeroom and fold cleanly at the creases. Here's where we usually start.",
-          "Mini or single-serve (about 25 to 45 g) — Starting board: 250 to 300 gsm SBS paperboard — Why: Small panels, light load, sharp small text",
-          "300 g — Starting board: 300 gsm SBS or kraft paperboard — Why: Light fill; stiff enough for one row of facings",
-          "500 g — Starting board: 350 gsm SBS or kraft paperboard — Why: Taller panels bow at 300 gsm when stacked",
-          "750 g — Starting board: 350 to 400 gsm paperboard, crash-lock bottom — Why: Weight sits on the bottom flaps when lifted",
-          "Family size, 1 kg and over, wholesale — Starting board: E-flute corrugated (about 1.6 mm) — Why: Bulk and café supply, stacked on pallets",
           "These are starting points, since a dense 750 g muesli loads the bottom more than a light flake cereal. For heavier fills, an auto lock bottom box closes faster when hand-packing and holds better than tucked flaps. We confirm the exact calliper with production before quoting.",
           "Kraft hides scuffs and suits a natural granola brand, but colours print darker on brown board and white ink usually isn't possible with digital print. Bright fruit photography needs white SBS."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Fill weight",
+                "Starting board",
+                "Why"
+              ],
+              [
+                "Mini or single-serve (about 25 to 45 g)",
+                "250 to 300 gsm SBS paperboard",
+                "Small panels, light load, sharp small text"
+              ],
+              [
+                "300 g",
+                "300 gsm SBS or kraft paperboard",
+                "Light fill; stiff enough for one row of facings"
+              ],
+              [
+                "500 g",
+                "350 gsm SBS or kraft paperboard",
+                "Taller panels bow at 300 gsm when stacked"
+              ],
+              [
+                "750 g",
+                "350 to 400 gsm paperboard, crash-lock bottom",
+                "Weight sits on the bottom flaps when lifted"
+              ],
+              [
+                "Family size, 1 kg and over, wholesale",
+                "E-flute corrugated (about 1.6 mm)",
+                "Bulk and café supply, stacked on pallets"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -2525,11 +3191,44 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Food-grade paperboard, no added PFAS. White SBS or kraft board for cartons and inserts, with rigid greyboard for gift boxes.",
           "Free dieline, digital proof and printed sample. Drop your real truffles into a sample insert before the run. You pay sample shipping only.",
           "6 to 8 business days after proof approval, and a quote reply within 2 working hours.",
-          "Chocolate boxes sit inside our range of custom bakery boxes, so your cake, cookie and chocolate lines can share one print style.",
-          "Round truffles, 4 to 25 pieces — Box we'd start with: Rigid lid and base, or folding carton with lid — Insert: Round cavities, two thirds of the truffle below the card — Watch out for: Cocoa dust marking light inserts",
-          "Moulded bonbons — Box we'd start with: Folding carton, slide-over lid or window lid — Insert: Square cavities or a divider grid, shallow — Watch out for: Pieces taller than the lid allows",
-          "Bars, 50 to 100 g — Box we'd start with: Cardstock sleeve or tuck end bar carton — Insert: None — Watch out for: Back-panel space for labelling",
-          "Mixed gift set (truffles plus bar) — Box we'd start with: Rigid box, magnetic closure or two-layer carton — Insert: Combined insert with a bar slot — Watch out for: Total weight for postage"
+          "Chocolate boxes sit inside our range of custom bakery boxes, so your cake, cookie and chocolate lines can share one print style."
+        ],
+        "tables": [
+          {
+            "after": 8,
+            "rows": [
+              [
+                "What you're boxing",
+                "Box we'd start with",
+                "Insert",
+                "Watch out for"
+              ],
+              [
+                "Round truffles, 4 to 25 pieces",
+                "Rigid lid and base, or folding carton with lid",
+                "Round cavities, two thirds of the truffle below the card",
+                "Cocoa dust marking light inserts"
+              ],
+              [
+                "Moulded bonbons",
+                "Folding carton, slide-over lid or window lid",
+                "Square cavities or a divider grid, shallow",
+                "Pieces taller than the lid allows"
+              ],
+              [
+                "Bars, 50 to 100 g",
+                "Cardstock sleeve or tuck end bar carton",
+                "None",
+                "Back-panel space for labelling"
+              ],
+              [
+                "Mixed gift set (truffles plus bar)",
+                "Rigid box, magnetic closure or two-layer carton",
+                "Combined insert with a bar slot",
+                "Total weight for postage"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -2539,13 +3238,46 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Chocolates shift when the cavity is a guess, a complaint you'll find on chocolatier forums. The fix is measuring, not padding.",
           "We size a cardstock insert from four numbers. Cavity: the widest point of your piece plus about 3 mm of clearance. Walls: about 4 mm of card between cavities. Border: about 6 mm around the edge. Box: the insert plus 1 to 2 mm, so it can't slide.",
           "Worked example: 30 mm truffles in a 3 x 3 grid. Three 33 mm cavities, two 4 mm walls and two 6 mm borders make an insert of about 119 x 119 mm. The box is about 120 mm square inside.",
-          "4 (2 x 2) — Insert for 25 mm pieces: about 72 x 72 mm — Insert for 30 mm pieces: about 82 x 82 mm — Typical use: Favours, single-serve gifts",
-          "9 (3 x 3) — Insert for 25 mm pieces: about 104 x 104 mm — Insert for 30 mm pieces: about 119 x 119 mm — Typical use: Retail counter box, Valentine's",
-          "16 (4 x 4) — Insert for 25 mm pieces: about 136 x 136 mm — Insert for 30 mm pieces: about 156 x 156 mm — Typical use: Christmas and Easter gift sets",
-          "25 (5 x 5) — Insert for 25 mm pieces: about 168 x 168 mm — Insert for 30 mm pieces: about 193 x 193 mm — Typical use: Corporate gifts, sharing boxes",
           "These are worked figures from the rule above, not stock sizes. We confirm every one against your pieces on the dieline.",
           "Height is the other half. Set the insert so about two thirds of a truffle sits below the card. Then allow 3 to 5 mm between its top and the lid. Bonbons are flatter, so a shallow square cavity or a slotted divider grid beats a deep round hole. Multi-layer boxes need a separator card, and the upper tray must clear the pieces below.",
           "A trade-off: we don't make plastic or foam trays. Card inserts recycle with the box and print in your colours, but a moulded plastic tray grips odd shapes better. Irregular moulds? Send a photo and we'll tell you whether card will hold them. Our custom cupcake boxes use the same cavity method at a larger scale."
+        ],
+        "tables": [
+          {
+            "after": 3,
+            "rows": [
+              [
+                "Grid",
+                "Insert for 25 mm pieces",
+                "Insert for 30 mm pieces",
+                "Typical use"
+              ],
+              [
+                "4 (2 x 2)",
+                "about 72 x 72 mm",
+                "about 82 x 82 mm",
+                "Favours, single-serve gifts"
+              ],
+              [
+                "9 (3 x 3)",
+                "about 104 x 104 mm",
+                "about 119 x 119 mm",
+                "Retail counter box, Valentine's"
+              ],
+              [
+                "16 (4 x 4)",
+                "about 136 x 136 mm",
+                "about 156 x 156 mm",
+                "Christmas and Easter gift sets"
+              ],
+              [
+                "25 (5 x 5)",
+                "about 168 x 168 mm",
+                "about 193 x 193 mm",
+                "Corporate gifts, sharing boxes"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -2715,9 +3447,9 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
     ],
     "descriptionTabParagraphs": [
       "Four dates decide whether your Christmas packaging arrives in time this year. Each counts back from an Australia Post 2026 cut-off (we checked the official table on 18 November 2026), then allows for packing, up to 5 business days of metro delivery, and our full 10 business days of production.",
-      "Hampers posted to the NT by Parcel Post — Example quantity: 150 hamper boxes, 3 days of packing — Last day to send: Wed 16 Dec (from NSW, Vic or ACT) — Latest proof approval: Fri 20 Nov",
-      "Christmas sleeves over your existing box, posted same-state — Example quantity: 100 sleeves, 2 days of packing — Last day to send: Tue 22 Dec (Parcel Post, metro) — Latest proof approval: Fri 27 Nov",
-      "A short run sent by Express Post — Example quantity: 50 boxes, 1 day of packing — Last day to send: Wed 23 Dec (Express Post, metro) — Latest proof approval: Tue 1 Dec"
+      "Approve a proof on Thursday 19 November and boxes leave production by Thursday 3 December, reaching a metro store around 10 December. That leaves a retail range about two weeks of trading, and every day of delay comes off it.",
+      "Tuesday 1 December is the last realistic proof date this year. Our 8-day best case moves it to Thursday 3 December, but don't plan on it. Interstate gifts to WA have their own timeline on our custom gift boxes page.",
+      "Christmas 2027 starts sooner than you think. 25 December 2027 falls on a Saturday. Australia Post hasn't published its 2027 dates, so treat these as planning assumptions:"
     ],
     "longDescriptionSections": [
       {
@@ -2725,10 +3457,6 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Christmas Boxes",
         "paragraphs": [
           "Four dates decide whether your Christmas packaging arrives in time this year. Each counts back from an Australia Post 2026 cut-off (we checked the official table on 18 November 2026), then allows for packing, up to 5 business days of metro delivery, and our full 10 business days of production.",
-          "Hampers posted to the NT by Parcel Post — Example quantity: 150 hamper boxes, 3 days of packing — Last day to send: Wed 16 Dec (from NSW, Vic or ACT) — Latest proof approval: Fri 20 Nov",
-          "Christmas sleeves over your existing box, posted same-state — Example quantity: 100 sleeves, 2 days of packing — Last day to send: Tue 22 Dec (Parcel Post, metro) — Latest proof approval: Fri 27 Nov",
-          "A short run sent by Express Post — Example quantity: 50 boxes, 1 day of packing — Last day to send: Wed 23 Dec (Express Post, metro) — Latest proof approval: Tue 1 Dec",
-          "Retail Christmas sets for your own shelves — Example quantity: 300 sets — Last day to send: Two or more selling weeks before Christmas — Latest proof approval: This week",
           "Approve a proof on Thursday 19 November and boxes leave production by Thursday 3 December, reaching a metro store around 10 December. That leaves a retail range about two weeks of trading, and every day of delay comes off it.",
           "Tuesday 1 December is the last realistic proof date this year. Our 8-day best case moves it to Thursday 3 December, but don't plan on it. Interstate gifts to WA have their own timeline on our custom gift boxes page.",
           "Christmas 2027 starts sooner than you think. 25 December 2027 falls on a Saturday. Australia Post hasn't published its 2027 dates, so treat these as planning assumptions:",
@@ -2741,6 +3469,43 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Free dieline, digital proof and printed sample. You pay sample shipping only.",
           "Quote reply within 2 working hours.",
           "Made in Australia, delivered Australia-wide."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Your order",
+                "Example quantity",
+                "Last day to send",
+                "Latest proof approval"
+              ],
+              [
+                "Hampers posted to the NT by Parcel Post",
+                "150 hamper boxes, 3 days of packing",
+                "Wed 16 Dec (from NSW, Vic or ACT)",
+                "Fri 20 Nov"
+              ],
+              [
+                "Christmas sleeves over your existing box, posted same-state",
+                "100 sleeves, 2 days of packing",
+                "Tue 22 Dec (Parcel Post, metro)",
+                "Fri 27 Nov"
+              ],
+              [
+                "A short run sent by Express Post",
+                "50 boxes, 1 day of packing",
+                "Wed 23 Dec (Express Post, metro)",
+                "Tue 1 Dec"
+              ],
+              [
+                "Retail Christmas sets for your own shelves",
+                "300 sets",
+                "Two or more selling weeks before Christmas",
+                "This week"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -2748,11 +3513,39 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Seasonal Box",
         "paragraphs": [
           "A sleeve, or belly band, is a printed cardstock wrap that slides over your year-round box. In January the sleeves come off and the boxes go back to normal stock. A full seasonal box is printed Christmas from edge to edge.",
-          "What you print — Christmas sleeve over a year-round box: A cardstock band, one or two panels of artwork — Full seasonal Christmas box: Every panel of the box",
-          "Dead stock risk in January — Christmas sleeve over a year-round box: Low. Unused boxes return to normal use — Full seasonal Christmas box: High, unless the design is year-neutral",
-          "Look — Christmas sleeve over a year-round box: Festive band on your usual brand box — Full seasonal Christmas box: Fully Christmas, from lid to base",
-          "Best for — Christmas sleeve over a year-round box: Retail ranges, brands with a box already in use, tight budgets — Full seasonal Christmas box: Hampers, limited edition gift sets, keepsake gifts",
           "A third route: print the base box in brand colours with no Christmas art, then run a Christmas sleeve now and a Mother's Day sleeve in May. One dieline, several seasons. Our custom mailer boxes with sleeves are built exactly that way for posted orders."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "",
+                "Christmas sleeve over a year-round box",
+                "Full seasonal Christmas box"
+              ],
+              [
+                "What you print",
+                "A cardstock band, one or two panels of artwork",
+                "Every panel of the box"
+              ],
+              [
+                "Dead stock risk in January",
+                "Low. Unused boxes return to normal use",
+                "High, unless the design is year-neutral"
+              ],
+              [
+                "Look",
+                "Festive band on your usual brand box",
+                "Fully Christmas, from lid to base"
+              ],
+              [
+                "Best for",
+                "Retail ranges, brands with a box already in use, tight budgets",
+                "Hampers, limited edition gift sets, keepsake gifts"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -2961,12 +3754,44 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Format",
         "paragraphs": [
           "Five formats cover most roaster orders. Treat each as a starting point; every dieline is drawn from your product.",
-          "Capsule carton — Typical contents: 10 or 20 Nespresso-compatible or other capsules — Usual build: Reverse tuck end or tuck top carton, 300 to 350 gsm SBS, optional cardstock divider",
-          "Drip bag box — Typical contents: 5 or 10 drip bags (filter satchels) — Usual build: Tuck end carton or sleeve and tray, SBS or kraft paperboard",
-          "Bean bag gift box — Typical contents: One or two 250 g bags, or one 1 kg bag — Usual build: Rigid lid-and-base or magnetic gift box with insert, or a heavier kraft carton",
-          "Tasting or explorer set — Typical contents: Three to six small sample bags or mixed drip bags — Usual build: Carton with cardstock insert, or rigid drawer box",
-          "Subscription mailer — Typical contents: Monthly bag plus brew guide or card — Usual build: E-flute corrugated mailer, printed outside and in",
           "Unsure where to start? Ten drip bags per box is the pack we saw most on Australian roaster sites."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Format",
+                "Typical contents",
+                "Usual build"
+              ],
+              [
+                "Capsule carton",
+                "10 or 20 Nespresso-compatible or other capsules",
+                "Reverse tuck end or tuck top carton, 300 to 350 gsm SBS, optional cardstock divider"
+              ],
+              [
+                "Drip bag box",
+                "5 or 10 drip bags (filter satchels)",
+                "Tuck end carton or sleeve and tray, SBS or kraft paperboard"
+              ],
+              [
+                "Bean bag gift box",
+                "One or two 250 g bags, or one 1 kg bag",
+                "Rigid lid-and-base or magnetic gift box with insert, or a heavier kraft carton"
+              ],
+              [
+                "Tasting or explorer set",
+                "Three to six small sample bags or mixed drip bags",
+                "Carton with cardstock insert, or rigid drawer box"
+              ],
+              [
+                "Subscription mailer",
+                "Monthly bag plus brew guide or card",
+                "E-flute corrugated mailer, printed outside and in"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -3023,6 +3848,63 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Options",
         "paragraphs": [
           "Origin-led roasters suit brown kraft with one or two colours and a foil roast name. Capsule ranges sold beside supermarket brands need white SBS and full colour so flavour colours read from a metre away. Brown kraft prints darker and usually can't take white ink, so a white logo needs white board."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Carton board",
+                "Food-grade white SBS paperboard; brown, white or black kraft paperboard",
+                "300 to 350 gsm for capsule and drip bag cartons"
+              ],
+              [
+                "Gift box board",
+                "Rigid greyboard 1.5 to 3 mm wrapped in printed art paper",
+                "Lid-and-base, magnetic or drawer styles"
+              ],
+              [
+                "Mailer board",
+                "E-flute corrugated (about 1.6 mm), white or kraft",
+                "Subscription and online orders"
+              ],
+              [
+                "Inserts",
+                "Cardstock dividers and die-cut inserts",
+                "Two-bag gift boxes, 20-capsule cartons"
+              ],
+              [
+                "Print",
+                "Digital, offset or flexo; CMYK; Pantone matching",
+                "Inside print available"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil; spot UV; embossing",
+                "Each finish adds a step"
+              ],
+              [
+                "Food contact",
+                "Food-grade, grease-resistant board",
+                "No added PFAS"
+              ],
+              [
+                "Minimum order",
+                "50 units",
+                "Price per box drops as quantity rises"
+              ],
+              [
+                "Production",
+                "6 to 8 business days",
+                "After proof approval, delivery on top"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -3189,11 +4071,44 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Their Locks",
         "paragraphs": [
           "Pick by how you pack and whether anyone needs to flatten it again.",
-          "Collapsible magnetic box — Walls lock with: Double-sided tape on tray corners, magnetic lid — Re-flattens after use?: Usually no, tape is one-way — Suits: Gift sets, PR kits, corporate gifts",
-          "Fold-lock tray with book lid — Walls lock with: Glue-free tabs — Re-flattens after use?: Yes — Suits: Subscription and returnable kits",
-          "Collapsible lid and base — Walls lock with: Tape or fold lock on both trays — Re-flattens after use?: Depends on the lock — Suits: Hampers, apparel, taller products",
-          "Collapsible box with handle — Walls lock with: Glue-free, cord through lid slots — Re-flattens after use?: Yes — Suits: Events, retail carry-out gifts",
           "Tell us if re-flattening matters, because it changes the lock we'd recommend for your size and weight."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Style",
+                "Walls lock with",
+                "Re-flattens after use?",
+                "Suits"
+              ],
+              [
+                "Collapsible magnetic box",
+                "Double-sided tape on tray corners, magnetic lid",
+                "Usually no, tape is one-way",
+                "Gift sets, PR kits, corporate gifts"
+              ],
+              [
+                "Fold-lock tray with book lid",
+                "Glue-free tabs",
+                "Yes",
+                "Subscription and returnable kits"
+              ],
+              [
+                "Collapsible lid and base",
+                "Tape or fold lock on both trays",
+                "Depends on the lock",
+                "Hampers, apparel, taller products"
+              ],
+              [
+                "Collapsible box with handle",
+                "Glue-free, cord through lid slots",
+                "Yes",
+                "Events, retail carry-out gifts"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -3395,12 +4310,45 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingNormal": "Four Cookie Box Styles and Where",
         "headingItalic": "Each Pays",
         "paragraphs": [
-          "Sleeve-and-tray — How it works: A printed sleeve slides over an open tray — Best for: Stacked shortbread, biscotti, sandwich cookies in gift sets — Trade-off: Two parts, so more board and a slower pack",
-          "Tuck end box — How it works: One-piece folding carton with tuck flaps at each end — Best for: Counter sales, retail shelves, high volume — Trade-off: Less of a reveal when opened",
-          "Window box — How it works: Tuck end or lid box with a clear film window — Best for: Decorated cookies and macarons sold on looks — Trade-off: Film adds plastic and isn't a seal",
-          "Gift box (lid and base or rigid) — How it works: Separate lid over a base, in paperboard or rigid board — Best for: Christmas, corporate and hamper gifts — Trade-off: Highest cost per box",
           "Sleeve-and-tray gives you a full wrap of print and a slide-open reveal. For a row of identical biscuits it's hard to beat. For six different cookies, a lid box with a cardstock insert keeps flavours apart better.",
           "Decorated sugar cookies with royal icing want a window over the iced face and a lid that clears the highest piping by at least 5 mm. A lid that touches iced cookies scuffs them every time the box is tipped."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Style",
+                "How it works",
+                "Best for",
+                "Trade-off"
+              ],
+              [
+                "Sleeve-and-tray",
+                "A printed sleeve slides over an open tray",
+                "Stacked shortbread, biscotti, sandwich cookies in gift sets",
+                "Two parts, so more board and a slower pack"
+              ],
+              [
+                "Tuck end box",
+                "One-piece folding carton with tuck flaps at each end",
+                "Counter sales, retail shelves, high volume",
+                "Less of a reveal when opened"
+              ],
+              [
+                "Window box",
+                "Tuck end or lid box with a clear film window",
+                "Decorated cookies and macarons sold on looks",
+                "Film adds plastic and isn't a seal"
+              ],
+              [
+                "Gift box (lid and base or rigid)",
+                "Separate lid over a base, in paperboard or rigid board",
+                "Christmas, corporate and hamper gifts",
+                "Highest cost per box"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -3459,6 +4407,63 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "Black kraft with gold foil suits Christmas and corporate cookie gift boxes. Brown kraft prints darker and most digital presses can't print white ink on it, so a pastel or white logo is better on white SBS."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Styles",
+                "Sleeve-and-tray, tuck end box, window box, lid and base gift box, rigid gift box",
+                "Sized to your cookies"
+              ],
+              [
+                "Board",
+                "White SBS (solid bleached sulphate) paperboard; brown, white or black kraft paperboard",
+                "300 to 350 gsm for most cookie boxes"
+              ],
+              [
+                "Gift board",
+                "Rigid greyboard 1.5 to 3 mm wrapped in printed art paper",
+                "For keepsake and corporate gift sets"
+              ],
+              [
+                "Inserts",
+                "Cardstock dividers or die-cut inserts",
+                "Mixed flavours, macarons, decorated cookies"
+              ],
+              [
+                "Food safety",
+                "Food-grade, grease-resistant board",
+                "No added PFAS"
+              ],
+              [
+                "Print",
+                "Digital, offset or flexo; CMYK; Pantone (PMS) matching",
+                "Inside print adds cost on short runs"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil; spot UV; embossing",
+                "One finish used well usually beats three"
+              ],
+              [
+                "Window",
+                "Clear film window, any shape",
+                "Not airtight"
+              ],
+              [
+                "Minimum order and turnaround",
+                "50 boxes per design; 6 to 8 business days",
+                "From proof approval, delivery on top"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -3594,13 +4599,41 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Mixed kits fail at the insert. A loose bottle rolls into the notebook and the box looks packed in a hurry. A die-cut insert gives each item, starting with the hero item, its own cavity, so every kit opens the same way.",
           "Measure each item in its retail packaging at the widest point, then lay them out the way you want them seen when the lid comes off. Here's a worked layout for the example kit using typical sizes. Measure your own, because bottles and notebooks vary.",
-          "750 ml wine bottle, lying down — Typical size (measure yours): about 300 mm long, 75 to 77 mm wide — Cavity in the insert: 305 x 80 mm cradle, with a finger notch at the neck",
-          "A5 notebook — Typical size (measure yours): 148 x 210 mm, about 15 mm thick — Cavity in the insert: 152 x 214 mm recess",
-          "Bag or box of sweets — Typical size (measure yours): about 90 x 60 x 40 mm — Cavity in the insert: 95 x 65 mm pocket beside the notebook",
-          "Printed card — Typical size (measure yours): DL or A6 — Cavity in the insert: slot in the lid or on top of the notebook",
           "Put the bottle along the length and the notebook beside it, with about 10 mm of board between cavities and around the edges. That gives roughly 330 x 260 mm inside. The bottle sets the depth at about 90 mm once you add the insert base and headroom. We check these numbers against your measurements on the dieline.",
           "Weight decides the insert material. A full 750 ml bottle typically weighs around 1.3 kg, which is too much for a thin card cradle in a box that gets posted. Use corrugated board for bottle and jar cavities, and cardstock for light kits of notebooks, pens and cards. If the kit travels by courier, our custom mailer boxes with inserts pair a corrugated shell with the same cavity approach.",
           "One honest trade-off: a cavity insert locks you into those exact items. If the wine supplier changes bottle shape next year, the insert may not fit. For programs where contents change every round, a simple divider grid is cheaper and more forgiving."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Item",
+                "Typical size (measure yours)",
+                "Cavity in the insert"
+              ],
+              [
+                "750 ml wine bottle, lying down",
+                "about 300 mm long, 75 to 77 mm wide",
+                "305 x 80 mm cradle, with a finger notch at the neck"
+              ],
+              [
+                "A5 notebook",
+                "148 x 210 mm, about 15 mm thick",
+                "152 x 214 mm recess"
+              ],
+              [
+                "Bag or box of sweets",
+                "about 90 x 60 x 40 mm",
+                "95 x 65 mm pocket beside the notebook"
+              ],
+              [
+                "Printed card",
+                "DL or A6",
+                "slot in the lid or on top of the notebook"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -3619,17 +4652,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Brand Pantones",
         "paragraphs": [
           "Most brand guidelines push one of two looks. Logo-only means a solid brand colour or plain board with the logo foiled, embossed or printed in one colour. Full print means artwork across every panel, often inside the lid too.",
-          "Typical method — Logo-only: Foil or embossing on a solid colour wrap; one-colour flexo or digital print on kraft — Full print: Full colour CMYK, digital for short runs, offset for larger ones",
-          "Reads as — Logo-only: Restrained, formal, close to retail luxury — Full print: Campaign or event-led, more room for messaging",
-          "Brand colour match — Logo-only: One Pantone to match, easier to hold — Full print: Several colours, some may sit outside CMYK",
-          "Cost — Logo-only: Usually lower on print, foil adds a setup step — Full print: Higher, especially with print inside",
-          "Reuse — Logo-only: Same box works for EOFY, onboarding and Christmas — Full print: Often tied to one campaign",
           "Colour is where corporate gift box packaging goes wrong. Your guidelines likely list each Pantone as a C (coated) and a U (uncoated) reference. Give us both, and know four things:",
           "CMYK can't reach every Pantone. Bright oranges and some vivid blues fall outside four-colour print. Offset with a spot ink gets closest.",
           "Kraft darkens colour. Brown kraft prints darker and warmer than white SBS.",
           "Lamination shifts colour. Soft-touch mutes a colour; gloss makes it richer. Judge the finished sample, not bare print.",
           "Foil isn't a Pantone. If the guidelines specify a metallic Pantone, agree early whether foil is acceptable.",
           "Hold the free printed sample next to your brand book in daylight before you approve. Send a vector logo (AI, EPS or vector PDF); foil and embossing can't be made from a website image. Need names? Keep the box the same for everyone and put the name on a message card or belly band, so spare boxes still work for late additions."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "",
+                "Logo-only",
+                "Full print"
+              ],
+              [
+                "Typical method",
+                "Foil or embossing on a solid colour wrap; one-colour flexo or digital print on kraft",
+                "Full colour CMYK, digital for short runs, offset for larger ones"
+              ],
+              [
+                "Reads as",
+                "Restrained, formal, close to retail luxury",
+                "Campaign or event-led, more room for messaging"
+              ],
+              [
+                "Brand colour match",
+                "One Pantone to match, easier to hold",
+                "Several colours, some may sit outside CMYK"
+              ],
+              [
+                "Cost",
+                "Usually lower on print, foil adds a setup step",
+                "Higher, especially with print inside"
+              ],
+              [
+                "Reuse",
+                "Same box works for EOFY, onboarding and Christmas",
+                "Often tied to one campaign"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -3799,16 +4864,60 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Insert Cavities",
         "paragraphs": [
           "The table shows typical inside sizes from Australian stock boxes we checked in November 2026 (the 4-pack and jumbo rows are our own starting sizes), plus the cavity size we'd start from. We adjust every one to your actual cases.",
-          "Single standard — Typical inside size (L x W x H): 83 x 83 x 80 mm — Cavity we'd start from: 55 to 60 mm",
-          "2 standard — Typical inside size (L x W x H): 170 x 85 x 80 mm — Cavity we'd start from: 55 to 60 mm",
-          "4 standard — Typical inside size (L x W x H): 170 x 170 x 80 mm — Cavity we'd start from: 55 to 60 mm",
-          "6 standard (half-dozen) — Typical inside size (L x W x H): 255 x 170 x 80 mm, or 100 mm tall — Cavity we'd start from: 55 to 60 mm",
-          "12 standard (dozen) — Typical inside size (L x W x H): 360 to 370 x 254 x 100 mm — Cavity we'd start from: 55 to 60 mm",
-          "12 mini — Typical inside size (L x W x H): 242 x 170 x 79 mm — Cavity we'd start from: 37 to 40 mm",
-          "24 mini — Typical inside size (L x W x H): 355 x 254 mm — Cavity we'd start from: 37 mm",
-          "6 jumbo (Texas muffin) — Typical inside size (L x W x H): Sized to order, often 280 x 190 mm and up — Cavity we'd start from: 68 to 72 mm",
           "The case sizes behind those numbers: a mini cupcake has a base of about 35 mm, a standard about 50 mm, and a jumbo baked in a Texas muffin tin about 66 mm. Cavities sit a little wider than the base because the insert grips the case partway up, where it has already flared.",
           "We found no common stock 4-pack in Australia, and stock 6-packs are spaced for standard cupcakes, so a 66 mm Texas case won't drop in. Those two gaps are why many bakers go custom."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Format",
+                "Typical inside size (L x W x H)",
+                "Cavity we'd start from"
+              ],
+              [
+                "Single standard",
+                "83 x 83 x 80 mm",
+                "55 to 60 mm"
+              ],
+              [
+                "2 standard",
+                "170 x 85 x 80 mm",
+                "55 to 60 mm"
+              ],
+              [
+                "4 standard",
+                "170 x 170 x 80 mm",
+                "55 to 60 mm"
+              ],
+              [
+                "6 standard (half-dozen)",
+                "255 x 170 x 80 mm, or 100 mm tall",
+                "55 to 60 mm"
+              ],
+              [
+                "12 standard (dozen)",
+                "360 to 370 x 254 x 100 mm",
+                "55 to 60 mm"
+              ],
+              [
+                "12 mini",
+                "242 x 170 x 79 mm",
+                "37 to 40 mm"
+              ],
+              [
+                "24 mini",
+                "355 x 254 mm",
+                "37 mm"
+              ],
+              [
+                "6 jumbo (Texas muffin)",
+                "Sized to order, often 280 x 190 mm and up",
+                "68 to 72 mm"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -3865,6 +4974,58 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Kraft paperboard in brown, white or black suits rustic and gift looks. Colours print darker on brown kraft, and white ink usually isn't possible with digital print, so a pale logo needs white board.",
           "Our food boards are grease resistant with no added PFAS. Buttercream is high in fat, and the cardstock insert sits right against the case. The rules behind food-contact packaging, FSANZ Standard 3.2.2 and Australia's PFAS listing, are covered on the bakery box range page.",
           "Foil on a black kraft single box makes a strong cupcake gift box. On an everyday 6-pack, one finish is plenty."
+        ],
+        "tables": [
+          {
+            "after": 4,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Board",
+                "White SBS or brown, white or black kraft paperboard; E-flute for heavy dozens",
+                "300 to 350 gsm for most cupcake boxes"
+              ],
+              [
+                "Insert",
+                "Cardstock, die-cut to your case",
+                "Removable insert, cavities cut to your measurement"
+              ],
+              [
+                "Lid",
+                "Tuck lid, hinged lid or separate lid",
+                "Separate lid for very tall swirls"
+              ],
+              [
+                "Window",
+                "Lid, front panel or per-cavity cut-outs, clear film",
+                "Optional"
+              ],
+              [
+                "Print",
+                "CMYK full colour, Pantone matching, outside or inside",
+                "Inside print adds cost on short runs"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination, foil, spot UV, embossing",
+                "Each finish adds a setup step"
+              ],
+              [
+                "Minimum order",
+                "50 boxes per design",
+                "Lower unit price as quantity rises"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "From proof approval, delivery on top"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -3990,9 +5151,9 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
     ],
     "descriptionTabParagraphs": [
       "Three formats cover almost every dessert order we quote, and they solve different problems. Pick the format first. Board, window and insert choices follow from it.",
-      "What goes in — Single slice box: One cheesecake slice, tart, brownie or entremet — Mixed dessert box: 4 to 12 different pieces, often wet and dry together — Dessert platter box: A shared spread for 8 to 20 people (slices, macarons, fruit, brownie bites)",
-      "Main risk — Single slice box: Lid touching the decoration — Mixed dessert box: Moisture and flavour moving between pieces — Dessert platter box: Base bowing when carried, pieces shifting",
-      "Usual build — Single slice box: Tuck end or one-piece lid box, 300 to 350 gsm SBS or kraft — Mixed dessert box: Lid and base, or tray and sleeve, with cardstock dividers — Dessert platter box: Wide shallow lid and base, heavier board or E-flute corrugated base"
+      "Our rule of thumb: if the pieces are all the same, you need a slice box or a box with a simple insert. If they differ in height, moisture or flavour, you need a mixed box with walls between them. If people will eat straight from it on a table, build a platter box and print the lid like a menu.",
+      "The offer is the same for all three:",
+      "50-box minimum per design. Test a Mother's Day mixed box without buying 1,000."
     ],
     "longDescriptionSections": [
       {
@@ -4000,11 +5161,6 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Platter Box",
         "paragraphs": [
           "Three formats cover almost every dessert order we quote, and they solve different problems. Pick the format first. Board, window and insert choices follow from it.",
-          "What goes in — Single slice box: One cheesecake slice, tart, brownie or entremet — Mixed dessert box: 4 to 12 different pieces, often wet and dry together — Dessert platter box: A shared spread for 8 to 20 people (slices, macarons, fruit, brownie bites)",
-          "Main risk — Single slice box: Lid touching the decoration — Mixed dessert box: Moisture and flavour moving between pieces — Dessert platter box: Base bowing when carried, pieces shifting",
-          "Usual build — Single slice box: Tuck end or one-piece lid box, 300 to 350 gsm SBS or kraft — Mixed dessert box: Lid and base, or tray and sleeve, with cardstock dividers — Dessert platter box: Wide shallow lid and base, heavier board or E-flute corrugated base",
-          "Window? — Single slice box: Often, for counter and fridge sales — Mixed dessert box: On the lid, if the box stays chilled and dry — Dessert platter box: Rarely; a printed lid travels better",
-          "Sold where — Single slice box: Display fridge, café counter, grab-and-go — Mixed dessert box: Gifts, Mother's Day, delivery apps — Dessert platter box: Catering, offices, events",
           "Our rule of thumb: if the pieces are all the same, you need a slice box or a box with a simple insert. If they differ in height, moisture or flavour, you need a mixed box with walls between them. If people will eat straight from it on a table, build a platter box and print the lid like a menu.",
           "The offer is the same for all three:",
           "50-box minimum per design. Test a Mother's Day mixed box without buying 1,000.",
@@ -4013,6 +5169,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Free dieline, digital proof and printed sample. You pay sample shipping only.",
           "6 to 8 business days production after proof approval, made in Australia, with a quote reply within 2 working hours.",
           "Dessert boxes are one part of our custom bakery boxes range, so they can carry the same look as your cake and cupcake boxes."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "",
+                "Single slice box",
+                "Mixed dessert box",
+                "Dessert platter box"
+              ],
+              [
+                "What goes in",
+                "One cheesecake slice, tart, brownie or entremet",
+                "4 to 12 different pieces, often wet and dry together",
+                "A shared spread for 8 to 20 people (slices, macarons, fruit, brownie bites)"
+              ],
+              [
+                "Main risk",
+                "Lid touching the decoration",
+                "Moisture and flavour moving between pieces",
+                "Base bowing when carried, pieces shifting"
+              ],
+              [
+                "Usual build",
+                "Tuck end or one-piece lid box, 300 to 350 gsm SBS or kraft",
+                "Lid and base, or tray and sleeve, with cardstock dividers",
+                "Wide shallow lid and base, heavier board or E-flute corrugated base"
+              ],
+              [
+                "Window?",
+                "Often, for counter and fridge sales",
+                "On the lid, if the box stays chilled and dry",
+                "Rarely; a printed lid travels better"
+              ],
+              [
+                "Sold where",
+                "Display fridge, café counter, grab-and-go",
+                "Gifts, Mother's Day, delivery apps",
+                "Catering, offices, events"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -4021,14 +5220,54 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Height catches people out more than length. A flat tart stands about 3 to 4 cm, a layered mousse in a glass 8 to 10 cm, and a decorated entremet with mirror glaze 12 cm or more. Measure to the highest point, then add 15 to 20 mm of lid clearance.",
           "The sizes below are typical inside measurements we start from. We change every one to your product.",
-          "Cheesecake slice (from a 10-inch cake) — Typical inside size (L x W x H): 135 x 95 x 80 mm — Notes: Wedge sits on a liner, point toward the hinge",
-          "Square slice or single brownie — Typical inside size (L x W x H): 90 x 90 x 60 mm — Notes: Add height for toppings such as nuts or sea salt",
-          "Individual tart, 80 to 100 mm — Typical inside size (L x W x H): 110 x 110 x 60 mm — Notes: Snug fit stops the pastry edge chipping",
-          "6 macarons in a row — Typical inside size (L x W x H): Cavities 2 to 3 mm wider than the shell — Notes: Tray-and-sleeve keeps rows straight",
-          "Mixed box, 4 to 6 pieces — Typical inside size (L x W x H): 200 x 200 x 80 mm with dividers — Notes: Set height from the tallest piece",
-          "Mixed box, 9 to 12 pieces — Typical inside size (L x W x H): 300 x 300 x 70 mm with grid insert — Notes: Grid walls at full box height",
-          "Dessert platter box — Typical inside size (L x W x H): 400 x 300 x 80 mm — Notes: Heavier board or E-flute base when fully loaded",
           "Desserts in jars or sealed cups need a cavity cut to the cup's widest point so it can't tip."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Dessert",
+                "Typical inside size (L x W x H)",
+                "Notes"
+              ],
+              [
+                "Cheesecake slice (from a 10-inch cake)",
+                "135 x 95 x 80 mm",
+                "Wedge sits on a liner, point toward the hinge"
+              ],
+              [
+                "Square slice or single brownie",
+                "90 x 90 x 60 mm",
+                "Add height for toppings such as nuts or sea salt"
+              ],
+              [
+                "Individual tart, 80 to 100 mm",
+                "110 x 110 x 60 mm",
+                "Snug fit stops the pastry edge chipping"
+              ],
+              [
+                "6 macarons in a row",
+                "Cavities 2 to 3 mm wider than the shell",
+                "Tray-and-sleeve keeps rows straight"
+              ],
+              [
+                "Mixed box, 4 to 6 pieces",
+                "200 x 200 x 80 mm with dividers",
+                "Set height from the tallest piece"
+              ],
+              [
+                "Mixed box, 9 to 12 pieces",
+                "300 x 300 x 70 mm with grid insert",
+                "Grid walls at full box height"
+              ],
+              [
+                "Dessert platter box",
+                "400 x 300 x 80 mm",
+                "Heavier board or E-flute base when fully loaded"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -4072,6 +5311,58 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "FSANZ Standard 3.2.2 requires food businesses to use packaging that is fit for purpose and unlikely to contaminate food. For dessert packaging, that means food-grade board and inks suited to food contact, not general print stock. Our board is grease resistant with no added PFAS. The wider PFAS rules are covered on our bakery packaging page.",
           "Clean, unlaminated paperboard is the easiest box to recycle. A film window or plastic lamination makes it harder, so check any \"recyclable\" claim against the finished build."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Board",
+                "White SBS (solid bleached sulphate) paperboard; brown, white or black kraft paperboard",
+                "300 to 350 gsm for most dessert boxes"
+              ],
+              [
+                "Heavy bases",
+                "E-flute corrugated (about 1.6 mm)",
+                "Platter boxes and loaded mixed boxes"
+              ],
+              [
+                "Barrier",
+                "Grease-resistant; board for chilled use confirmed per job",
+                "No added PFAS"
+              ],
+              [
+                "Inserts and dividers",
+                "Cardstock grids, cavity inserts, tray-and-sleeve",
+                "Ask about coated stock for chilled boxes"
+              ],
+              [
+                "Windows",
+                "Clear film, any shape and position",
+                "Best on boxes that stay chilled"
+              ],
+              [
+                "Print",
+                "CMYK digital, offset or flexo; Pantone matching",
+                "Inside print adds cost on short runs"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil, spot UV, embossing",
+                "Each finish adds a set-up step"
+              ],
+              [
+                "Minimum order and timing",
+                "50 boxes per design; 6 to 8 business days after proof",
+                "Flat-packed, delivered Australia-wide"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -4196,10 +5487,38 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Shelf-Ready Case",
         "paragraphs": [
           "Three formats cover almost every display box we quote. Choose by where the box will live in the store.",
-          "Counter display box — What it is: Tray with a printed back panel or header card that stands up behind the product — Best for: Till and counter sales in independent shops, cafés, pharmacies — Usual board: 350 to 400 gsm paperboard, or E-flute",
-          "PDQ tray — What it is: Open-front tray that arrives pre-filled and goes straight onto a shelf or counter (\"PDQ\" = pretty darn quick) — Best for: Promotions, new lines, stock that turns fast — Usual board: E-flute or B-flute",
-          "Shelf-ready case (SRP) — What it is: A shipping case with a perforated tear-away front or hood that converts into a shelf tray — Best for: Supermarket and grocery ranging (Woolworths, Coles, Metcash/IGA) — Usual board: B-flute, sometimes E-flute for light lines",
           "The counter display and PDQ tray overlap. The real difference is who fills it. A counter display is often filled by the shop owner from loose stock. A PDQ tray leaves your warehouse full, so the shopkeeper's only job is to tear the lid and put it out."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Format",
+                "What it is",
+                "Best for",
+                "Usual board"
+              ],
+              [
+                "Counter display box",
+                "Tray with a printed back panel or header card that stands up behind the product",
+                "Till and counter sales in independent shops, cafés, pharmacies",
+                "350 to 400 gsm paperboard, or E-flute"
+              ],
+              [
+                "PDQ tray",
+                "Open-front tray that arrives pre-filled and goes straight onto a shelf or counter (\"PDQ\" = pretty darn quick)",
+                "Promotions, new lines, stock that turns fast",
+                "E-flute or B-flute"
+              ],
+              [
+                "Shelf-ready case (SRP)",
+                "A shipping case with a perforated tear-away front or hood that converts into a shelf tray",
+                "Supermarket and grocery ranging (Woolworths, Coles, Metcash/IGA)",
+                "B-flute, sometimes E-flute for light lines"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -4220,11 +5539,43 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Tray Load",
         "paragraphs": [
           "Load per tray is where cheap displays fail. The base bows, the back panel leans and the header ends up resting on the product. Pick the board from the weight of the filled tray.",
-          "SBS paperboard, 350 to 400 gsm — Thickness: Thin card — Starting load guide per tray: Up to about 1.5 kg — Good for: Lip balms, cards, sachets, single snack bars, keyrings — Trade-off: Sharpest print, but bows under heavy stock",
-          "E-flute corrugated — Thickness: About 1.6 mm — Starting load guide per tray: About 1.5 kg to a few kilos — Good for: Small jars, candles, bottled sauces, multi-row snack trays — Trade-off: Print is slightly less crisp than paperboard",
-          "B-flute corrugated — Thickness: About 3 mm — Starting load guide per tray: Heavier trays, up to retailer case limits — Good for: Shelf-ready cases, drinks, glass jars, PDQ trays shipped full — Trade-off: Bulkier on a small counter",
           "These are starting points, not rated loads. One global display supplier we checked caps cartonboard displays at about 1.5 kg and moves anything heavier to corrugated, and our guide follows the same line. Every order includes a free printed sample. Fill it with real stock, leave it on a bench overnight and check whether the base sags or the header leans.",
           "White SBS (solid bleached sulphate) paperboard gives the brightest colour. Kraft suits natural brands, but colours print darker on brown."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Board",
+                "Thickness",
+                "Starting load guide per tray",
+                "Good for",
+                "Trade-off"
+              ],
+              [
+                "SBS paperboard, 350 to 400 gsm",
+                "Thin card",
+                "Up to about 1.5 kg",
+                "Lip balms, cards, sachets, single snack bars, keyrings",
+                "Sharpest print, but bows under heavy stock"
+              ],
+              [
+                "E-flute corrugated",
+                "About 1.6 mm",
+                "About 1.5 kg to a few kilos",
+                "Small jars, candles, bottled sauces, multi-row snack trays",
+                "Print is slightly less crisp than paperboard"
+              ],
+              [
+                "B-flute corrugated",
+                "About 3 mm",
+                "Heavier trays, up to retailer case limits",
+                "Shelf-ready cases, drinks, glass jars, PDQ trays shipped full",
+                "Bulkier on a small counter"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -4397,9 +5748,9 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
     ],
     "descriptionTabParagraphs": [
       "Three products get called \"dog food boxes\", and they're built very differently. A 150 g bag of liver training treats needs a slim printed carton that reads well from a metre away on a pet store shelf. A 10 kg bag of kibble needs corrugated walls and a base that won't split when someone lifts it by one end. A monthly delivery needs a mailer that survives the courier van and opens neatly at the front door. Pick the job first and most of the spec follows.",
-      "Typical contents — Treat carton: Biscuits, jerky, dental chews, training treats, 50 g to about 500 g — Kibble box: Dry food in a sealed inner bag, about 1.5 kg to 15 kg — Subscription mailer: A mix of treats, food samples and toys",
-      "Where it's sold — Treat carton: Pet store, vet clinic, market stall, cafe counter — Kibble box: Pet store floor, farm supply, direct delivery — Subscription mailer: Online, posted to the door",
-      "Board we'd start with — Treat carton: 300 to 350 gsm SBS or kraft paperboard — Kibble box: E-flute for small bags, B-flute or double wall for 8 kg and up — Subscription mailer: E-flute corrugated"
+      "We make all three in Australia, from a 50-box minimum. Production takes 6 to 8 business days after you approve your proof, and every order starts with a free dieline, a free digital proof and a free printed sample (you only pay sample shipping). Dog food boxes are part of our wider custom food boxes range, so the same board and food-grade rules apply.",
+      "50-box minimum. Test a new treat flavour or a seasonal gift box without filling the garage with 1,000 cartons.",
+      "Board matched to weight. Paperboard for treats, corrugated once the bag gets heavy."
     ],
     "longDescriptionSections": [
       {
@@ -4407,17 +5758,55 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Subscription Mailer",
         "paragraphs": [
           "Three products get called \"dog food boxes\", and they're built very differently. A 150 g bag of liver training treats needs a slim printed carton that reads well from a metre away on a pet store shelf. A 10 kg bag of kibble needs corrugated walls and a base that won't split when someone lifts it by one end. A monthly delivery needs a mailer that survives the courier van and opens neatly at the front door. Pick the job first and most of the spec follows.",
-          "Typical contents — Treat carton: Biscuits, jerky, dental chews, training treats, 50 g to about 500 g — Kibble box: Dry food in a sealed inner bag, about 1.5 kg to 15 kg — Subscription mailer: A mix of treats, food samples and toys",
-          "Where it's sold — Treat carton: Pet store, vet clinic, market stall, cafe counter — Kibble box: Pet store floor, farm supply, direct delivery — Subscription mailer: Online, posted to the door",
-          "Board we'd start with — Treat carton: 300 to 350 gsm SBS or kraft paperboard — Kibble box: E-flute for small bags, B-flute or double wall for 8 kg and up — Subscription mailer: E-flute corrugated",
-          "Common style — Treat carton: Tuck end, auto lock bottom, hang tab, window — Kibble box: Corrugated carton with a carry handle — Subscription mailer: Roll-end tuck front mailer",
-          "Main risk — Treat carton: Fat staining through the print, stale treats — Kibble box: Base failure, courier knocks, cubic weight cost — Subscription mailer: Crushed corners, contents rattling",
           "We make all three in Australia, from a 50-box minimum. Production takes 6 to 8 business days after you approve your proof, and every order starts with a free dieline, a free digital proof and a free printed sample (you only pay sample shipping). Dog food boxes are part of our wider custom food boxes range, so the same board and food-grade rules apply.",
           "50-box minimum. Test a new treat flavour or a seasonal gift box without filling the garage with 1,000 cartons.",
           "Board matched to weight. Paperboard for treats, corrugated once the bag gets heavy.",
           "Grease-resistant board, no added PFAS. Food-grade paperboard for anything that touches or sits close to the food.",
           "Label panel planned on the dieline. Room for the ingredient list, guaranteed analysis and feeding guide before you design the front.",
           "Australian-made, quote in 2 working hours. Send the product, its weight and a quantity."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "",
+                "Treat carton",
+                "Kibble box",
+                "Subscription mailer"
+              ],
+              [
+                "Typical contents",
+                "Biscuits, jerky, dental chews, training treats, 50 g to about 500 g",
+                "Dry food in a sealed inner bag, about 1.5 kg to 15 kg",
+                "A mix of treats, food samples and toys"
+              ],
+              [
+                "Where it's sold",
+                "Pet store, vet clinic, market stall, cafe counter",
+                "Pet store floor, farm supply, direct delivery",
+                "Online, posted to the door"
+              ],
+              [
+                "Board we'd start with",
+                "300 to 350 gsm SBS or kraft paperboard",
+                "E-flute for small bags, B-flute or double wall for 8 kg and up",
+                "E-flute corrugated"
+              ],
+              [
+                "Common style",
+                "Tuck end, auto lock bottom, hang tab, window",
+                "Corrugated carton with a carry handle",
+                "Roll-end tuck front mailer"
+              ],
+              [
+                "Main risk",
+                "Fat staining through the print, stale treats",
+                "Base failure, courier knocks, cubic weight cost",
+                "Crushed corners, contents rattling"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -4490,6 +5879,63 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "Kraft suits natural and grain-free brands, but colours print darker on brown and white ink usually isn't possible. If your logo relies on white, choose white kraft or SBS."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Board",
+                "White SBS paperboard; brown, white or black kraft paperboard; E-flute, B-flute or double wall corrugated",
+                "300 to 350 gsm paperboard for treats; corrugated for kibble and mailers"
+              ],
+              [
+                "Food contact",
+                "Food-grade, grease-resistant board",
+                "No added PFAS"
+              ],
+              [
+                "Styles",
+                "Tuck end, auto lock bottom, hang tab, window carton, corrugated carton with handle, roll-end mailer",
+                "Chosen by weight and sales channel"
+              ],
+              [
+                "Print",
+                "Digital, offset or flexo; CMYK; Pantone matching",
+                "Flexo for corrugated, offset or digital for paperboard"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil; spot UV; embossing",
+                "Lamination resists scuffs on the shelf"
+              ],
+              [
+                "Label panel",
+                "Marked on the dieline",
+                "Sized to your ingredient list and analysis"
+              ],
+              [
+                "Minimum order",
+                "50 boxes",
+                "Unit price drops as quantity rises"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "From proof approval, delivery on top"
+              ],
+              [
+                "Proofing",
+                "Free dieline, digital proof, printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -4641,13 +6087,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "a Dozen",
         "paragraphs": [
           "Most orders fall into one of six formats. The sizes below are typical inside measurements for ring donuts about 90 mm wide. We adjust every one to your actual product.",
-          "Single donut box — Typical inside size (L x W x H): 110 x 110 x 70 mm — Best for: Premium single donuts, counter sales, gifts",
-          "2 donut box — Typical inside size (L x W x H): 210 x 110 x 70 mm — Best for: Coffee-and-donut deals, small gifts",
-          "4-pack — Typical inside size (L x W x H): 210 x 210 x 70 mm — Best for: Takeaway, gift packs",
-          "Half-dozen (6) — Typical inside size (L x W x H): 310 x 210 x 70 mm — Best for: The everyday seller for shops and markets",
-          "Dozen (12) — Typical inside size (L x W x H): 410 x 310 x 75 mm — Best for: Office orders, catering, events",
-          "Mini donut box — Typical inside size (L x W x H): Sized to count (often 9 to 25) — Best for: Mini donuts, sampling, party packs",
           "Many stock donut boxes in Australia are 85 mm tall because the same box doubles as a cake box. That extra height is useful for stacked toppings, cookie pieces or filled donuts piled high. For a plain glazed ring donut it is wasted board."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Format",
+                "Typical inside size (L x W x H)",
+                "Best for"
+              ],
+              [
+                "Single donut box",
+                "110 x 110 x 70 mm",
+                "Premium single donuts, counter sales, gifts"
+              ],
+              [
+                "2 donut box",
+                "210 x 110 x 70 mm",
+                "Coffee-and-donut deals, small gifts"
+              ],
+              [
+                "4-pack",
+                "210 x 210 x 70 mm",
+                "Takeaway, gift packs"
+              ],
+              [
+                "Half-dozen (6)",
+                "310 x 210 x 70 mm",
+                "The everyday seller for shops and markets"
+              ],
+              [
+                "Dozen (12)",
+                "410 x 310 x 75 mm",
+                "Office orders, catering, events"
+              ],
+              [
+                "Mini donut box",
+                "Sized to count (often 9 to 25)",
+                "Mini donuts, sampling, party packs"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -4694,6 +6176,68 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "White SBS paperboard (solid bleached sulphate) gives bright, accurate colour. Pick it if your brand colours are pastel pinks, mint or anything that must match your shopfront.",
           "Kraft paperboard comes in brown, white and black. It looks natural and hides small marks. Colours print darker on brown, and most digital printers can't print white ink on kraft. A white logo on a kraft box usually needs a white board instead, or a different design.",
           "Foil and spot UV look great on donut gift boxes, especially on black kraft. On everyday half-dozen boxes, one finish used well usually beats three."
+        ],
+        "tables": [
+          {
+            "after": 3,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Board",
+                "White SBS paperboard; brown, white or black kraft paperboard; E-flute corrugated",
+                "285 to 350 gsm paperboard for most donut boxes; E-flute for dozens and catering"
+              ],
+              [
+                "Grease barrier",
+                "Grease-resistant board",
+                "No added PFAS"
+              ],
+              [
+                "Print",
+                "Full colour CMYK, Pantone (PMS) matching, inside or outside",
+                "Inside print adds cost on short runs"
+              ],
+              [
+                "Finishes",
+                "Matte or gloss lamination, foil stamping, spot UV, embossing",
+                "Each finish adds a setup step"
+              ],
+              [
+                "Window",
+                "Clear film window, any shape",
+                "Optional"
+              ],
+              [
+                "Inserts",
+                "Cardstock dividers or die-cut inserts",
+                "Recommended for 6 and 12 packs"
+              ],
+              [
+                "Format",
+                "Flat-packed, folds without glue",
+                "Quick to assemble at the counter"
+              ],
+              [
+                "Minimum order",
+                "50 boxes",
+                "Lower unit price as quantity rises"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "Counted from proof approval"
+              ],
+              [
+                "Proofing",
+                "Free dieline, digital proof and printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -4865,12 +6409,45 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Small Treats",
         "paragraphs": [
           "Pick the style from what goes inside. A pillow box suits flat or loose items. A cube suits round things that need height. A window box suits macarons and chocolates you want guests to see.",
-          "Pillow box — Typical inside size (public stock listings, Nov 2026): 70 x 70 x 18 mm to 178 x 159 x 42 mm — Best contents: Sugared almonds, wrapped chocolates, a cookie, seed packets — Assembly: Press in two curved end flaps",
-          "Mini gable box — Typical inside size (public stock listings, Nov 2026): Sized to contents — Best contents: Lollies, mini jars, items you want guests to carry by the handle — Assembly: Fold base, close the handle top",
-          "Tuck end cube — Typical inside size (public stock listings, Nov 2026): 50 x 50 x 50 mm to 100 x 100 x 100 mm — Best contents: Truffles, a mini candle, macarons stacked, loose lollies — Assembly: Fold, tuck the top and bottom flaps",
-          "Window box — Typical inside size (public stock listings, Nov 2026): 55 x 55 x 23 mm (1 macaron) to 165 x 50 x 50 mm (6 macarons) — Best contents: Macarons, chocolates with a card insert — Assembly: Fold, add insert",
           "These sizes are a starting point; we size your box to your actual favour. A 40 mm macaron in a 60 mm cube rattles; a 45 mm insert cavity holds it still.",
           "Gable favours with a handle are a small version of our custom gable boxes. If your favour is a slab of fudge, a set of four truffles or anything that needs a lid-and-base, look at custom chocolate boxes instead."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Style",
+                "Typical inside size (public stock listings, Nov 2026)",
+                "Best contents",
+                "Assembly"
+              ],
+              [
+                "Pillow box",
+                "70 x 70 x 18 mm to 178 x 159 x 42 mm",
+                "Sugared almonds, wrapped chocolates, a cookie, seed packets",
+                "Press in two curved end flaps"
+              ],
+              [
+                "Mini gable box",
+                "Sized to contents",
+                "Lollies, mini jars, items you want guests to carry by the handle",
+                "Fold base, close the handle top"
+              ],
+              [
+                "Tuck end cube",
+                "50 x 50 x 50 mm to 100 x 100 x 100 mm",
+                "Truffles, a mini candle, macarons stacked, loose lollies",
+                "Fold, tuck the top and bottom flaps"
+              ],
+              [
+                "Window box",
+                "55 x 55 x 23 mm (1 macaron) to 165 x 50 x 50 mm (6 macarons)",
+                "Macarons, chocolates with a card insert",
+                "Fold, add insert"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -5094,15 +6671,55 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "in Millimetres",
         "paragraphs": [
           "Most Australian greaseproof sheets are cut from a full ream sheet of about 400 x 660 mm or 380 x 660 mm, then sold as halves, thirds and quarters. That's why the same few sizes turn up on every wholesale list. Start from these and adjust to your serving ware.",
-          "190 x 310 to 190 x 330 — Where it comes from: Quarter cut (1/4) — Typical use: Small baskets, sandwich halves, pastry trays, single burger basket",
-          "380 x 220 — Where it comes from: Third cut (1/3) — Typical use: Long trays, hot dogs, share plates",
-          "310 x 380 to 380 x 330 — Where it comes from: Half cut (1/2) — Typical use: Standard burger-and-chips basket, cafe trays",
-          "400 x 660 or 380 x 660 — Where it comes from: Full ream sheet — Typical use: Platters, grazing boards, butcher and deli counters",
-          "228, 304 or 355 square — Where it comes from: Square cut — Typical use: Pizza box liners (about 9, 12 and 14 inches)",
-          "250 x 250 to 250 x 350 — Where it comes from: Square or wrap cut — Typical use: Small trays, burger wraps",
-          "500 x 750 — Where it comes from: Large wrap — Typical use: Fish and chip parcels",
           "Sizes come from Australian wholesale listings checked on 17 November 2026. One overseas printer prints from 150 x 150 mm to 600 x 900 mm, with cut accuracy dropping on small sheets. We confirm your size in the quote.",
           "For pizza liners, match the sheet to the box base; our custom pizza boxes page lists the box sizes."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Common size (mm)",
+                "Where it comes from",
+                "Typical use"
+              ],
+              [
+                "190 x 310 to 190 x 330",
+                "Quarter cut (1/4)",
+                "Small baskets, sandwich halves, pastry trays, single burger basket"
+              ],
+              [
+                "380 x 220",
+                "Third cut (1/3)",
+                "Long trays, hot dogs, share plates"
+              ],
+              [
+                "310 x 380 to 380 x 330",
+                "Half cut (1/2)",
+                "Standard burger-and-chips basket, cafe trays"
+              ],
+              [
+                "400 x 660 or 380 x 660",
+                "Full ream sheet",
+                "Platters, grazing boards, butcher and deli counters"
+              ],
+              [
+                "228, 304 or 355 square",
+                "Square cut",
+                "Pizza box liners (about 9, 12 and 14 inches)"
+              ],
+              [
+                "250 x 250 to 250 x 350",
+                "Square or wrap cut",
+                "Small trays, burger wraps"
+              ],
+              [
+                "500 x 750",
+                "Large wrap",
+                "Fish and chip parcels"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -5311,14 +6928,54 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Food Item",
         "paragraphs": [
           "These sizes come from Australian stock food bag listings we checked in November 2026 (Detpak, Winc and Officeworks). They're a starting point, not our size chart. We size your bag to your product on the free dieline.",
-          "Small serve of hot chips — Bag style: Greaseproof flat bag — Typical size from AU stock listings: 104 x 118 mm",
-          "Scone, small bun, lollies — Bag style: Flat bag — Typical size from AU stock listings: 187 x 175 mm",
-          "Croissant, donut, cookie — Bag style: 2 square greaseproof flat bag — Typical size from AU stock listings: 200 x 200 to 213 x 200 mm",
-          "Toasted sandwich, roll, two pastries — Bag style: 4 square flat bag — Typical size from AU stock listings: 275 x 300 mm",
-          "Sausage roll, hot dog, pie — Bag style: Greaseproof satchel bag — Typical size from AU stock listings: 108 x 40 x 213 mm (width x gusset x height)",
-          "Cob loaf — Bag style: Bread window bag — Typical size from AU stock listings: 200 x 110 x 390 mm",
-          "Coffee and pastry box, mixed order — Bag style: Carry bag with handles — Typical size from AU stock listings: Sized around the box or cup carrier",
           "Two sizing rules from the counter. Measure the biggest item, not the average one, because staff reach for the bag that fits the large croissant. And leave at least 40 mm above the food so the top folds over once without crushing a glazed top. If you sell three pastry sizes, two bag sizes usually do the job."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Food item",
+                "Bag style",
+                "Typical size from AU stock listings"
+              ],
+              [
+                "Small serve of hot chips",
+                "Greaseproof flat bag",
+                "104 x 118 mm"
+              ],
+              [
+                "Scone, small bun, lollies",
+                "Flat bag",
+                "187 x 175 mm"
+              ],
+              [
+                "Croissant, donut, cookie",
+                "2 square greaseproof flat bag",
+                "200 x 200 to 213 x 200 mm"
+              ],
+              [
+                "Toasted sandwich, roll, two pastries",
+                "4 square flat bag",
+                "275 x 300 mm"
+              ],
+              [
+                "Sausage roll, hot dog, pie",
+                "Greaseproof satchel bag",
+                "108 x 40 x 213 mm (width x gusset x height)"
+              ],
+              [
+                "Cob loaf",
+                "Bread window bag",
+                "200 x 110 x 390 mm"
+              ],
+              [
+                "Coffee and pastry box, mixed order",
+                "Carry bag with handles",
+                "Sized around the box or cup carrier"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -5479,9 +7136,9 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
     ],
     "descriptionTabParagraphs": [
       "Two foundations can both hold 30 ml and need completely different boxes. So the first question we ask isn't about artwork. It's what the foundation comes in.",
-      "Glass pump bottle (usually 30 ml) — What sets the carton size: Height to the top of the pump head or overcap, in its shipping position — Carton build we'd start with: Tall square straight tuck end; auto lock bottom for heavy glass; card collar insert — Common failure: Carton drawn to the bottle shoulder, so the pump head jams the top flap",
-      "Glass dropper bottle — What sets the carton size: Height to the top of the rubber bulb — Carton build we'd start with: Tall square tuck end with a neck insert — Common failure: Bulb crushed by the top flap; bottle rattles in a loose carton",
-      "Squeeze tube — What sets the carton size: Width across the crimped seal, plus cap height — Carton build we'd start with: Flat reverse tuck end or straight tuck end, no insert — Common failure: Carton sized to the tube body, so the seal catches on the way in"
+      "All four are folding cartons in SBS (solid bleached sulphate) paperboard, white right through so colour prints clean. We start at 350 gsm for 30 ml glass bottles and 300 gsm for tubes and compacts.",
+      "From 50 units. Test a new shade or a launch range in Australia before you commit to thousands.",
+      "Measured from your filled bottle. Pump head, overcap and glass shoulder all go on the free dieline."
     ],
     "longDescriptionSections": [
       {
@@ -5489,10 +7146,6 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "the Carton",
         "paragraphs": [
           "Two foundations can both hold 30 ml and need completely different boxes. So the first question we ask isn't about artwork. It's what the foundation comes in.",
-          "Glass pump bottle (usually 30 ml) — What sets the carton size: Height to the top of the pump head or overcap, in its shipping position — Carton build we'd start with: Tall square straight tuck end; auto lock bottom for heavy glass; card collar insert — Common failure: Carton drawn to the bottle shoulder, so the pump head jams the top flap",
-          "Glass dropper bottle — What sets the carton size: Height to the top of the rubber bulb — Carton build we'd start with: Tall square tuck end with a neck insert — Common failure: Bulb crushed by the top flap; bottle rattles in a loose carton",
-          "Squeeze tube — What sets the carton size: Width across the crimped seal, plus cap height — Carton build we'd start with: Flat reverse tuck end or straight tuck end, no insert — Common failure: Carton sized to the tube body, so the seal catches on the way in",
-          "Compact or cushion — What sets the carton size: Diameter and closed depth, including any mirror lid — Carton build we'd start with: Shallow square carton or a sleeve, sometimes a card cradle — Common failure: Deep stock carton lets the compact slide and pop open",
           "All four are folding cartons in SBS (solid bleached sulphate) paperboard, white right through so colour prints clean. We start at 350 gsm for 30 ml glass bottles and 300 gsm for tubes and compacts.",
           "From 50 units. Test a new shade or a launch range in Australia before you commit to thousands.",
           "Measured from your filled bottle. Pump head, overcap and glass shoulder all go on the free dieline.",
@@ -5500,6 +7153,43 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Free dieline, digital proof and printed sample. You only pay sample shipping.",
           "6 to 8 business days of production after proof approval, delivered Australia-wide.",
           "Foundation boxes sit inside our range of custom cosmetics boxes, where you'll find the carton or rigid decision and board weights for every beauty product."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Container",
+                "What sets the carton size",
+                "Carton build we'd start with",
+                "Common failure"
+              ],
+              [
+                "Glass pump bottle (usually 30 ml)",
+                "Height to the top of the pump head or overcap, in its shipping position",
+                "Tall square straight tuck end; auto lock bottom for heavy glass; card collar insert",
+                "Carton drawn to the bottle shoulder, so the pump head jams the top flap"
+              ],
+              [
+                "Glass dropper bottle",
+                "Height to the top of the rubber bulb",
+                "Tall square tuck end with a neck insert",
+                "Bulb crushed by the top flap; bottle rattles in a loose carton"
+              ],
+              [
+                "Squeeze tube",
+                "Width across the crimped seal, plus cap height",
+                "Flat reverse tuck end or straight tuck end, no insert",
+                "Carton sized to the tube body, so the seal catches on the way in"
+              ],
+              [
+                "Compact or cushion",
+                "Diameter and closed depth, including any mirror lid",
+                "Shallow square carton or a sleeve, sometimes a card cradle",
+                "Deep stock carton lets the compact slide and pop open"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -5562,6 +7252,63 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "A rigid box with a fitted insert suits a foundation and primer gift set, but everyday shades belong in cartons: rigid costs far more per unit for a product restocked often."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Board",
+                "300 to 400 gsm SBS paperboard; white, brown or black kraft",
+                "350 gsm for most 30 ml glass bottles; avoid brown kraft for shade swatches"
+              ],
+              [
+                "Closure",
+                "Straight tuck end, reverse tuck end, auto lock bottom",
+                "Auto lock bottom for heavy glass"
+              ],
+              [
+                "Inserts",
+                "Cardstock collar or cradle",
+                "For tapered bottles and compacts"
+              ],
+              [
+                "Window",
+                "Die-cut, with or without clear film",
+                "Clear glass bottles only"
+              ],
+              [
+                "Print",
+                "CMYK, Pantone matching, inside or outside",
+                "Pantone reference per swatch for repeat accuracy"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination, foil, spot UV, embossing",
+                "Soft-touch darkens swatches slightly"
+              ],
+              [
+                "Minimum order",
+                "50 units",
+                "Per design"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "From proof approval, delivery on top"
+              ],
+              [
+                "Proofing",
+                "Free dieline, digital proof and printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -5721,12 +7468,45 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "One shop's \"large\" is another's \"regular\", so weigh first. In New Zealand, The Chip Group recommends a 330 g scoop of chips, while scoops sold around New Zealand ranged from 250 g to 800 g. So start with the weight you want to sell, then size the box around it.",
           "The table gives example starting points, not an industry standard. Thick-cut chips, shoestring fries and wedges pack very differently, so we confirm every size on a sample.",
-          "Kids / small side — Example fill target (weigh your own): 100 to 150 g — Example box to start from (mouth W x D, back height): Scoop about 90 x 55 mm, 110 mm tall — Style that usually fits: Small scoop or 8 oz cup",
-          "Regular — Example fill target (weigh your own): 200 to 250 g — Example box to start from (mouth W x D, back height): Scoop about 110 x 65 mm, 130 mm tall — Style that usually fits: Scoop or 12 oz cup",
-          "Large / share — Example fill target (weigh your own): 330 to 400 g — Example box to start from (mouth W x D, back height): Scoop about 130 x 75 mm, 150 mm tall, or a carton — Style that usually fits: Large scoop or vented carton",
-          "Loaded fries — Example fill target (weigh your own): 300 to 400 g plus toppings — Example box to start from (mouth W x D, back height): Open carton about 180 x 120 x 50 mm — Style that usually fits: Shallow carton or tray",
           "Stock sizes run small by comparison: Detpak's large Go chip scoop is 58 x 52 x 120 mm and Huhtamaki's 8 oz chip cup is 89 mm across by 77 mm tall. Both suit a side serve, not a 330 g share scoop.",
           "Box size also guards your margin. Say your regular is 250 g, but an oversized scoop lets staff fill 300 g so it looks full. Over 200 serves on a market day, that's 10 kg of chips given away. A box that looks full at your target weight does the portion control for you."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Serve",
+                "Example fill target (weigh your own)",
+                "Example box to start from (mouth W x D, back height)",
+                "Style that usually fits"
+              ],
+              [
+                "Kids / small side",
+                "100 to 150 g",
+                "Scoop about 90 x 55 mm, 110 mm tall",
+                "Small scoop or 8 oz cup"
+              ],
+              [
+                "Regular",
+                "200 to 250 g",
+                "Scoop about 110 x 65 mm, 130 mm tall",
+                "Scoop or 12 oz cup"
+              ],
+              [
+                "Large / share",
+                "330 to 400 g",
+                "Scoop about 130 x 75 mm, 150 mm tall, or a carton",
+                "Large scoop or vented carton"
+              ],
+              [
+                "Loaded fries",
+                "300 to 400 g plus toppings",
+                "Open carton about 180 x 120 x 50 mm",
+                "Shallow carton or tray"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -5746,11 +7526,35 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "the Box",
         "paragraphs": [
           "Steam is what turns a crisp chip soggy. Fresh chips keep giving off moisture after they leave the oil. In an open scoop it escapes. In a closed box, condensation forms on the lid and drips back down. So a fry box always trades heat against crunch, and the right choice depends on how long the chips stay inside.",
-          "Under 5 minutes (eaten at the stall) — What to use: Open chip scoop or cone — Why: Steam escapes; chips stay crisp",
-          "5 to 15 minutes (walk-away or short drive) — What to use: Carton with top vents, lid not sealed — Why: Holds some heat, lets steam out",
-          "15 to 45 minutes (delivery) — What to use: Shallow vented carton, chips in one layer — Why: Less stacking means less trapped steam",
           "Detpak's chip delivery carton shows the idea: top vents, a raised floor that lets air in under the chips, and a long, shallow shape. An upright scoop piles chips up, and the bottom layer steams first.",
           "Two habits help with any box. Let chips drain for a few seconds before they go in, and never seal hot chips inside the burger box, where steam from both softens the bun and the chips."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Time in the box",
+                "What to use",
+                "Why"
+              ],
+              [
+                "Under 5 minutes (eaten at the stall)",
+                "Open chip scoop or cone",
+                "Steam escapes; chips stay crisp"
+              ],
+              [
+                "5 to 15 minutes (walk-away or short drive)",
+                "Carton with top vents, lid not sealed",
+                "Holds some heat, lets steam out"
+              ],
+              [
+                "15 to 45 minutes (delivery)",
+                "Shallow vented carton, chips in one layer",
+                "Less stacking means less trapped steam"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -5950,13 +7754,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "and Wings",
         "paragraphs": [
           "Piece counts vary with your cut and crumb, so treat these as starting points. The inside sizes below are typical for Australian takeaway cartons (we checked public stock listings in November 2026) and we resize to your product.",
-          "6 wings or 2 to 3 bone-in pieces — Typical inside size (L x W x H): 170 x 90 x 85 mm — Board we'd start with: 300 to 350 gsm paperboard",
-          "10 to 12 wings, 4 pieces or a tender meal — Typical inside size (L x W x H): 205 x 107 x 80 mm — Board we'd start with: 350 gsm paperboard",
-          "Combo clamshell (chicken, chips, sauce) — Typical inside size (L x W x H): 178 x 160 x 80 mm — Board we'd start with: 350 gsm paperboard",
-          "20 to 24 wings or 6 to 8 pieces — Typical inside size (L x W x H): 290 x 170 x 85 mm — Board we'd start with: 350 gsm or E-flute",
-          "12-piece family pack or bucket — Typical inside size (L x W x H): Sized to count, often 300 mm plus — Board we'd start with: E-flute corrugated",
-          "Catering tray, 30 pieces plus — Typical inside size (L x W x H): Sized to tray layout — Board we'd start with: B-flute or double wall",
           "Bone-in drumsticks need more length than wings, and a double-fried or Korean fried chicken crumb adds height. Send the weight and count of a full order and we'll size from that."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Order",
+                "Typical inside size (L x W x H)",
+                "Board we'd start with"
+              ],
+              [
+                "6 wings or 2 to 3 bone-in pieces",
+                "170 x 90 x 85 mm",
+                "300 to 350 gsm paperboard"
+              ],
+              [
+                "10 to 12 wings, 4 pieces or a tender meal",
+                "205 x 107 x 80 mm",
+                "350 gsm paperboard"
+              ],
+              [
+                "Combo clamshell (chicken, chips, sauce)",
+                "178 x 160 x 80 mm",
+                "350 gsm paperboard"
+              ],
+              [
+                "20 to 24 wings or 6 to 8 pieces",
+                "290 x 170 x 85 mm",
+                "350 gsm or E-flute"
+              ],
+              [
+                "12-piece family pack or bucket",
+                "Sized to count, often 300 mm plus",
+                "E-flute corrugated"
+              ],
+              [
+                "Catering tray, 30 pieces plus",
+                "Sized to tray layout",
+                "B-flute or double wall"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -5991,6 +7831,68 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "Print tip: a bold one or two colour logo on brown kraft reads well in a delivery-app photo. Offset on white SBS suits full-colour reds or clean Korean-style palettes. Flexo prints one or two colours straight onto corrugated family boxes."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Board",
+                "Food-grade white SBS paperboard; brown, white or black kraft paperboard; E-flute, B-flute or double-wall corrugated",
+                "300 to 350 gsm paperboard for single meals; corrugated for family packs and catering"
+              ],
+              [
+                "Grease barrier",
+                "Grease-resistant food-grade board",
+                "No added PFAS"
+              ],
+              [
+                "Vents",
+                "Die-cut lid or side-wall vents",
+                "Placed for your delivery time"
+              ],
+              [
+                "Styles",
+                "Snack box with tuck top or auto-lock bottom, bucket-style carton, paperboard clamshell",
+                "All ship flat"
+              ],
+              [
+                "Inserts",
+                "Cardstock dividers for sauce cups or mixed orders",
+                "Optional"
+              ],
+              [
+                "Print",
+                "Digital, offset or flexo; CMYK; Pantone (PMS) matching",
+                "Outside faces as standard"
+              ],
+              [
+                "Finishes",
+                "Matte or gloss lamination, foil, spot UV, embossing",
+                "Lamination makes recycling harder"
+              ],
+              [
+                "Minimum order",
+                "50 units",
+                "Lower unit price as quantity rises"
+              ],
+              [
+                "Production",
+                "6 to 8 business days",
+                "From proof approval; delivery on top"
+              ],
+              [
+                "Free services",
+                "Dieline, digital proof, printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -6150,11 +8052,39 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "CMYK builds every colour from tiny dots of four inks. It's how photos, skin tones and gradients print, and it covers most of the colours a design needs. It can't reach everything. Bright oranges, strong blues, fluorescents and metallics often fall outside what four inks can mix, so they print slightly duller than on screen.",
           "Pantone (PMS) is a numbered colour system. On offset printing, a Pantone colour can be mixed as its own ink. On digital printing, the press gets as close as CMYK allows, which is very close for most colours and visibly off for a few.",
-          "Photos, illustration, gradients — Use: CMYK — Why: Four inks blend smoothly for continuous tones",
-          "A logo in one exact brand colour — Use: CMYK with a Pantone match, or offset with a spot ink — Why: Gives you a fixed target that doesn't move between orders",
-          "A bright orange, strong blue or neon — Use: Ask for a printed sample first — Why: These colours often sit outside the CMYK range",
-          "Metallic gold or silver — Use: Foil, not ink — Why: CMYK can't print metallic; foil stamping can",
           "Send Pantone codes with your files, even for digital. A code is a measurable target. \"The blue on my website\" looks different on every screen."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "If your artwork is...",
+                "Use",
+                "Why"
+              ],
+              [
+                "Photos, illustration, gradients",
+                "CMYK",
+                "Four inks blend smoothly for continuous tones"
+              ],
+              [
+                "A logo in one exact brand colour",
+                "CMYK with a Pantone match, or offset with a spot ink",
+                "Gives you a fixed target that doesn't move between orders"
+              ],
+              [
+                "A bright orange, strong blue or neon",
+                "Ask for a printed sample first",
+                "These colours often sit outside the CMYK range"
+              ],
+              [
+                "Metallic gold or silver",
+                "Foil, not ink",
+                "CMYK can't print metallic; foil stamping can"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -6209,6 +8139,68 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "Printing on brown kraft is possible, but colours print darker, and most digital presses can't print white ink on kraft. If your artwork depends on bright colours or white, start from a white liner. Our custom white mailer boxes page covers that board choice in detail."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "What we offer",
+                "Notes"
+              ],
+              [
+                "Board",
+                "Corrugated E-flute (about 1.6 mm), B-flute (about 3 mm), double wall (about 4.5 mm), white or kraft",
+                "Full colour prints truest on white board"
+              ],
+              [
+                "Style",
+                "Roll end tuck front (RETF) and other mailer styles",
+                "Folds and locks without glue"
+              ],
+              [
+                "Print coverage",
+                "Outside only, inside only, or inside and out, edge to edge",
+                "Inside print quoted separately"
+              ],
+              [
+                "Colour",
+                "CMYK, Pantone (PMS) colour matching",
+                "Metallics need foil"
+              ],
+              [
+                "Print method",
+                "Digital, offset (laminated sheet), flexo",
+                "Flexo suits simple one or two colour designs"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination, foil, spot UV, embossing",
+                "Lamination recommended on dark floods"
+              ],
+              [
+                "Artwork",
+                "Vector PDF or AI, 3 mm bleed, images at 300 dpi",
+                "Free dieline supplied"
+              ],
+              [
+                "Minimum order",
+                "50 boxes",
+                "Unit price drops as quantity rises"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "Counted from proof approval"
+              ],
+              [
+                "Proofing",
+                "Free digital proof and free printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -6222,12 +8214,44 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Box size and board. Bigger boxes and B-flute use more material.",
           "Finishes. Lamination, foil and spot UV each add a step.",
           "Our starting prices for full colour mailer boxes are $6.50 a box at 50, $4.90 at 100, $3.40 at 250, $2.40 at 500 and $1.65 at 1,000 or more, inc GST. These are estimates for a standard size with basic print, and your exact price comes in a free quote. For comparison, we checked public price lists from two Australian printers on 17 November 2026.",
-          "Small E-flute white mailer, outside print only (Easy Signs) — Qty: 50 — Per box: about $5.01",
-          "Small E-flute white mailer, printed both sides (Easy Signs) — Qty: 10 — Per box: about $12.67",
-          "B-flute full colour mailer, 265 x 200 x 90 mm, outside print (Paperlust) — Qty: 50 — Per box: about $28.59",
-          "Same box, digital (Paperlust) — Qty: 250 — Per box: about $23.09",
-          "Same box, offset (Paperlust) — Qty: 1,000 — Per box: about $12.09",
           "The spread shows how much size, board and coverage move the price. Every Australian Custom Boxes quote includes GST and shows two or three quantities, with and without inside print, so you can see where your savings start."
+        ],
+        "tables": [
+          {
+            "after": 7,
+            "rows": [
+              [
+                "Public example (inc GST)",
+                "Qty",
+                "Per box"
+              ],
+              [
+                "Small E-flute white mailer, outside print only (Easy Signs)",
+                "50",
+                "about $5.01"
+              ],
+              [
+                "Small E-flute white mailer, printed both sides (Easy Signs)",
+                "10",
+                "about $12.67"
+              ],
+              [
+                "B-flute full colour mailer, 265 x 200 x 90 mm, outside print (Paperlust)",
+                "50",
+                "about $28.59"
+              ],
+              [
+                "Same box, digital (Paperlust)",
+                "250",
+                "about $23.09"
+              ],
+              [
+                "Same box, offset (Paperlust)",
+                "1,000",
+                "about $12.09"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -6350,10 +8374,34 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "The top lock. Tabs or a slot hold the peak closed without glue. A sticker across the join adds tamper evidence on food orders.",
           "The body. Four printable walls; the two wide faces carry your branding.",
           "The bottom. This is the choice most buyers skip, and it changes packing speed and strength.",
-          "Tuck bottom — How it closes: One flap tucks in, like a tuck end carton — Choose it when: Light items, lowest cost, slower to pack",
-          "1-2-3 bottom (snap lock) — How it closes: Four flaps fold in a set order and interlock — Choose it when: Medium loads, no glue, the common all-rounder",
-          "Auto lock bottom (crash lock) — How it closes: Pre-glued at the factory, pops open flat — Choose it when: High volumes and heavier fills, fastest to set up",
           "The auto lock version uses the same structure as our custom auto lock bottom boxes, so if you already pack those cartons, your team knows the fold."
+        ],
+        "tables": [
+          {
+            "after": 6,
+            "rows": [
+              [
+                "Bottom style",
+                "How it closes",
+                "Choose it when"
+              ],
+              [
+                "Tuck bottom",
+                "One flap tucks in, like a tuck end carton",
+                "Light items, lowest cost, slower to pack"
+              ],
+              [
+                "1-2-3 bottom (snap lock)",
+                "Four flaps fold in a set order and interlock",
+                "Medium loads, no glue, the common all-rounder"
+              ],
+              [
+                "Auto lock bottom (crash lock)",
+                "Pre-glued at the factory, pops open flat",
+                "High volumes and heavier fills, fastest to set up"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -6361,11 +8409,39 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Handle Holds",
         "paragraphs": [
           "No Australian competitor page we checked in November 2026 gives a load figure for its gable boxes. That's a gap, because a torn handle drops the whole order. Here is how we size board to weight. Treat these as starting points to test, not rated limits.",
-          "SBS paperboard, 300 to 350 gsm — Thickness: Standard carton board — Starting point for fill weight: Light fills, up to about 500 g — Typical use: Lolly and party favour boxes, single pastries, small gifts",
-          "SBS or kraft paperboard, 350 to 400 gsm — Thickness: Heavy carton board — Starting point for fill weight: Up to about 1 kg — Typical use: Kids' lunch boxes, two-person picnic packs, candle or soap gift sets",
-          "E-flute corrugated — Thickness: About 1.6 mm — Starting point for fill weight: Heavier than 1 kg — Typical use: Catering boxes with drinks, bottles, produce, corporate hampers",
           "Tall, narrow boxes swing more and load the handle harder than low, wide ones. A 1-2-3 or auto lock bottom carries more than a tuck bottom. Wet weather softens paperboard, so outdoor events need a margin.",
           "The real test is your printed sample. Fill it with your heaviest order, carry it for a few minutes, and lift it a dozen times. If the handle slot stretches or the gable splits at the crease, step up a board grade."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Board",
+                "Thickness",
+                "Starting point for fill weight",
+                "Typical use"
+              ],
+              [
+                "SBS paperboard, 300 to 350 gsm",
+                "Standard carton board",
+                "Light fills, up to about 500 g",
+                "Lolly and party favour boxes, single pastries, small gifts"
+              ],
+              [
+                "SBS or kraft paperboard, 350 to 400 gsm",
+                "Heavy carton board",
+                "Up to about 1 kg",
+                "Kids' lunch boxes, two-person picnic packs, candle or soap gift sets"
+              ],
+              [
+                "E-flute corrugated",
+                "About 1.6 mm",
+                "Heavier than 1 kg",
+                "Catering boxes with drinks, bottles, produce, corporate hampers"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -6373,13 +8449,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "mm",
         "paragraphs": [
           "We cut every box to your contents. As a starting point, these are typical outside sizes from boxes sold in Australia and by global printers, checked November 2026.",
-          "Small treat box — Typical size (L x W x H, mm): 100 x 60 x 60 — Seen in the market as: Single treats, wedding and party favours",
-          "Party box — Typical size (L x W x H, mm): 150 x 175 x 100 (as listed) — Seen in the market as: Kids' party treat boxes sold in packs of 8",
-          "Medium gift box — Typical size (L x W x H, mm): about 215 x 140 x 175 — Seen in the market as: Gift and retail carry boxes",
-          "Large flat-base box — Typical size (L x W x H, mm): 240 x 130 x 130 — Seen in the market as: White flat-packed bakery and gift boxes",
-          "Lunch or carry pack — Typical size (L x W x H, mm): about 265 x 130 x 235 — Seen in the market as: Kraft carry packs for takeaway, picnics and bento",
-          "Large catering box — Typical size (L x W x H, mm): about 275 x 205 x 260 — Seen in the market as: Bigger gift and catering loads",
           "Height in a gable box is measured to the top of the handle, so the space for food or product is lower than the listed height. Measure your tallest item standing up, add 15 to 20 mm, and that's the body height before the gable starts. If you're packing a drink bottle, measure it first. It usually decides the box."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Format",
+                "Typical size (L x W x H, mm)",
+                "Seen in the market as"
+              ],
+              [
+                "Small treat box",
+                "100 x 60 x 60",
+                "Single treats, wedding and party favours"
+              ],
+              [
+                "Party box",
+                "150 x 175 x 100 (as listed)",
+                "Kids' party treat boxes sold in packs of 8"
+              ],
+              [
+                "Medium gift box",
+                "about 215 x 140 x 175",
+                "Gift and retail carry boxes"
+              ],
+              [
+                "Large flat-base box",
+                "240 x 130 x 130",
+                "White flat-packed bakery and gift boxes"
+              ],
+              [
+                "Lunch or carry pack",
+                "about 265 x 130 x 235",
+                "Kraft carry packs for takeaway, picnics and bento"
+              ],
+              [
+                "Large catering box",
+                "about 275 x 205 x 260",
+                "Bigger gift and catering loads"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -6545,9 +8657,9 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
     ],
     "descriptionTabParagraphs": [
       "Pick the style before the art. Nearly every game we quote ends up in one of three builds. Get it wrong and it shows: a card game in a rigid box that costs more than the cards, or a 1.5 kg board game in a carton that bows on the shelf.",
-      "Rigid lid-and-base — Construction: 1.5 to 3 mm greyboard wrapped in printed art paper; separate lid and base — Best for: Board games, deluxe editions, anything opened hundreds of times — Limits: Highest unit cost; ships set-up, not flat, so freight costs more",
-      "Tuck box — Construction: One-piece paperboard carton, 300 to 350 gsm, tuck flap closure — Best for: Single card decks, small filler games, playing card and oracle decks — Limits: Flap wears with heavy use; weak past about 100 cards",
-      "Telescoping card box — Construction: Two-piece paperboard lid and base, 350 to 400 gsm — Best for: Card games of 100+ cards, multi-deck games, a few tokens or dice — Limits: Less crush strength than rigid; not for heavy parts"
+      "Indie publishers hit the same wall. Overseas game factories quote 500 or 1,000 units with weeks of freight, and print-on-demand boxes come in set sizes. We make all three styles to your component sizes, in Australia, from 50 units.",
+      "50-unit minimum. Enough for review copies, convention demos or a first small run, without 950 spare boxes in the garage.",
+      "6 to 8 business days. Production starts when you approve the proof. Delivery is on top."
     ],
     "longDescriptionSections": [
       {
@@ -6555,9 +8667,6 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "by Side",
         "paragraphs": [
           "Pick the style before the art. Nearly every game we quote ends up in one of three builds. Get it wrong and it shows: a card game in a rigid box that costs more than the cards, or a 1.5 kg board game in a carton that bows on the shelf.",
-          "Rigid lid-and-base — Construction: 1.5 to 3 mm greyboard wrapped in printed art paper; separate lid and base — Best for: Board games, deluxe editions, anything opened hundreds of times — Limits: Highest unit cost; ships set-up, not flat, so freight costs more",
-          "Tuck box — Construction: One-piece paperboard carton, 300 to 350 gsm, tuck flap closure — Best for: Single card decks, small filler games, playing card and oracle decks — Limits: Flap wears with heavy use; weak past about 100 cards",
-          "Telescoping card box — Construction: Two-piece paperboard lid and base, 350 to 400 gsm — Best for: Card games of 100+ cards, multi-deck games, a few tokens or dice — Limits: Less crush strength than rigid; not for heavy parts",
           "Indie publishers hit the same wall. Overseas game factories quote 500 or 1,000 units with weeks of freight, and print-on-demand boxes come in set sizes. We make all three styles to your component sizes, in Australia, from 50 units.",
           "50-unit minimum. Enough for review copies, convention demos or a first small run, without 950 spare boxes in the garage.",
           "6 to 8 business days. Production starts when you approve the proof. Delivery is on top.",
@@ -6565,6 +8674,37 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "One supplier for the set. Rigid greyboard, SBS paperboard, kraft and corrugated, so the game box, card boxes and shipping mailers match.",
           "Pantone matching. Your title colour stays the same from first run to reprint.",
           "Game boxes sit inside our range of custom retail boxes, built for products that live on a shelf."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Style",
+                "Construction",
+                "Best for",
+                "Limits"
+              ],
+              [
+                "Rigid lid-and-base",
+                "1.5 to 3 mm greyboard wrapped in printed art paper; separate lid and base",
+                "Board games, deluxe editions, anything opened hundreds of times",
+                "Highest unit cost; ships set-up, not flat, so freight costs more"
+              ],
+              [
+                "Tuck box",
+                "One-piece paperboard carton, 300 to 350 gsm, tuck flap closure",
+                "Single card decks, small filler games, playing card and oracle decks",
+                "Flap wears with heavy use; weak past about 100 cards"
+              ],
+              [
+                "Telescoping card box",
+                "Two-piece paperboard lid and base, 350 to 400 gsm",
+                "Card games of 100+ cards, multi-deck games, a few tokens or dice",
+                "Less crush strength than rigid; not for heavy parts"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -6809,10 +8949,38 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Height. Box height plus 60 to 80 mm if you want a tissue puff above the mouth. That headroom gives the tissue something to grip. For a box that only needs to sit below the top fold, 40 to 60 mm is enough.",
           "Mouth check. The top fold (the turnover inside the bag mouth) is where rope and ribbon holes are punched. The box has to pass under it, so check the opening as well as the body size.",
           "Here's how that plays out for two hypothetical gift boxes. These are worked examples, not stock sizes.",
-          "250 x 180 x 80 mm magnetic box — How it travels: Standing on its short edge — Bag size (W x G x H): 200 x 100 x 310 mm — Bag shape: Portrait, easy one-hand carry",
-          "250 x 180 x 80 mm magnetic box — How it travels: Standing on its long edge — Bag size (W x G x H): 270 x 100 x 240 mm — Bag shape: Landscape, wider print face for a long logo",
-          "200 x 150 x 70 mm lid-base box — How it travels: Flat, lid up — Bag size (W x G x H): 220 x 170 x 130 mm — Bag shape: Squat and wide; looks boxy",
           "The third row is why many gift buyers who start with a lid-base box end up choosing a magnetic box that can stand. If you're packing a bottle or a soft item with the box, size for the largest item and put tissue around the rest. Your free dieline shows every panel at full size, and the printed sample lets you drop your actual box in before you approve the run."
+        ],
+        "tables": [
+          {
+            "after": 8,
+            "rows": [
+              [
+                "Gift box (L x W x H)",
+                "How it travels",
+                "Bag size (W x G x H)",
+                "Bag shape"
+              ],
+              [
+                "250 x 180 x 80 mm magnetic box",
+                "Standing on its short edge",
+                "200 x 100 x 310 mm",
+                "Portrait, easy one-hand carry"
+              ],
+              [
+                "250 x 180 x 80 mm magnetic box",
+                "Standing on its long edge",
+                "270 x 100 x 240 mm",
+                "Landscape, wider print face for a long logo"
+              ],
+              [
+                "200 x 150 x 70 mm lid-base box",
+                "Flat, lid up",
+                "220 x 170 x 130 mm",
+                "Squat and wide; looks boxy"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -6872,6 +9040,63 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "The paper weights below are typical market specs from Australian listings we checked in November 2026. We confirm exact gsm on your quote.",
           "Artwork rules are the same as any printed bag: vector files (PDF or AI) where you can, 300 dpi images at full size, and 3 mm bleed. If your logo is white or a pale pastel, print on white kraft or art paper. Brown kraft can't carry white ink, so white areas show as brown."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Paper",
+                "White kraft, brown kraft, laminated art paper",
+                "Typical 110 to 120 gsm kraft; 157 to 180 gsm art paper"
+              ],
+              [
+                "Handles",
+                "Ribbon, rope or string, twisted paper, flat paper",
+                "Ribbon and rope knotted through the top fold"
+              ],
+              [
+                "Print",
+                "Full colour CMYK, Pantone matching; digital, offset or flexo",
+                "Edge-to-edge on art paper; no white ink on brown kraft"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination, foil, spot UV, embossing",
+                "Lamination not advised for SA and ACT gift runs"
+              ],
+              [
+                "Construction",
+                "Reinforced top fold and gusset",
+                "Recommended for ribbon handles and heavier gifts"
+              ],
+              [
+                "Add-ons",
+                "Tissue paper, stickers, cardstock gift tags",
+                "Same 50-unit minimum"
+              ],
+              [
+                "Minimum order",
+                "50 bags",
+                "Lower unit price as quantity rises"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "From proof approval, delivery on top"
+              ],
+              [
+                "Proofing",
+                "Free dieline, digital proof, printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -6879,11 +9104,39 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "in Australia",
         "paragraphs": [
           "Our starting prices for custom printed gift paper bags are $4.50 a bag at 50, $3.20 at 100, $2.10 at 250, $1.50 at 500 and $0.95 at 1,000 or more, inc GST. These are estimates; your exact price comes in a free quote. For comparison, we checked public listings for printed ribbon-handle gift bags on 19 November 2026.",
-          "Large ribbon-handle bag, 180 gsm, 1-colour screen print (Australian promo supplier) — Market price: A$5.65 each at 100, A$3.20 each at 1,000, ex GST, plus A$75 setup — Minimum and lead time: Lowest tier 100; about 2 to 3 weeks",
-          "Full-colour ribbon-handle bags, wine to extra large (Australian promo supplier) — Market price: A$7.55 to A$11.90 each, as low as A$5.20 to A$8.15 at volume — Minimum and lead time: No minimum; setup per logo; 1 to 3 weeks by air",
-          "180 gsm ribbon-handle gift bag, offset print — Market price: US$5.77 each at 500, US$1.69 at 50,000, ex tax, plus US$49.99 setup — Minimum and lead time: 500 bags; 4 to 7 weeks",
-          "Medium 157 gsm gloss white rope-handle gift bag — Market price: About A$1.82 each plain (pack of 100); all-over print from 250 bags — Minimum and lead time: 6 to 8 weeks standard, 3 to 4 weeks express",
           "Five things move a gift bag price: quantity, paper and gsm, handle style, print coverage and finishes. Ribbon costs more than a glued twisted handle on the same bag. Edge-to-edge print costs more than a logo on one face. Every quote we send shows two or three quantities, GST included, so you can see where the unit price drops."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Seller listing",
+                "Market price",
+                "Minimum and lead time"
+              ],
+              [
+                "Large ribbon-handle bag, 180 gsm, 1-colour screen print (Australian promo supplier)",
+                "A$5.65 each at 100, A$3.20 each at 1,000, ex GST, plus A$75 setup",
+                "Lowest tier 100; about 2 to 3 weeks"
+              ],
+              [
+                "Full-colour ribbon-handle bags, wine to extra large (Australian promo supplier)",
+                "A$7.55 to A$11.90 each, as low as A$5.20 to A$8.15 at volume",
+                "No minimum; setup per logo; 1 to 3 weeks by air"
+              ],
+              [
+                "180 gsm ribbon-handle gift bag, offset print",
+                "US$5.77 each at 500, US$1.69 at 50,000, ex tax, plus US$49.99 setup",
+                "500 bags; 4 to 7 weeks"
+              ],
+              [
+                "Medium 157 gsm gloss white rope-handle gift bag",
+                "About A$1.82 each plain (pack of 100); all-over print from 250 bags",
+                "6 to 8 weeks standard, 3 to 4 weeks express"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -7027,12 +9280,45 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Hair is sold in inches. Boxes are made in millimetres. Most sizing mistakes happen in that conversion, so start with the hair and work outwards.",
           "You have two ways to pack a bundle. Flat means the weft lies full length with no bend, which needs a box at least as long as the hair plus 20 to 30 mm. Looped means the hair turns once in a loose U around a card former, which roughly halves the box length. The rule is to loop, never crease. A sharp fold leaves a kink that a customer sees the moment she opens the lid.",
-          "14 inch — In mm: 356 mm — Flat box, inside length: about 380 mm — Looped once, inside length: about 220 mm",
-          "18 inch — In mm: 457 mm — Flat box, inside length: about 480 mm — Looped once, inside length: about 270 mm",
-          "22 inch — In mm: 559 mm — Flat box, inside length: about 585 mm — Looped once, inside length: about 320 mm",
-          "26 inch — In mm: 660 mm — Flat box, inside length: about 690 mm — Looped once, inside length: about 370 mm",
           "The looped figure is half the hair length plus 40 mm, which keeps the bend radius gentle. Width follows the weft: measure the widest track and add 10 to 15 mm. Depth follows the bundle count. Three bundles stacked in a 30 mm deep tray will press each other flat, so allow 15 to 20 mm per bundle and test with real hair.",
           "Five lengths don't need five boxes. One looped box built for 22 inch hair takes 14 and 18 inch bundles with a deeper loop, and a second box covers 26 inch and up. Two sizes, two free dielines."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Hair length",
+                "In mm",
+                "Flat box, inside length",
+                "Looped once, inside length"
+              ],
+              [
+                "14 inch",
+                "356 mm",
+                "about 380 mm",
+                "about 220 mm"
+              ],
+              [
+                "18 inch",
+                "457 mm",
+                "about 480 mm",
+                "about 270 mm"
+              ],
+              [
+                "22 inch",
+                "559 mm",
+                "about 585 mm",
+                "about 320 mm"
+              ],
+              [
+                "26 inch",
+                "660 mm",
+                "about 690 mm",
+                "about 370 mm"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -7040,11 +9326,39 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Hair Bundles",
         "paragraphs": [
           "Pick the format by the price of what's inside and where the box is seen.",
-          "Rigid magnetic box — Board: 1.5 to 3 mm greyboard wrapped in printed art paper — Best for: Lace wigs, bundle sets over about $200, gift and PR boxes — Trade-off: Highest unit cost; ships assembled, so it takes more freight space",
-          "Sleeve and tray — Board: Cardstock sleeve over a 350 to 400 gsm SBS or kraft paperboard tray — Best for: Tape-ins, clip-ins, single bundles, salon retail — Trade-off: The sleeve can slide off if sized loose; allow 1 to 2 mm play, no more",
-          "Window carton — Board: 350 gsm SBS paperboard with a die-cut window — Best for: Clip-in packs on a shelf, where buyers want to judge colour and texture — Trade-off: Shows the hair but gives less protection; best kept in an outer box for shipping",
           "Customers keep rigid boxes to store hair between wears, which is why they suit wigs and dearer sets. If a magnetic lid is the plan, our custom magnetic closure boxes page covers lid styles and magnet strength in more detail. Sleeves are the quiet workhorse. Print one sleeve per shade and keep a single plain tray across the range.",
           "When not to buy a window: for tape-ins, light can't tell a buyer much through a film window, and the adhesive tabs look messy behind it. A printed shade band does the job better."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Format",
+                "Board",
+                "Best for",
+                "Trade-off"
+              ],
+              [
+                "Rigid magnetic box",
+                "1.5 to 3 mm greyboard wrapped in printed art paper",
+                "Lace wigs, bundle sets over about $200, gift and PR boxes",
+                "Highest unit cost; ships assembled, so it takes more freight space"
+              ],
+              [
+                "Sleeve and tray",
+                "Cardstock sleeve over a 350 to 400 gsm SBS or kraft paperboard tray",
+                "Tape-ins, clip-ins, single bundles, salon retail",
+                "The sleeve can slide off if sized loose; allow 1 to 2 mm play, no more"
+              ],
+              [
+                "Window carton",
+                "350 gsm SBS paperboard with a die-cut window",
+                "Clip-in packs on a shelf, where buyers want to judge colour and texture",
+                "Shows the hair but gives less protection; best kept in an outer box for shipping"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -7235,11 +9549,39 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Integrated tab. The back panel extends above the box and the slot is die-cut through one layer of board. It's the cheapest build and suits light products such as cosmetics, phone cables or seed packets.",
           "Double-thickness tab. The extension is folded back on itself and glued, so the hook bears on two layers. A tuck-flap version folds the top closure flap up behind the tab instead. Use it once the packed box weighs more than a couple of hundred grams.",
           "Separate header card. A printed cardstock header fixed to the top of the box. Pick it when one retailer stocks you on hooks and another on shelves. Remove the header and the box stands normally. It also suits products in bags.",
-          "Up to about 150 g — Tab format we'd start with: Integrated, single layer — Board: 300 to 350 gsm SBS or kraft",
-          "About 150 to 500 g — Tab format we'd start with: Double-thickness tab — Board: 350 to 400 gsm",
-          "About 500 g to 1 kg — Tab format we'd start with: Double-thickness tab, test before approving — Board: 400 gsm, or rethink the format",
-          "Over 1 kg — Tab format we'd start with: Not a hang tab carton — Board: Shelf carton, display tray or corrugated",
           "These bands are our starting points, not test ratings. For reference, one Australian supplier of stick-on clear plastic hang tabs rates its range from 120 g (18 x 28 mm tab) to 400 g (50 x 50 mm tab), checked November 2026. A US hang tab box maker quotes up to about 1.5 lb (680 g) for eyelet tabs and 3 lb (1.36 kg) for double-panel tabs. We're more cautious than that, because 400 gsm board is the top of our paperboard range."
+        ],
+        "tables": [
+          {
+            "after": 4,
+            "rows": [
+              [
+                "Packed weight",
+                "Tab format we'd start with",
+                "Board"
+              ],
+              [
+                "Up to about 150 g",
+                "Integrated, single layer",
+                "300 to 350 gsm SBS or kraft"
+              ],
+              [
+                "About 150 to 500 g",
+                "Double-thickness tab",
+                "350 to 400 gsm"
+              ],
+              [
+                "About 500 g to 1 kg",
+                "Double-thickness tab, test before approving",
+                "400 gsm, or rethink the format"
+              ],
+              [
+                "Over 1 kg",
+                "Not a hang tab carton",
+                "Shelf carton, display tray or corrugated"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -7248,12 +9590,45 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "The euro slot is a horizontal slot with a raised round centre, which is why people call it a sombrero hole. It's the default on most retail hook walls. The centre seats the hook and the wings stop the box spinning. A round hole is simpler and fine for light, narrow boxes, but the box can rotate on the hook.",
           "Australian shopfitting suppliers sell slatwall and pegboard hooks in 4, 5 and 6 mm wire diameters. That's why the hole size matters.",
-          "Euro slot — Typical size: 32 x 6.5 mm slot, 9 mm round centre — Fits: 4 to 6 mm hooks — Use it for: Most retail hook walls, products wider than about 40 mm",
-          "Round hole, small — Typical size: 6 to 8 mm — Fits: 4 to 5 mm hooks — Use it for: Light, narrow boxes on known hooks",
-          "Round hole, large — Typical size: 10 mm — Fits: Any hook up to 6 mm — Use it for: Unknown hooks, or slippery laminated board",
-          "Double euro slot — Typical size: Two slots, spaced to suit — Fits: Twin-prong hooks — Use it for: Wide boxes that must not swing",
           "The euro slot size above is the standard punched by an Australian hang-sell hole punch we checked in November 2026. The euro hole itself is specified in the European standard DIN EN 13010. Ask your retailer for their hook spec before you approve the dieline. If they have a supplier packaging spec, it overrides anything on this page.",
           "Keep 10 to 12 mm of solid board between the top of the slot and the top fold. Any closer and the board above the hole is the first thing to tear."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Hole",
+                "Typical size",
+                "Fits",
+                "Use it for"
+              ],
+              [
+                "Euro slot",
+                "32 x 6.5 mm slot, 9 mm round centre",
+                "4 to 6 mm hooks",
+                "Most retail hook walls, products wider than about 40 mm"
+              ],
+              [
+                "Round hole, small",
+                "6 to 8 mm",
+                "4 to 5 mm hooks",
+                "Light, narrow boxes on known hooks"
+              ],
+              [
+                "Round hole, large",
+                "10 mm",
+                "Any hook up to 6 mm",
+                "Unknown hooks, or slippery laminated board"
+              ],
+              [
+                "Double euro slot",
+                "Two slots, spaced to suit",
+                "Twin-prong hooks",
+                "Wide boxes that must not swing"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -7302,6 +9677,68 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "The base style matters more than people expect. A custom tuck box is the cheapest base for light products. Reverse tuck end boxes are a good base when the tab folds up from the top closure flap. For anything heavy, an auto lock bottom box stops the base opening under the weight that's hanging from the top. If you also want the top to lock, see tuck top auto lock boxes."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Tab format",
+                "Integrated, double-thickness, separate header card",
+                "Chosen by packed weight"
+              ],
+              [
+                "Hole",
+                "Euro slot, round hole, double euro slot",
+                "Placed above the centre of gravity"
+              ],
+              [
+                "Box style",
+                "Straight tuck end, reverse tuck end, auto lock bottom, tuck top auto lock",
+                "Base chosen by product weight and packing speed"
+              ],
+              [
+                "Board",
+                "White SBS paperboard; brown, white or black kraft paperboard; E-flute corrugated",
+                "350 gsm typical, 250 to 400 gsm range"
+              ],
+              [
+                "Print",
+                "CMYK, Pantone matching, digital, offset or flexo",
+                "Outside or inside"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination, foil, spot UV, embossing",
+                "Lamination helps on high-traffic hooks"
+              ],
+              [
+                "Window",
+                "Die-cut, open or with film patch",
+                "Keep 15 mm solid band below the tab"
+              ],
+              [
+                "Minimum order",
+                "50 units",
+                "Two or three quantities on every quote"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "After proof approval, delivery on top"
+              ],
+              [
+                "Proofing",
+                "Free dieline, digital proof, printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -7474,13 +9911,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "and Base",
         "paragraphs": [
           "Decide this first. It changes price, freight and feel more than any finish.",
-          "Board — Folding hexagon carton: 300 to 400 gsm SBS or brown, white or black kraft paperboard — Rigid hexagon lid and base: 1.5 to 3 mm greyboard wrapped in printed art paper",
-          "How it arrives — Folding hexagon carton: Flat, glued along one side seam, folded by you — Rigid hexagon lid and base: Set up (already assembled), lid sits over the base",
-          "Storage and freight — Folding hexagon carton: A carton of 50 takes little shelf space — Rigid hexagon lid and base: Ships full of air, so freight and storage cost more",
-          "Feel — Folding hexagon carton: Light, crisp, printed all over — Rigid hexagon lid and base: Heavy, solid, kept and reused",
-          "Best for — Folding hexagon carton: Tea, macarons, soap, candles for retail, event favours — Rigid hexagon lid and base: Candle gift sets, corporate gifts, jewellery",
-          "Price — Folding hexagon carton: The lower-cost build — Rigid hexagon lid and base: Considerably more per unit, plus freight",
           "Choose the folding carton when the box is part of the product and gets opened, used and recycled. Choose rigid when the box is part of the gift. If you need the rigid version with a separate lid, our custom luxury boxes with lids page explains lid depth and wrap options in more detail."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "",
+                "Folding hexagon carton",
+                "Rigid hexagon lid and base"
+              ],
+              [
+                "Board",
+                "300 to 400 gsm SBS or brown, white or black kraft paperboard",
+                "1.5 to 3 mm greyboard wrapped in printed art paper"
+              ],
+              [
+                "How it arrives",
+                "Flat, glued along one side seam, folded by you",
+                "Set up (already assembled), lid sits over the base"
+              ],
+              [
+                "Storage and freight",
+                "A carton of 50 takes little shelf space",
+                "Ships full of air, so freight and storage cost more"
+              ],
+              [
+                "Feel",
+                "Light, crisp, printed all over",
+                "Heavy, solid, kept and reused"
+              ],
+              [
+                "Best for",
+                "Tea, macarons, soap, candles for retail, event favours",
+                "Candle gift sets, corporate gifts, jewellery"
+              ],
+              [
+                "Price",
+                "The lower-cost build",
+                "Considerably more per unit, plus freight"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -7897,12 +10370,44 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Box Sizes",
         "paragraphs": [
           "Starting points from common tube sizes. Caps vary most between tube makers, so measure yours.",
-          "Bullet lipstick, round or square case — Typical capped tube: 18 to 23 mm wide, 70 to 85 mm tall — Starting carton inside size (W x D x H): Tube + 1 to 2 mm, e.g. 22.5 x 22.5 x 81 mm for a 21 x 79 mm tube",
-          "Lip balm stick — Typical capped tube: Around 15 to 17 mm wide, 65 to 70 mm tall (typical) — Starting carton inside size (W x D x H): About 17 x 17 x 70 mm",
-          "Lip gloss or liquid lipstick wand — Typical capped tube: 10 to 20 mm wide, 85 to 120 mm tall — Starting carton inside size (W x D x H): About 20 x 20 x 110 mm for a slim wand",
-          "Mini or travel lipstick — Typical capped tube: 12 to 16 mm wide, 45 to 60 mm tall — Starting carton inside size (W x D x H): Tube + 1 to 2 mm per side",
-          "Two-shade pack — Typical capped tube: Two tubes side by side — Starting carton inside size (W x D x H): Add 2 to 3 mm between tubes for an insert wall",
           "Tube sizes come from packaging guides we checked in November 2026; one gloss guide puts a three-tube trio at roughly 65 x 25 x 115 mm. Lip balm figures are typical, so confirm yours with a calliper."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Product",
+                "Typical capped tube",
+                "Starting carton inside size (W x D x H)"
+              ],
+              [
+                "Bullet lipstick, round or square case",
+                "18 to 23 mm wide, 70 to 85 mm tall",
+                "Tube + 1 to 2 mm, e.g. 22.5 x 22.5 x 81 mm for a 21 x 79 mm tube"
+              ],
+              [
+                "Lip balm stick",
+                "Around 15 to 17 mm wide, 65 to 70 mm tall (typical)",
+                "About 17 x 17 x 70 mm"
+              ],
+              [
+                "Lip gloss or liquid lipstick wand",
+                "10 to 20 mm wide, 85 to 120 mm tall",
+                "About 20 x 20 x 110 mm for a slim wand"
+              ],
+              [
+                "Mini or travel lipstick",
+                "12 to 16 mm wide, 45 to 60 mm tall",
+                "Tube + 1 to 2 mm per side"
+              ],
+              [
+                "Two-shade pack",
+                "Two tubes side by side",
+                "Add 2 to 3 mm between tubes for an insert wall"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -7978,6 +10483,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "Artwork needs 3 mm bleed, outlined fonts and 300 dpi images, with foil and spot UV on their own layers."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices"
+              ],
+              [
+                "Styles",
+                "Straight tuck end, reverse tuck end cartons, auto lock base for heavier glass, tray and sleeve, rigid set boxes"
+              ],
+              [
+                "Board",
+                "300 gsm SBS paperboard as standard; up to 350 gsm; brown, white or black kraft paperboard; cardstock inserts; rigid greyboard 1.5 to 3 mm for gift sets"
+              ],
+              [
+                "Size",
+                "Custom size to your capped tube, inside dimensions to the mm"
+              ],
+              [
+                "Print",
+                "CMYK digital, offset or flexo; Pantone matching for shade colours"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil; spot UV; embossing"
+              ],
+              [
+                "Inserts",
+                "Die-cut cardstock for 2 to 6 shade sets; sleeve inserts for loose tubes"
+              ],
+              [
+                "Minimum order",
+                "50 units"
+              ],
+              [
+                "Production",
+                "6 to 8 business days after proof approval, delivery on top"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -8128,12 +10676,50 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Lid Depth",
         "paragraphs": [
           "Lid depth is the single biggest design choice on a two piece rigid box. These are typical starting points for a 100 mm deep base. Production confirms the final numbers on your sample.",
-          "Full telescope lid — Lid depth on a 100 mm base: 95 to 100 mm, reaching the table — How it looks and handles: A solid block with no base showing. Slowest, softest lid drop. Stacks square. — Board and cost: Most board and wrap — Good for: Shoe boxes, hampers, retail stacking, keepsake storage",
-          "Partial lid (half lid) — Lid depth on a 100 mm base: 40 to 60 mm — How it looks and handles: A band of base shows, so a contrast colour reads well. Easy to grip. — Board and cost: The usual baseline — Good for: Gift sets, candles, beauty, corporate gifts",
-          "Shallow lid — Lid depth on a 100 mm base: 15 to 30 mm — How it looks and handles: Caps the rim and lifts off quickly. Easier to knock off in handling. — Board and cost: Least board — Good for: Flat apparel, scarves, prints, small jewellery",
-          "Shoulder and neck — Lid depth on a 100 mm base: Lid closes down onto the base edge, over an inner neck — How it looks and handles: Flush seam when shut, a collar revealed on opening — Board and cost: Highest, because of the extra inner part — Good for: Fragrance, spirits, candles, top-shelf gift sets",
           "Published fit guides from rigid box makers put a partial lid at 45 to 55% of the base's outside height. Jewellery boxes go shallower to stop lid bounce. Tall candles go deeper for stability.",
           "The cost effect, worked through. Take a base 250 x 200 x 100 mm. The lid top is 50,000 mm² and its walls run round a 900 mm perimeter, so a 100 mm lid adds 90,000 mm² of wall and a 50 mm lid adds 45,000 mm². With the base at about 140,000 mm², the full telescope box needs roughly 280,000 mm² of board and wrap against 235,000 mm² for the half lid: about 19% more. On a flat 380 x 280 x 50 mm shirt box the gap is only about 11%, because the walls are short. So a full lid is cheap on apparel boxes and a real price lever on deep hampers."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Lid style",
+                "Lid depth on a 100 mm base",
+                "How it looks and handles",
+                "Board and cost",
+                "Good for"
+              ],
+              [
+                "Full telescope lid",
+                "95 to 100 mm, reaching the table",
+                "A solid block with no base showing. Slowest, softest lid drop. Stacks square.",
+                "Most board and wrap",
+                "Shoe boxes, hampers, retail stacking, keepsake storage"
+              ],
+              [
+                "Partial lid (half lid)",
+                "40 to 60 mm",
+                "A band of base shows, so a contrast colour reads well. Easy to grip.",
+                "The usual baseline",
+                "Gift sets, candles, beauty, corporate gifts"
+              ],
+              [
+                "Shallow lid",
+                "15 to 30 mm",
+                "Caps the rim and lifts off quickly. Easier to knock off in handling.",
+                "Least board",
+                "Flat apparel, scarves, prints, small jewellery"
+              ],
+              [
+                "Shoulder and neck",
+                "Lid closes down onto the base edge, over an inner neck",
+                "Flush seam when shut, a collar revealed on opening",
+                "Highest, because of the extra inner part",
+                "Fragrance, spirits, candles, top-shelf gift sets"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -8202,10 +10788,34 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Lid and base is usually the lowest-cost rigid style, but the details move the price more than the style. In rough order: quantity (setup is shared, so 50 boxes cost much more each than 500), then size and lid depth, board thickness, inside print, finishes and inserts. A shoulder and neck build adds an extra tray on top.",
           "Our starting prices for a standard lid and base box with basic print and no extra finishes are $16.50 a box at 50 units, $12.50 at 100, $8.90 at 250, $6.90 at 500 and $5.50 at 1,000 or more, inc GST. Treat these as estimates, not a fixed price. Larger sizes, deeper lids, inside print, inserts and finishes cost more, and your exact price comes in a free quote. For comparison, we checked public price lists on 17 November 2026. This is market pricing, not our quote.",
-          "Offshore maker, telescope rigid box about 127 x 127 x 51 mm, delivered to the USA (page updated June 2026) — Quantity: 500 — Price shown: US$2.30 each",
-          "Same maker, box about 241 x 184 x 102 mm: telescope vs magnetic vs collapsible rigid — Quantity: 500 — Price shown: US$3.75 vs US$3.95 vs US$3.47 each",
-          "Australian packaging retailer, plain white gift box with removable lid, 245 x 215 x 65 mm (board not stated) — Quantity: 50 sets — Price shown: $44.17 inc GST, about $0.88 each",
           "The offshore prices need 500 or more boxes, then freight and weeks at sea. And at that size the telescope box was only about 5% cheaper than the magnetic one, so lid depth, inside print and finishes are where you really save. Our quotes are in AUD inc GST, at two or three quantities."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Public listing (checked 17 Nov 2026)",
+                "Quantity",
+                "Price shown"
+              ],
+              [
+                "Offshore maker, telescope rigid box about 127 x 127 x 51 mm, delivered to the USA (page updated June 2026)",
+                "500",
+                "US$2.30 each"
+              ],
+              [
+                "Same maker, box about 241 x 184 x 102 mm: telescope vs magnetic vs collapsible rigid",
+                "500",
+                "US$3.75 vs US$3.95 vs US$3.47 each"
+              ],
+              [
+                "Australian packaging retailer, plain white gift box with removable lid, 245 x 215 x 65 mm (board not stated)",
+                "50 sets",
+                "$44.17 inc GST, about $0.88 each"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -8322,9 +10932,9 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
     ],
     "descriptionTabParagraphs": [
       "Before you pick a colour or a handle, settle one question: laminated art paper or unlaminated kraft? It decides how the bag looks, what it costs and whether you can hand it over the counter in Adelaide or Canberra. Here's how the two compare for a boutique-style bag.",
-      "Look — Laminated art paper bag: Smooth, solid colour edge to edge, gloss or matt sheen — Unlaminated white or brown kraft bag: Natural fibre texture, softer colour",
-      "Typical paper (market specs, not our spec sheet) — Laminated art paper bag: 128 to 190 gsm or heavier coated art paper with film lamination — Unlaminated white or brown kraft bag: 100 to 120 gsm kraft",
-      "Best finishes — Laminated art paper bag: Foil, embossing, spot UV, soft-touch — Unlaminated white or brown kraft bag: Foil, embossing, full colour print on white kraft"
+      "Our rule of thumb: if all your stores are outside SA and the ACT, laminated art paper gives the stronger look for jewellery, fragrance or fashion. If even one store sits in SA or the ACT, plan a kraft version for it now rather than reprinting later.",
+      "Luxury bags are one style in our custom paper bags range, so you can match them with everyday kraft bags for the same brand.",
+      "50-bag minimum. The luxury listings we checked start at 150, 500 or 2,000 bags."
     ],
     "longDescriptionSections": [
       {
@@ -8332,13 +10942,6 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Compared First",
         "paragraphs": [
           "Before you pick a colour or a handle, settle one question: laminated art paper or unlaminated kraft? It decides how the bag looks, what it costs and whether you can hand it over the counter in Adelaide or Canberra. Here's how the two compare for a boutique-style bag.",
-          "Look — Laminated art paper bag: Smooth, solid colour edge to edge, gloss or matt sheen — Unlaminated white or brown kraft bag: Natural fibre texture, softer colour",
-          "Typical paper (market specs, not our spec sheet) — Laminated art paper bag: 128 to 190 gsm or heavier coated art paper with film lamination — Unlaminated white or brown kraft bag: 100 to 120 gsm kraft",
-          "Best finishes — Laminated art paper bag: Foil, embossing, spot UV, soft-touch — Unlaminated white or brown kraft bag: Foil, embossing, full colour print on white kraft",
-          "Typical handle — Laminated art paper bag: Ribbon or rope knotted through punched holes — Unlaminated white or brown kraft bag: Twisted or flat paper, or rope and ribbon",
-          "Market price, Nov 2026 — Laminated art paper bag: About $3.11 to $9.21 per printed bag ex GST at 150+ bags — Unlaminated white or brown kraft bag: Plain stock kraft about $0.17 to $0.52 per bag vs $1.15 to $1.85 for plain art paper",
-          "As a shopping bag in SA and ACT — Laminated art paper bag: Banned (SA since 1 Sep 2024, ACT since 1 Jan 2024) — Unlaminated white or brown kraft bag: Allowed",
-          "Kerbside recycling — Laminated art paper bag: Harder, the film is bonded to the paper — Unlaminated white or brown kraft bag: Simpler with paper handles",
           "Our rule of thumb: if all your stores are outside SA and the ACT, laminated art paper gives the stronger look for jewellery, fragrance or fashion. If even one store sits in SA or the ACT, plan a kraft version for it now rather than reprinting later.",
           "Luxury bags are one style in our custom paper bags range, so you can match them with everyday kraft bags for the same brand.",
           "50-bag minimum. The luxury listings we checked start at 150, 500 or 2,000 bags.",
@@ -8346,6 +10949,53 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Both versions on one quote. Ask for laminated and kraft side by side if you trade across states.",
           "Free dieline, digital proof and printed sample. Hold the real bag, handle and foil before the run. You pay sample shipping only.",
           "Quote within 2 working hours. With Pantone matching for brand colours."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "",
+                "Laminated art paper bag",
+                "Unlaminated white or brown kraft bag"
+              ],
+              [
+                "Look",
+                "Smooth, solid colour edge to edge, gloss or matt sheen",
+                "Natural fibre texture, softer colour"
+              ],
+              [
+                "Typical paper (market specs, not our spec sheet)",
+                "128 to 190 gsm or heavier coated art paper with film lamination",
+                "100 to 120 gsm kraft"
+              ],
+              [
+                "Best finishes",
+                "Foil, embossing, spot UV, soft-touch",
+                "Foil, embossing, full colour print on white kraft"
+              ],
+              [
+                "Typical handle",
+                "Ribbon or rope knotted through punched holes",
+                "Twisted or flat paper, or rope and ribbon"
+              ],
+              [
+                "Market price, Nov 2026",
+                "About $3.11 to $9.21 per printed bag ex GST at 150+ bags",
+                "Plain stock kraft about $0.17 to $0.52 per bag vs $1.15 to $1.85 for plain art paper"
+              ],
+              [
+                "As a shopping bag in SA and ACT",
+                "Banned (SA since 1 Sep 2024, ACT since 1 Jan 2024)",
+                "Allowed"
+              ],
+              [
+                "Kerbside recycling",
+                "Harder, the film is bonded to the paper",
+                "Simpler with paper handles"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -8407,11 +11057,35 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "in Australia",
         "paragraphs": [
           "Our starting prices for custom printed luxury paper bags are $7.90 a bag at 50, $5.90 at 100, $3.90 at 250, $2.90 at 500 and $2.20 at 1,000 or more, inc GST. These are estimates; your exact price comes in a free quote. For comparison, here is what public listings showed when we checked on 19 November 2026.",
-          "Gloss boutique bag, Australian promo supplier — Spec: 128 gsm, gloss laminated, macrame rope, one-colour foil — Market price: $4.91 each at 150 down to $3.11 at 2,500, ex GST, plus $100 setup",
-          "Laminated carry bag, Australian promo supplier — Spec: 157 gsm gloss laminated art paper, PP rope, full colour, made in China — Market price: $5.63 to $9.21 each ex GST, 35 working days by air",
-          "Ribbon handle gift bag, promo supplier — Spec: 180 gsm, ribbon handle, offset print — Market price: US$6.24 each at 500 down to US$2.06 at 50,000, plus US$49.99 setup",
           "Plain unprinted art paper bags with rope or ribbon handles sold for about $1.15 to $1.85 each in packs of 100 to 150 in Australian listings we checked in November 2026. Adding your logo, finishes and a short Australian-made run moves the price up from there.",
           "Quantity, lamination, handle material, finishes (each foil colour and emboss is a setup) and print coverage set the price of printed luxury paper bags. At 50 bags, setup is shared across fewer bags, so the unit price sits above a 2,500-bag import. You trade that for a run you can use, in 6 to 8 business days. Every quote shows two or three quantities with GST included."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Listing",
+                "Spec",
+                "Market price"
+              ],
+              [
+                "Gloss boutique bag, Australian promo supplier",
+                "128 gsm, gloss laminated, macrame rope, one-colour foil",
+                "$4.91 each at 150 down to $3.11 at 2,500, ex GST, plus $100 setup"
+              ],
+              [
+                "Laminated carry bag, Australian promo supplier",
+                "157 gsm gloss laminated art paper, PP rope, full colour, made in China",
+                "$5.63 to $9.21 each ex GST, 35 working days by air"
+              ],
+              [
+                "Ribbon handle gift bag, promo supplier",
+                "180 gsm, ribbon handle, offset print",
+                "US$6.24 each at 500 down to US$2.06 at 50,000, plus US$49.99 setup"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -8573,10 +11247,38 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Box Size",
         "paragraphs": [
           "For magnetic rigid boxes, the longest side matters as much as the product type, because a wide lid works like a lever on the hinge and the magnets. Treat this as a starting point; production confirms it once we have your product size and weight.",
-          "Up to about 150 mm (jewellery, a serum, cards) — Typical greyboard: 1.5 mm — Typical magnet setup: One magnet pair centred on the flap — Watch for: A strong magnet can tip a light box over, so keep the pull gentle",
-          "About 150 to 300 mm (skincare sets, candles, PR kits) — Typical greyboard: 2 mm — Typical magnet setup: One pair, or two pairs on wide flaps — Watch for: Corners of a wide flap lift if there is only one central magnet",
-          "Over 300 mm, or heavy contents (bottles, hampers) — Typical greyboard: 2.5 to 3 mm — Typical magnet setup: Two pairs set toward the flap corners — Watch for: Heavy contents push on the flap from inside, so an insert should take the load",
           "Thicker board also needs a slightly wider spine gap and adds to every outside dimension, so we work from inside sizes and build the board around your product."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Box size (longest outside side)",
+                "Typical greyboard",
+                "Typical magnet setup",
+                "Watch for"
+              ],
+              [
+                "Up to about 150 mm (jewellery, a serum, cards)",
+                "1.5 mm",
+                "One magnet pair centred on the flap",
+                "A strong magnet can tip a light box over, so keep the pull gentle"
+              ],
+              [
+                "About 150 to 300 mm (skincare sets, candles, PR kits)",
+                "2 mm",
+                "One pair, or two pairs on wide flaps",
+                "Corners of a wide flap lift if there is only one central magnet"
+              ],
+              [
+                "Over 300 mm, or heavy contents (bottles, hampers)",
+                "2.5 to 3 mm",
+                "Two pairs set toward the flap corners",
+                "Heavy contents push on the flap from inside, so an insert should take the load"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -8626,11 +11328,35 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Magnetic closure is usually the dearest rigid style, because the box needs a hinge, a flap and magnets set into the board by hand. Your unit price moves with quantity, size, board thickness, wrap print coverage, finishes, the insert, and whether you choose set-up or flat-pack.",
           "Our starting prices for a standard magnetic closure box with basic print and no extra finishes are $16.50 a box at 50 units, $12.50 at 100, $8.90 at 250, $6.90 at 500 and $5.50 at 1,000 or more, inc GST. Treat these as estimates, not a fixed price. Larger sizes, inserts and finishes cost more, and your exact price comes in a free quote. For comparison, we checked public listings on 17 November 2026. This is market pricing, not our quote.",
-          "Australian promotional supplier, magnetic lid gift box, 375 x 325 x 120 mm — Spec shown: 150 gsm black card, flat-packed, 1 colour screen print option — Price shown: $18.52 each ex GST at 50 to 99 boxes (about $20.37 inc GST), down to $15.55 ex GST at 500+",
-          "European online maker, rigid magnetic flip-top, 200 x 200 x 90 mm — Spec shown: 1.9 mm board, 150 gsm silk paper wrap, CMYK, matte lamination — Price shown: €11.17 each at 120 boxes, ex tax, in euros",
-          "Australian supplier, plain flat-pack magnetic box, 420 x 330 x 110 mm — Spec shown: 1,000 gsm greyboard, no print — Price shown: about $9.90 each inc GST by the carton of 20",
           "Note the first line: card, not greyboard, priced above the plain greyboard box. Compare board, wrap and print on every quote, not just the price. Offshore makers often quote lower unit prices but ask for 300 to 1,500 boxes, based on the supplier pages we checked in November 2026.",
           "Our quotes are in AUD and include GST, and we can price set-up and flat-pack side by side."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Example from public listings (17 Nov 2026)",
+                "Spec shown",
+                "Price shown"
+              ],
+              [
+                "Australian promotional supplier, magnetic lid gift box, 375 x 325 x 120 mm",
+                "150 gsm black card, flat-packed, 1 colour screen print option",
+                "$18.52 each ex GST at 50 to 99 boxes (about $20.37 inc GST), down to $15.55 ex GST at 500+"
+              ],
+              [
+                "European online maker, rigid magnetic flip-top, 200 x 200 x 90 mm",
+                "1.9 mm board, 150 gsm silk paper wrap, CMYK, matte lamination",
+                "€11.17 each at 120 boxes, ex tax, in euros"
+              ],
+              [
+                "Australian supplier, plain flat-pack magnetic box, 420 x 330 x 110 mm",
+                "1,000 gsm greyboard, no print",
+                "about $9.90 each inc GST by the carton of 20"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -8752,11 +11478,39 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Inserts",
         "paragraphs": [
           "Pick the insert by weight and fragility first, and presentation second. Wall thickness matters too: each material takes up a different amount of room, which changes the box size and the postage.",
-          "Cardstock dividers — Material and thickness: Light card, slotted into a grid of cells — Best for: Separating light items, under about 200 g each, that won't break if they touch the divider — Trade-off: Holds position, not shape. Products can still slide up and down inside a cell",
-          "Die-cut paperboard insert — Material and thickness: White SBS paperboard, 300 to 400 gsm, folded into a platform with cut-outs — Best for: Skincare, cosmetics, small electronics accessories, kits where the look matters — Trade-off: Prints bright and clean, but it is thin. Not enough cushioning for glass over about 300 g",
-          "Corrugated insert — Material and thickness: E-flute (about 1.6 mm) or B-flute (about 3 mm), die-cut into a cradle or tray — Best for: Glass bottles and jars, heavier kits, anything that must survive a drop — Trade-off: Each wall adds 1.6 to 3 mm to the box size, and corrugated edges look plainer",
           "The weights are rules of thumb, not hard limits. Fit matters as much as material.",
           "All three are paper-based, so box and insert go in the same recycling bin. Foam and moulded pulp are outside our range; for most bottles, jars and kits under a few kilos, a well-sized corrugated cradle does the job."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Insert type",
+                "Material and thickness",
+                "Best for",
+                "Trade-off"
+              ],
+              [
+                "Cardstock dividers",
+                "Light card, slotted into a grid of cells",
+                "Separating light items, under about 200 g each, that won't break if they touch the divider",
+                "Holds position, not shape. Products can still slide up and down inside a cell"
+              ],
+              [
+                "Die-cut paperboard insert",
+                "White SBS paperboard, 300 to 400 gsm, folded into a platform with cut-outs",
+                "Skincare, cosmetics, small electronics accessories, kits where the look matters",
+                "Prints bright and clean, but it is thin. Not enough cushioning for glass over about 300 g"
+              ],
+              [
+                "Corrugated insert",
+                "E-flute (about 1.6 mm) or B-flute (about 3 mm), die-cut into a cradle or tray",
+                "Glass bottles and jars, heavier kits, anything that must survive a drop",
+                "Each wall adds 1.6 to 3 mm to the box size, and corrugated edges look plainer"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -8963,16 +11717,48 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "500 Units",
         "paragraphs": [
           "Here's a hypothetical example. A skincare brand ships 500 orders a year in one box size, split across four designs: a core range and three seasonal editions, about 125 boxes each.",
-          "Box orders — Fully printed mailers: 4 printed runs of 125 — Plain mailer + printed sleeves: 1 plain run of 500",
-          "Print setups — Fully printed mailers: 4, all on corrugated board — Plain mailer + printed sleeves: 4, all on flat cardstock",
-          "What's left if an edition sells 60 of 125 — Fully printed mailers: 65 printed boxes you can't reuse — Plain mailer + printed sleeves: 65 flat sleeves; the plain boxes go to the next design",
-          "Storage — Fully printed mailers: 4 stacks of flat boxes — Plain mailer + printed sleeves: 1 stack of boxes plus thin stacks of sleeves",
-          "Inside print — Fully printed mailers: Possible — Plain mailer + printed sleeves: Not on a plain box",
           "The plain mailers are bought once in a bigger quantity, so they sit further down the price curve than four runs of 125. And a short run of flat sleeves costs less to set up, and less to throw away, than a run of printed corrugated boxes.",
           "Our decision rule:",
           "Sleeves win when two or more designs share one box size, each design runs under about 250 units, or the artwork changes faster than you use up a box run.",
           "A fully printed box wins with one design at 500 or more units, when you want print inside the lid, or when the box must post bare and still look clean. Our custom full color mailer boxes cover that route.",
           "Every quote we send shows both routes at two or three quantities, including GST, so you can see the real gap for your size."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "",
+                "Fully printed mailers",
+                "Plain mailer + printed sleeves"
+              ],
+              [
+                "Box orders",
+                "4 printed runs of 125",
+                "1 plain run of 500"
+              ],
+              [
+                "Print setups",
+                "4, all on corrugated board",
+                "4, all on flat cardstock"
+              ],
+              [
+                "What's left if an edition sells 60 of 125",
+                "65 printed boxes you can't reuse",
+                "65 flat sleeves; the plain boxes go to the next design"
+              ],
+              [
+                "Storage",
+                "4 stacks of flat boxes",
+                "1 stack of boxes plus thin stacks of sleeves"
+              ],
+              [
+                "Inside print",
+                "Possible",
+                "Not on a plain box"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -9004,11 +11790,39 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "and Use",
         "paragraphs": [
           "Sleeves are cardstock, the lighter end of the paperboard range. Too light and the sleeve slumps on a corrugated box. Too heavy and it cracks along the folds. Australian and overseas sleeve suppliers we checked in November 2026 list 250 to 400 gsm, with 300 gsm the most common.",
-          "Belly band, small or medium box — Typical weight: 250 to 300 gsm — Why: Short span, bends easily around corners",
-          "Full sleeve, box up to about 250 mm long — Typical weight: 300 gsm — Why: Holds its shape without fighting the folds",
-          "Full sleeve, larger box or heavy handling — Typical weight: 350 gsm — Why: Stiffer walls, less bowing between corners",
-          "Sleeve with foil or soft-touch on dark print — Typical weight: 300 to 350 gsm, laminated — Why: Lamination helps stop white fibre showing at folds",
           "Every fold is creased so the card bends on a line instead of cracking at random. If your design has dark colour running over a fold, ask for matte lamination. It hides small fibre cracks and resists scuffs."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Sleeve type",
+                "Typical weight",
+                "Why"
+              ],
+              [
+                "Belly band, small or medium box",
+                "250 to 300 gsm",
+                "Short span, bends easily around corners"
+              ],
+              [
+                "Full sleeve, box up to about 250 mm long",
+                "300 gsm",
+                "Holds its shape without fighting the folds"
+              ],
+              [
+                "Full sleeve, larger box or heavy handling",
+                "350 gsm",
+                "Stiffer walls, less bowing between corners"
+              ],
+              [
+                "Sleeve with foil or soft-touch on dark print",
+                "300 to 350 gsm, laminated",
+                "Lamination helps stop white fibre showing at folds"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -9054,6 +11868,63 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Boxes",
         "paragraphs": [
           "Products rattling inside? See custom mailer boxes with inserts."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Mailer",
+                "Plain corrugated mailer, E-flute (about 1.6 mm) or B-flute (about 3 mm), white or kraft",
+                "Unprinted or one-colour logo"
+              ],
+              [
+                "Sleeve material",
+                "Cardstock, white SBS (solid bleached sulphate), brown, white or black kraft",
+                "250 to 350 gsm typical"
+              ],
+              [
+                "Sleeve style",
+                "Full sleeve, belly band, die cut notch or window",
+                "Open ends"
+              ],
+              [
+                "Construction",
+                "Printed, creased, with a 15 mm glue flap",
+                "Supplied flat, ready to close with double-sided tape or glue"
+              ],
+              [
+                "Print",
+                "Full colour CMYK, Pantone matching, digital printing or offset",
+                "One or both sides"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination, foil, spot UV, embossing",
+                "Each finish adds a setup step"
+              ],
+              [
+                "Minimum order",
+                "50 units",
+                "Lower unit price as quantity rises"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "From proof approval"
+              ],
+              [
+                "Proofing",
+                "Free dieline, digital proof and printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -9198,14 +12069,42 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "by Weight",
         "paragraphs": [
           "Start with packed weight, then adjust for fragility. This is our working guide.",
-          "Under about 1 kg — Hardy product (clothing, books, soft goods): E-flute — Fragile product (glass, ceramics, electronics): E-flute with an insert, or B-flute",
-          "About 1 to 5 kg — Hardy product (clothing, books, soft goods): B-flute — Fragile product (glass, ceramics, electronics): B-flute with an insert",
-          "About 5 to 10 kg — Hardy product (clothing, books, soft goods): B-flute with cherry locks — Fragile product (glass, ceramics, electronics): Double wall (E+B)",
-          "Over about 10 kg — Hardy product (clothing, books, soft goods): Double wall, or a regular shipping carton — Fragile product (glass, ceramics, electronics): Regular shipping carton with internal packing",
           "Two things move a box up a grade. Distance: Melbourne to Perth means more depots and handling than a metro send. And density: a 3 kg candle set in a small box loads each panel far more than 3 kg of towels in a big one.",
           "What Edge Crush (ECT) Tells You and What It Doesn't",
           "The edge crush test (ECT) measures how much force a strip of corrugated board takes standing on its edge before it buckles. It's mainly a stacking number: how well the box holds up with other parcels piled on top in a cage or truck. US carrier guidance published by EcoEnclose pairs a 32 ECT single wall box with up to about 13.6 kg (30 lb) of box and contents. A 44 ECT box goes to about 22.7 kg (50 lb).",
           "ECT says little about drops. EcoEnclose notes that 32 ECT E-flute and 32 ECT B-flute share the same rating, yet the E-flute bows more and cushions less. A burst (Mullen) rating measures puncture resistance, a different failure again. Treat ECT as one input, alongside weight, fit and flute. If your 3PL or a retailer asks for an ECT figure, mention it when you request a quote so production can confirm the board grade."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Packed weight (box + contents)",
+                "Hardy product (clothing, books, soft goods)",
+                "Fragile product (glass, ceramics, electronics)"
+              ],
+              [
+                "Under about 1 kg",
+                "E-flute",
+                "E-flute with an insert, or B-flute"
+              ],
+              [
+                "About 1 to 5 kg",
+                "B-flute",
+                "B-flute with an insert"
+              ],
+              [
+                "About 5 to 10 kg",
+                "B-flute with cherry locks",
+                "Double wall (E+B)"
+              ],
+              [
+                "Over about 10 kg",
+                "Double wall, or a regular shipping carton",
+                "Regular shipping carton with internal packing"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -9225,14 +12124,42 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Size Limits",
         "paragraphs": [
           "Your box has to fit the carrier before it can protect anything. We checked each carrier's published limits on 17 November 2026. Rules change, so confirm with your carrier or shipping platform before you lock in a size.",
-          "Australia Post domestic parcels — Max weight: 22 kg — Max size: 105 cm longest side, 0.25 cubic metres",
-          "Sendle (Australian domestic) — Max weight: 25 kg — Max size: 100 litres volume",
-          "StarTrack Road Express (via Shippit and Interparcel) — Max weight: 20 kg — Max size: 117 cm long, 60 cm wide, 60 cm high",
-          "StarTrack Premium (via Shippit and Interparcel) — Max weight: 22 kg — Max size: 100 cm long, 60 cm wide, 60 cm high",
           "What this means for your box:",
           "Sendle counts litres. 100 litres is, for example, a 500 x 400 x 500 mm box. Declare the real volume: Sendle's developer docs say under-declared parcels can attract an adjustment charge.",
           "StarTrack penalises soft packaging. Interparcel lists a manual handling surcharge of $14.00 ex GST on StarTrack for non-rigid packaging such as jiffy bags or bubble wrap without a carton, and for cartons with strapping. A rigid corrugated mailer avoids the first trigger.",
           "Australia Post charges on weight or cubic weight, whichever is greater, for parcels sent in your own packaging. Prepaid satchels price on size instead. The formula is length x width x height in metres, multiplied by 250."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Carrier and service",
+                "Max weight",
+                "Max size"
+              ],
+              [
+                "Australia Post domestic parcels",
+                "22 kg",
+                "105 cm longest side, 0.25 cubic metres"
+              ],
+              [
+                "Sendle (Australian domestic)",
+                "25 kg",
+                "100 litres volume"
+              ],
+              [
+                "StarTrack Road Express (via Shippit and Interparcel)",
+                "20 kg",
+                "117 cm long, 60 cm wide, 60 cm high"
+              ],
+              [
+                "StarTrack Premium (via Shippit and Interparcel)",
+                "22 kg",
+                "100 cm long, 60 cm wide, 60 cm high"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -9418,13 +12345,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Paperboard match boxes are folding cartons. The tray and sleeve are die-cut from 300 to 350 gsm SBS (solid bleached sulphate) or kraft paperboard, scored and folded. They're light, ship flat in many designs and cost much less per unit, so they suit giveaways, favours and sample packs.",
           "Rigid match boxes use 1.5 mm greyboard (some suppliers call it chipboard) wrapped in printed art paper on both parts. They feel heavy for their size, keep square corners, and suit jewellery, keepsakes and gift-with-purchase items where the box is part of the value.",
           "If recycling matters, an unlaminated paperboard match box is the easiest to recycle. Lamination, foam inserts and ribbon all make it harder.",
-          "Board — Paperboard tray and sleeve: 300 to 350 gsm SBS or kraft paperboard — Rigid greyboard tray and sleeve: 1.5 mm greyboard wrapped in art paper (roughly 1,000 gsm)",
-          "Feel — Paperboard tray and sleeve: Light, flexes if squeezed — Rigid greyboard tray and sleeve: Solid, holds shape",
-          "Wall thickness added to outside size — Paperboard tray and sleeve: Around 0.5 mm per wall (typical) — Rigid greyboard tray and sleeve: 1.5 mm plus wrap per wall",
-          "Delivery — Paperboard tray and sleeve: Flat in many designs, folded at your bench — Rigid greyboard tray and sleeve: Arrives built, ready to fill",
-          "Best for — Paperboard tray and sleeve: Promo, favours, samples, higher quantities — Rigid greyboard tray and sleeve: Jewellery, keepsakes, gift sets",
-          "Unit cost — Paperboard tray and sleeve: Lower — Rigid greyboard tray and sleeve: Higher, mostly hand-wrapped",
           "Board thickness changes the outside size more than buyers expect. Here's a worked example (dimensions are approximate, for illustration). A card of earrings measures 60 x 40 x 12 mm. Allow about 1 mm around it, so the tray's inside is 62 x 42 x 14 mm. In paperboard the finished sleeve lands at roughly 64 x 45 x 17 mm. In 1.5 mm greyboard, with tray walls and sleeve walls both adding board, it lands at roughly 66 x 49 x 20 mm. That's 4 mm wider and 3 mm taller for the same earrings. It matters if the box has to fit a display slot, an envelope or a mailer box with inserts."
+        ],
+        "tables": [
+          {
+            "after": 4,
+            "rows": [
+              [
+                "",
+                "Paperboard tray and sleeve",
+                "Rigid greyboard tray and sleeve"
+              ],
+              [
+                "Board",
+                "300 to 350 gsm SBS or kraft paperboard",
+                "1.5 mm greyboard wrapped in art paper (roughly 1,000 gsm)"
+              ],
+              [
+                "Feel",
+                "Light, flexes if squeezed",
+                "Solid, holds shape"
+              ],
+              [
+                "Wall thickness added to outside size",
+                "Around 0.5 mm per wall (typical)",
+                "1.5 mm plus wrap per wall"
+              ],
+              [
+                "Delivery",
+                "Flat in many designs, folded at your bench",
+                "Arrives built, ready to fill"
+              ],
+              [
+                "Best for",
+                "Promo, favours, samples, higher quantities",
+                "Jewellery, keepsakes, gift sets"
+              ],
+              [
+                "Unit cost",
+                "Lower",
+                "Higher, mostly hand-wrapped"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -9480,12 +12443,40 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Five things set your unit price: quantity, board (paperboard costs far less than wrapped greyboard), size, print coverage inside and out, and add-ons such as foil, ribbon pulls and inserts.",
           "Our starting prices for a standard match box with basic print and no extra finishes are $6.50 a box at 50 units, $4.80 at 100, $3.40 at 250, $2.60 at 500 and $1.95 at 1,000 or more, inc GST. Treat these as estimates, not a fixed price. Larger sizes, inserts and finishes cost more, and your exact price comes in a free quote. For comparison, there is no Australian price list for custom matchbox-style packaging that we could find, so here is what public listings showed when we checked on 17 November 2026. This is market pricing, not our quote.",
-          "Australian supplier, rigid drawer jewellery box, 90 x 70 x 35 mm inside, sleeve, drawer and foam insert — Quantity: Lots of 100 — Price shown: $5.09 each plain, $6.66 with a one-colour logo (GST basis not stated)",
-          "UK supplier, plain matchbox-style box, 70 x 70 x 15 mm, 1,200 gsm board — Quantity: Plain stock — Price shown: from £0.43 each ex VAT",
-          "US supplier, custom printed paperboard match boxes, supplied empty — Quantity: From 50 — Price shown: from US$0.35 each",
-          "US supplier, printed matchbox filled with 20 safety matches — Quantity: 300 / 2,000+ — Price shown: US$2.49 / US$1.55 each",
           "The spread is wide because these are different products. A fully custom rigid match box with a printed wrap and foil sits above the stock rigid price; paperboard sits well below it. Our quotes are in AUD inc GST and show two or three quantities so you can see where the price drops.",
           "On timing, the Australian rigid listing above quoted 15 to 20 work days for a logo version with a 100-unit minimum. Ours is 50 units and 6 to 8 business days of production."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Public listing (checked 17 Nov 2026)",
+                "Quantity",
+                "Price shown"
+              ],
+              [
+                "Australian supplier, rigid drawer jewellery box, 90 x 70 x 35 mm inside, sleeve, drawer and foam insert",
+                "Lots of 100",
+                "$5.09 each plain, $6.66 with a one-colour logo (GST basis not stated)"
+              ],
+              [
+                "UK supplier, plain matchbox-style box, 70 x 70 x 15 mm, 1,200 gsm board",
+                "Plain stock",
+                "from £0.43 each ex VAT"
+              ],
+              [
+                "US supplier, custom printed paperboard match boxes, supplied empty",
+                "From 50",
+                "from US$0.35 each"
+              ],
+              [
+                "US supplier, printed matchbox filled with 20 safety matches",
+                "300 / 2,000+",
+                "US$2.49 / US$1.55 each"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -9604,9 +12595,9 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
     ],
     "descriptionTabParagraphs": [
       "Three structures cover most parcels that leave an Australian packing bench. Each one wins somewhere, and picking the wrong one costs you minutes on every order.",
-      "Parts per box — One-piece mailer (RETF): 1 die-cut blank — Two-piece box (lid and base): 2 (lid and base, sometimes a tray) — RSC (taped carton): 1 blank plus tape",
-      "Glue or tape to close — One-piece mailer (RETF): None, the front tucks and locks — Two-piece box (lid and base): None, the lid sits over the base — RSC (taped carton): Tape across top and bottom",
-      "Steps at the bench — One-piece mailer (RETF): Fold walls, lock tabs, pack, tuck lid — Two-piece box (lid and base): Fold or pick base, find matching lid, pack, fit lid — RSC (taped carton): Fold tube, tape bottom, pack, void fill, tape top"
+      "A one piece mailer is the default for direct-to-customer orders: one part, no consumables, and it is both the shipping box and the presentation box.",
+      "One blank, no matching. You never hunt for the lid that fits this base, and you keep one SKU per size, not two.",
+      "No glue or tape. Rolled side walls lock into the base, and the tuck flap locks the lid. The box closes the same way every time."
     ],
     "longDescriptionSections": [
       {
@@ -9614,12 +12605,6 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Taped Carton",
         "paragraphs": [
           "Three structures cover most parcels that leave an Australian packing bench. Each one wins somewhere, and picking the wrong one costs you minutes on every order.",
-          "Parts per box — One-piece mailer (RETF): 1 die-cut blank — Two-piece box (lid and base): 2 (lid and base, sometimes a tray) — RSC (taped carton): 1 blank plus tape",
-          "Glue or tape to close — One-piece mailer (RETF): None, the front tucks and locks — Two-piece box (lid and base): None, the lid sits over the base — RSC (taped carton): Tape across top and bottom",
-          "Steps at the bench — One-piece mailer (RETF): Fold walls, lock tabs, pack, tuck lid — Two-piece box (lid and base): Fold or pick base, find matching lid, pack, fit lid — RSC (taped carton): Fold tube, tape bottom, pack, void fill, tape top",
-          "Stored as — One-piece mailer (RETF): Flat blanks — Two-piece box (lid and base): Flat if folding, nested or bulky if rigid — RSC (taped carton): Flat",
-          "Opening — One-piece mailer (RETF): Lid lifts like a gift box — Two-piece box (lid and base): Lid lifts off — RSC (taped carton): Knife or tape pull",
-          "Best for — One-piece mailer (RETF): E-commerce, subscription and gift orders up to a few kilos — Two-piece box (lid and base): Keepsake or retail presentation, deep or fragile items — RSC (taped carton): Heavy, tall or bulk freight",
           "A one piece mailer is the default for direct-to-customer orders: one part, no consumables, and it is both the shipping box and the presentation box.",
           "One blank, no matching. You never hunt for the lid that fits this base, and you keep one SKU per size, not two.",
           "No glue or tape. Rolled side walls lock into the base, and the tuck flap locks the lid. The box closes the same way every time.",
@@ -9627,6 +12612,55 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "From 50 boxes, made in Australia. Production takes 6 to 8 business days after you approve your proof.",
           "Free dieline, digital proof and printed sample. You fold a real sample of your size before you pay for the run. You only pay sample shipping.",
           "The one-piece is one style inside our full range of custom mailer boxes."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "",
+                "One-piece mailer (RETF)",
+                "Two-piece box (lid and base)",
+                "RSC (taped carton)"
+              ],
+              [
+                "Parts per box",
+                "1 die-cut blank",
+                "2 (lid and base, sometimes a tray)",
+                "1 blank plus tape"
+              ],
+              [
+                "Glue or tape to close",
+                "None, the front tucks and locks",
+                "None, the lid sits over the base",
+                "Tape across top and bottom"
+              ],
+              [
+                "Steps at the bench",
+                "Fold walls, lock tabs, pack, tuck lid",
+                "Fold or pick base, find matching lid, pack, fit lid",
+                "Fold tube, tape bottom, pack, void fill, tape top"
+              ],
+              [
+                "Stored as",
+                "Flat blanks",
+                "Flat if folding, nested or bulky if rigid",
+                "Flat"
+              ],
+              [
+                "Opening",
+                "Lid lifts like a gift box",
+                "Lid lifts off",
+                "Knife or tape pull"
+              ],
+              [
+                "Best for",
+                "E-commerce, subscription and gift orders up to a few kilos",
+                "Keepsake or retail presentation, deep or fragile items",
+                "Heavy, tall or bulk freight"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -9695,6 +12729,63 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Most one-piece mailers are E-flute corrugated (about 1.6 mm thick). It folds cleanly, the rolled walls stay neat, and it suits products up to about 1 kg. B-flute (about 3 mm) adds strength for glass, candles and heavier kits, but makes each outside measurement about 3 mm bigger and the folds stiffer. For flat, light items, a paperboard one-piece mailer at 350 to 400 gsm can be thin enough to post as a large letter. Australia Post's large letter limit has been 20 mm thick and 500 g (verify current), so check your depth with us first.",
           "Always give us inside measurements. We size the box from your product and check the outside size against Australia Post cubic weight.",
           "If your product needs holding in place, see our custom mailer boxes with inserts. For print and finish choices, our custom full color mailer boxes page goes into detail, and custom white mailer boxes covers the plain-white board option."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Structure",
+                "Roll end tuck front, one die-cut blank",
+                "Rolled side walls, dust flaps, tuck flap"
+              ],
+              [
+                "Closure",
+                "Tuck flap; optional cherry locks; optional tear strip",
+                "No glue or tape needed"
+              ],
+              [
+                "Board",
+                "E-flute (about 1.6 mm), B-flute (about 3 mm) corrugated; paperboard 350 to 400 gsm for light flat items",
+                "White or kraft surface"
+              ],
+              [
+                "Inserts",
+                "Cardstock or corrugated dividers and die-cut inserts",
+                "Add when the product moves"
+              ],
+              [
+                "Print and finishes",
+                "Full colour CMYK, Pantone matching, inside or outside; lamination, foil, spot UV, embossing",
+                "Covered on our full-colour page"
+              ],
+              [
+                "Delivery format",
+                "Flat-packed blanks in cartons",
+                "Folded at your bench"
+              ],
+              [
+                "Minimum order",
+                "50 boxes",
+                "Unit price drops as quantity rises"
+              ],
+              [
+                "Production",
+                "6 to 8 business days",
+                "Counted from proof approval"
+              ],
+              [
+                "Free services",
+                "Dieline, digital proof, printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -9838,12 +12929,55 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "by Side",
         "paragraphs": [
           "We make paper bags with four handles. The table compares them on the points buyers ask about. Load figures are typical market ratings from public listings and guides we checked in November 2026, not our own test data. The real limit depends on bag size, paper gsm and the reinforcement behind the handle.",
-          "Flat paper handle — How it's attached: Paper tape loop glued inside the top fold, often over a paper patch — Typical load guidance: Light to medium. One US take-out guide rates flat handles at about 1.4 to 1.8 kg (3 to 4 lb) — Cost order (1 = lowest): 1 — Look: Plain, practical, lies flat for stacking — Recyclability: All paper on a kraft bag, so kerbside recyclable when clean",
-          "Twisted paper handle — How it's attached: Twisted paper cord glued to a reinforcement patch inside the top fold — Typical load guidance: Medium to heavy. One Australian printer rates its 110 to 120 gsm twisted cord kraft bags at 8 to 13 kg by size — Cost order (1 = lowest): 2 — Look: Classic shopping bag, slightly more finished than flat — Recyclability: All paper on a kraft bag, kerbside recyclable when clean",
-          "Rope or string handle — How it's attached: Paper rope, cotton string or polypropylene (PP) rope threaded through punched holes and knotted inside, usually behind a card strip in the top turnover — Typical load guidance: Medium to heavy if the holes are reinforced; no Australian kg rating published in the listings we checked — Cost order (1 = lowest): 3 — Look: Boutique and gift look — Recyclability: Paper rope keeps the bag all paper. Cotton or PP rope makes it mixed material, so cut the rope off before recycling",
-          "Ribbon handle — How it's attached: Satin or grosgrain ribbon through punched holes, knotted inside — Typical load guidance: Light. Built for presentation, not hauling; no published kg rating found — Cost order (1 = lowest): 4 — Look: Jewellery, fragrance, luxury gift — Recyclability: Mixed material. Ribbon must come off before the bag goes in the recycling bin",
           "Two patterns stand out. First, both glued handles (flat and twisted) are the cheapest and keep the bag all paper. Second, the strongest-looking handles aren't always the strongest. A ribbon on 180 gsm art paper looks expensive and carries less than a twisted paper handle on 120 gsm kraft.",
           "For the full detail on rope and string, see our paper bags with strings page. Ribbon handles on laminated art paper are covered on our custom luxury paper bags page."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Handle",
+                "How it's attached",
+                "Typical load guidance",
+                "Cost order (1 = lowest)",
+                "Look",
+                "Recyclability"
+              ],
+              [
+                "Flat paper handle",
+                "Paper tape loop glued inside the top fold, often over a paper patch",
+                "Light to medium. One US take-out guide rates flat handles at about 1.4 to 1.8 kg (3 to 4 lb)",
+                "1",
+                "Plain, practical, lies flat for stacking",
+                "All paper on a kraft bag, so kerbside recyclable when clean"
+              ],
+              [
+                "Twisted paper handle",
+                "Twisted paper cord glued to a reinforcement patch inside the top fold",
+                "Medium to heavy. One Australian printer rates its 110 to 120 gsm twisted cord kraft bags at 8 to 13 kg by size",
+                "2",
+                "Classic shopping bag, slightly more finished than flat",
+                "All paper on a kraft bag, kerbside recyclable when clean"
+              ],
+              [
+                "Rope or string handle",
+                "Paper rope, cotton string or polypropylene (PP) rope threaded through punched holes and knotted inside, usually behind a card strip in the top turnover",
+                "Medium to heavy if the holes are reinforced; no Australian kg rating published in the listings we checked",
+                "3",
+                "Boutique and gift look",
+                "Paper rope keeps the bag all paper. Cotton or PP rope makes it mixed material, so cut the rope off before recycling"
+              ],
+              [
+                "Ribbon handle",
+                "Satin or grosgrain ribbon through punched holes, knotted inside",
+                "Light. Built for presentation, not hauling; no published kg rating found",
+                "4",
+                "Jewellery, fragrance, luxury gift",
+                "Mixed material. Ribbon must come off before the bag goes in the recycling bin"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -9884,6 +13018,63 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Specs below are what we offer. Paper weights are typical market gsm, and we confirm the exact gsm for your bag on the quote.",
           "Kraft brown prints darker and duller than white. If your brand colour is pale, choose white kraft and give us the Pantone code. Sizing follows the method on our category page: measure the largest item, then allow clearance on width, gusset and height."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Handle",
+                "Twisted paper, flat paper, rope or string, ribbon",
+                "No die-cut handles"
+              ],
+              [
+                "Paper",
+                "Brown kraft, white kraft, coated art paper (laminated)",
+                "Typical 100 to 120 gsm kraft for glued handles; typical 157 gsm and heavier art paper for rope and ribbon"
+              ],
+              [
+                "Handle attachment",
+                "Glued with reinforcement patch (flat, twisted); punched and knotted (rope, string, ribbon)",
+                "Ask for double patches on heavy loads"
+              ],
+              [
+                "Print",
+                "Digital, offset or flexo; CMYK; Pantone colour matching",
+                "No white ink on brown kraft; use white kraft for white or pale logos"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination, foil, spot UV, embossing",
+                "Skip film lamination for SA and ACT shopping bags"
+              ],
+              [
+                "Size",
+                "Width x gusset x height, made to your product",
+                "Handle height sits above the bag height"
+              ],
+              [
+                "Minimum order",
+                "50 bags",
+                "Same for every handle"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "From proof approval, delivery on top"
+              ],
+              [
+                "Proofing",
+                "Free dieline, free digital proof, free printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -9891,12 +13082,40 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "in Australia",
         "paragraphs": [
           "The handle is the second biggest price lever after quantity. Same-supplier listings make that clear. Our starting prices for custom printed paper bags with handles are $4.50 a bag at 50, $3.20 at 100, $2.10 at 250, $1.50 at 500 and $0.95 at 1,000 or more, inc GST. These are estimates; your exact price comes in a free quote. For comparison, these are public prices from Australian sellers checked in November 2026:",
-          "Plain flat handle kraft bag, no print (Paperpak) — Price per bag: About $0.25 to $0.31 — Basis: Carton of 200 to 250",
-          "Printed flat handle bag, 180 gsm, 1 colour screen print (Fresh Promotions) — Price per bag: $4.65 at 100 down to $1.90 at 1,000 — Basis: Ex GST, plus $75 setup",
-          "Printed ribbon handle bag, 180 gsm, 1 colour (Fresh Promotions) — Price per bag: $5.65 at 100 down to $3.20 at 1,000 — Basis: Ex GST, plus $75 setup",
-          "Printed ribbon handle bag, 180 gsm (Good Things) — Price per bag: $4.80 at 100 down to $3.65 at 5,000+ — Basis: Ex GST, setup per colour",
           "From the same supplier, the ribbon bag ran about $1.00 to $1.30 more per bag than the flat handle bag at the same quantity. The ribbon bag listed is also larger (330 x 254 mm against 133 x 209 mm), so part of that gap is size, not handle. Published minimums in these listings started at 100 bags, and lead times ran 2 to 3 weeks. Our minimum is 50, with 6 to 8 business days of production.",
           "Five things set your price: quantity, handle type, paper and gsm, print colours and coverage, and finishes. Every quote we send shows two or three quantities with GST included."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Bag (public listing)",
+                "Price per bag",
+                "Basis"
+              ],
+              [
+                "Plain flat handle kraft bag, no print (Paperpak)",
+                "About $0.25 to $0.31",
+                "Carton of 200 to 250"
+              ],
+              [
+                "Printed flat handle bag, 180 gsm, 1 colour screen print (Fresh Promotions)",
+                "$4.65 at 100 down to $1.90 at 1,000",
+                "Ex GST, plus $75 setup"
+              ],
+              [
+                "Printed ribbon handle bag, 180 gsm, 1 colour (Fresh Promotions)",
+                "$5.65 at 100 down to $3.20 at 1,000",
+                "Ex GST, plus $75 setup"
+              ],
+              [
+                "Printed ribbon handle bag, 180 gsm (Good Things)",
+                "$4.80 at 100 down to $3.65 at 5,000+",
+                "Ex GST, setup per colour"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -10053,10 +13272,42 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Paper Rope",
         "paragraphs": [
           "Customers touch the cord, not the paper. We make bags with rope and string handles. The three cord types below are what the market typically uses, from supplier listings and trade guides we checked in November 2026, and we confirm the cord for your bag on the quote.",
-          "Cotton rope or cord — How it feels: Soft, braided or three-ply twisted; one Australian listing uses 10 mm cotton rope on a 500 mm handle — Typical use in the market: Boutiques, homewares, corporate gifts, shoulder-carry bags — Recycling: Cotton is plant fibre, but cut it off before putting the bag in the paper bin — Trade-off: Feels the most generous in the hand; dyed cord can vary slightly between batches (typical)",
-          "Polypropylene (PP) rope — How it feels: Smooth, slightly shiny, holds its shape; one Australian full-colour bag uses white woven PP rope on 157 gsm gloss art paper — Typical use in the market: High-volume promo and event bags, laminated retail bags — Recycling: PP is plastic and has to be removed before recycling — Trade-off: Strong and consistent in colour, but it adds plastic to a paper bag",
-          "Paper rope (twisted paper string) — How it feels: Firm, matte, slightly papery — Typical use in the market: Kraft bags where the whole bag should go in the paper bin — Recycling: Goes into paper recycling with the bag in most cases — Trade-off: Least soft to hold, and it weakens if it gets wet",
           "Our rule of thumb: wholly paper bag, choose paper rope. A gift bag customers will reuse, choose cotton. Laminated anyway and you want a repeatable cord colour across thousands of bags, PP rope makes sense. Ribbon handles are a separate style; see our custom luxury paper bags for satin and grosgrain options with foil finishes."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Cord type",
+                "How it feels",
+                "Typical use in the market",
+                "Recycling",
+                "Trade-off"
+              ],
+              [
+                "Cotton rope or cord",
+                "Soft, braided or three-ply twisted; one Australian listing uses 10 mm cotton rope on a 500 mm handle",
+                "Boutiques, homewares, corporate gifts, shoulder-carry bags",
+                "Cotton is plant fibre, but cut it off before putting the bag in the paper bin",
+                "Feels the most generous in the hand; dyed cord can vary slightly between batches (typical)"
+              ],
+              [
+                "Polypropylene (PP) rope",
+                "Smooth, slightly shiny, holds its shape; one Australian full-colour bag uses white woven PP rope on 157 gsm gloss art paper",
+                "High-volume promo and event bags, laminated retail bags",
+                "PP is plastic and has to be removed before recycling",
+                "Strong and consistent in colour, but it adds plastic to a paper bag"
+              ],
+              [
+                "Paper rope (twisted paper string)",
+                "Firm, matte, slightly papery",
+                "Kraft bags where the whole bag should go in the paper bin",
+                "Goes into paper recycling with the bag in most cases",
+                "Least soft to hold, and it weakens if it gets wet"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -10253,12 +13504,45 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "and Greaseproof",
         "paragraphs": [
           "Here's the comparison we walk cafe owners through before they order. Heat figures are typical market guidance, not an ACB rating.",
-          "Parchment (baking paper) — Coating: Silicone, one or both sides — Oven-safe?: Yes, typically to about 220°C — Typical use: Lining trays and cake tins, baking, en papillote, display liners",
-          "Butter paper — Coating: Often none, sometimes wax — Oven-safe?: Only if the supplier rates it; wax versions no — Typical use: Wrapping burgers, sandwiches and pastries after cooking",
-          "Greaseproof paper — Coating: None (dense, grease-resistant fibre) — Oven-safe?: Can line tins if greased, but food sticks — Typical use: Wrapping, interleaving, basket liners",
-          "Wax paper — Coating: Wax — Oven-safe?: No, the wax melts — Typical use: Cold wraps, sandwiches",
           "Australian baking writer Anneka Manning's BakeClub puts the limit for silicone baking paper at 220°C (200°C fan-forced), and notes that greaseproof paper needs greasing on both sides to stop bakes sticking. So if heat or release matters, choose parchment.",
           "If your paper never goes near an oven, you probably want one of our sibling products instead. Custom butter paper covers wraps for cooked food, and printed food paper liners cover baskets and takeaway trays."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Paper",
+                "Coating",
+                "Oven-safe?",
+                "Typical use"
+              ],
+              [
+                "Parchment (baking paper)",
+                "Silicone, one or both sides",
+                "Yes, typically to about 220°C",
+                "Lining trays and cake tins, baking, en papillote, display liners"
+              ],
+              [
+                "Butter paper",
+                "Often none, sometimes wax",
+                "Only if the supplier rates it; wax versions no",
+                "Wrapping burgers, sandwiches and pastries after cooking"
+              ],
+              [
+                "Greaseproof paper",
+                "None (dense, grease-resistant fibre)",
+                "Can line tins if greased, but food sticks",
+                "Wrapping, interleaving, basket liners"
+              ],
+              [
+                "Wax paper",
+                "Wax",
+                "No, the wax melts",
+                "Cold wraps, sandwiches"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -10318,6 +13602,57 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "On food contact rules, Food Standards Code Standard 3.2.2 (FSANZ) requires packaging that won't contaminate food. Since 1 July 2025, Australia has banned PFOS, PFOA and PFHxS under IChEMS. Verify the current rules before relying on either."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Typical market spec (ACB spec to confirm in your quote)"
+              ],
+              [
+                "Paper",
+                "Silicone-coated parchment, about 30 to 60 gsm (40 to 45 gsm common for tray sheets)"
+              ],
+              [
+                "Colour",
+                "Bleached white or unbleached natural brown"
+              ],
+              [
+                "Coating",
+                "Silicone on one or both sides"
+              ],
+              [
+                "Formats",
+                "Pre-cut sheets, rolls, die-cut rounds and shapes"
+              ],
+              [
+                "Print",
+                "Digital, offset or flexo; CMYK; Pantone matching; 1 or 2 spot colours common"
+              ],
+              [
+                "Food contact",
+                "Food-grade, grease-resistant, no added PFAS (ACB)"
+              ],
+              [
+                "Heat",
+                "Typically about 220 to 230°C for silicone baking paper; ACB rating to confirm"
+              ],
+              [
+                "Minimum order",
+                "50 units (ACB)"
+              ],
+              [
+                "Production",
+                "6 to 8 business days after proof approval (ACB)"
+              ],
+              [
+                "Proofing",
+                "Free dieline, digital proof and printed sample; you pay sample shipping (ACB)"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -10476,15 +13811,59 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "a Dozen",
         "paragraphs": [
           "There's no standard croissant, so measure three things: tip to tip, front to back, and the height at the tallest point. Add 5 to 10 mm on each side and 15 to 20 mm above the peak, because laminated layers can't take pressure from a lid. The table uses one example croissant (160 mm tip to tip, 90 mm deep, 55 mm tall). Treat the sizes as starting points.",
-          "Single croissant — Starting inside size (L x W x H): 175 x 105 x 75 mm — Notes: Close to the 180 x 110 x 80 mm stock \"7 inch long\" patisserie box",
-          "Single danish or pain au chocolat — Starting inside size (L x W x H): 130 x 110 x 65 mm — Notes: Square danish around 100 mm",
-          "2 croissants, side by side — Starting inside size (L x W x H): 175 x 200 x 75 mm — Notes: Tips facing the same way",
-          "4 mixed pastries (2 x 2) — Starting inside size (L x W x H): 230 x 230 x 75 mm — Notes: Same footprint as a 9 inch square stock box",
-          "6 mixed pastries (3 x 2) — Starting inside size (L x W x H): 320 x 220 x 75 mm — Notes: The usual office takeaway",
-          "12 mixed pastries (4 x 3) — Starting inside size (L x W x H): 420 x 320 x 80 mm — Notes: E-flute corrugated base recommended",
-          "Single meat pie — Starting inside size (L x W x H): 120 x 120 x 60 mm — Notes: For a 110 mm foil case",
-          "Single sausage roll — Starting inside size (L x W x H): 155 x 70 x 55 mm — Notes: For a 140 mm roll",
           "Many of Detpak's stock patisserie boxes are 75 to 80 mm tall. That suits a croissant but leaves about 20 mm of air over a flat danish, and over a few thousand boxes a lower box saves real board."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Format",
+                "Starting inside size (L x W x H)",
+                "Notes"
+              ],
+              [
+                "Single croissant",
+                "175 x 105 x 75 mm",
+                "Close to the 180 x 110 x 80 mm stock \"7 inch long\" patisserie box"
+              ],
+              [
+                "Single danish or pain au chocolat",
+                "130 x 110 x 65 mm",
+                "Square danish around 100 mm"
+              ],
+              [
+                "2 croissants, side by side",
+                "175 x 200 x 75 mm",
+                "Tips facing the same way"
+              ],
+              [
+                "4 mixed pastries (2 x 2)",
+                "230 x 230 x 75 mm",
+                "Same footprint as a 9 inch square stock box"
+              ],
+              [
+                "6 mixed pastries (3 x 2)",
+                "320 x 220 x 75 mm",
+                "The usual office takeaway"
+              ],
+              [
+                "12 mixed pastries (4 x 3)",
+                "420 x 320 x 80 mm",
+                "E-flute corrugated base recommended"
+              ],
+              [
+                "Single meat pie",
+                "120 x 120 x 60 mm",
+                "For a 110 mm foil case"
+              ],
+              [
+                "Single sausage roll",
+                "155 x 70 x 55 mm",
+                "For a 140 mm roll"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -10548,6 +13927,68 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "One finish is usually enough on a box binned after breakfast."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Board",
+                "White SBS paperboard; brown, white or black kraft paperboard; E-flute corrugated (about 1.6 mm)",
+                "300 to 350 gsm for most pastry boxes; E-flute for 12-piece and pie packs"
+              ],
+              [
+                "Grease barrier",
+                "Grease-resistant food-grade board",
+                "No added PFAS"
+              ],
+              [
+                "Styles",
+                "Clamshell, tuck-top (tuck end), tray and lid, window lid, sleeve",
+                "Vent holes on request for hot items"
+              ],
+              [
+                "Inserts",
+                "Cardstock dividers",
+                "For mixed assortments"
+              ],
+              [
+                "Print",
+                "Digital, offset or flexo; full colour CMYK; Pantone matching",
+                "Inside print adds cost on short runs"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil; spot UV; embossing",
+                "Lamination makes recycling harder"
+              ],
+              [
+                "Minimum order",
+                "50 boxes per design",
+                "Unit price drops as quantity rises"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "After proof approval, delivery on top"
+              ],
+              [
+                "Proofing",
+                "Free dieline, digital proof, printed sample",
+                "You pay sample shipping"
+              ],
+              [
+                "Delivery",
+                "Flat-packed, Australia-wide",
+                "Made in Australia"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -10973,10 +14414,6 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "in Australia",
         "paragraphs": [
           "Our starting prices for custom pillar candle boxes are $2.90 a box at 50, $1.55 at 100, $1.20 at 250, $0.85 at 500 and $0.55 at 1,000 or more, inc GST. These are estimates for a standard size with basic print, and your exact price comes in a free quote. For comparison, we checked public listings on 17 November 2026.",
-          "noissue, custom candle boxes — What it is: Printed paperboard carton, kraft or white — Quantity: 50 / 100 / 1,000 — Listed price: $2.40 / $2.05 / $1.42 each (currency shown as \"$\", not labelled)",
-          "Vivopak, kraft paper cylinders — What it is: Unprinted stock tube, 65 to 120 mm diameter — Quantity: Packs of 100, minimum 300 — Listed price: $166.43 to $274.89 inc GST per 100 (about $1.66 to $2.75 each); custom print from 1,000 to 3,000 units, 6 to 8 weeks",
-          "The Cosmetic Boxes (UK), pillar candle boxes — What it is: Printed carton — Quantity: Minimum 100 — Listed price: Listed from £0.30 (unit basis not stated)",
-          "PakFactory and Packmojo, candle and cardboard tubes — What it is: Printed chipboard tube — Quantity: From 500 and 1,000 — Listed price: Quote only",
           "What moves the price of a pillar box:",
           "Format. A made-up tube costs more than a flat tuck carton of the same size.",
           "Board. 400 gsm or E-flute costs more than 300 gsm.",
@@ -10984,6 +14421,43 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Inserts and windows. Each is an extra part or step.",
           "Finishes. Foil, soft-touch and spot UV each add a pass.",
           "Every quote includes GST and can show two or three quantities, so you see where the unit price drops."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Source (checked 17 Nov 2026)",
+                "What it is",
+                "Quantity",
+                "Listed price"
+              ],
+              [
+                "noissue, custom candle boxes",
+                "Printed paperboard carton, kraft or white",
+                "50 / 100 / 1,000",
+                "$2.40 / $2.05 / $1.42 each (currency shown as \"$\", not labelled)"
+              ],
+              [
+                "Vivopak, kraft paper cylinders",
+                "Unprinted stock tube, 65 to 120 mm diameter",
+                "Packs of 100, minimum 300",
+                "$166.43 to $274.89 inc GST per 100 (about $1.66 to $2.75 each); custom print from 1,000 to 3,000 units, 6 to 8 weeks"
+              ],
+              [
+                "The Cosmetic Boxes (UK), pillar candle boxes",
+                "Printed carton",
+                "Minimum 100",
+                "Listed from £0.30 (unit basis not stated)"
+              ],
+              [
+                "PakFactory and Packmojo, candle and cardboard tubes",
+                "Printed chipboard tube",
+                "From 500 and 1,000",
+                "Quote only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -11138,14 +14612,57 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "15 Inch",
         "paragraphs": [
           "Pizza sizes are sold in inches, but boxes are made in millimetres. The chart shows typical inside sizes for round pizzas. It's based on Australian stock ranges we checked in November 2026: PackQueen lists 230 to 380 mm square at 40 mm high, Huhtamaki 228.6 to 381 mm at 41.9 mm high.",
-          "9 inch (small) — Diameter: 229 mm — Typical inside size (L x W): 230 to 240 mm square — Inside height: 40 mm",
-          "11 inch (medium) — Diameter: 279 mm — Typical inside size (L x W): 284 to 290 mm square — Inside height: 40 mm",
-          "12 inch — Diameter: 305 mm — Typical inside size (L x W): 305 to 315 mm square — Inside height: 40 mm",
-          "13 inch (large) — Diameter: 330 mm — Typical inside size (L x W): 328 to 340 mm square — Inside height: 40 to 45 mm",
-          "15 inch (family) — Diameter: 381 mm — Typical inside size (L x W): 380 to 390 mm square — Inside height: 45 mm",
-          "Deep pan or Detroit — Diameter: Measure it — Typical inside size (L x W): Sized to the tin — Inside height: Start at 50 to 60 mm",
           "Stock boxes run close to the nominal size, which fails when your \"large\" spreads to 340 mm on a busy night. Measure five pizzas off the line, take the widest, then add 5 to 10 mm. For deep pan, add the height of your tallest topping plus 10 mm, so cheese doesn't stick to the lid. A plastic lid stand does the same job, but it's one more thing to bin.",
           "We also make rectangular boxes for Roman and Detroit styles, half pizza and pizza slice boxes for counter sales, and mini pizza boxes for 6 to 8 inch personal pizzas. All are custom sizes at the same 50-box minimum."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Pizza",
+                "Diameter",
+                "Typical inside size (L x W)",
+                "Inside height"
+              ],
+              [
+                "9 inch (small)",
+                "229 mm",
+                "230 to 240 mm square",
+                "40 mm"
+              ],
+              [
+                "11 inch (medium)",
+                "279 mm",
+                "284 to 290 mm square",
+                "40 mm"
+              ],
+              [
+                "12 inch",
+                "305 mm",
+                "305 to 315 mm square",
+                "40 mm"
+              ],
+              [
+                "13 inch (large)",
+                "330 mm",
+                "328 to 340 mm square",
+                "40 to 45 mm"
+              ],
+              [
+                "15 inch (family)",
+                "381 mm",
+                "380 to 390 mm square",
+                "45 mm"
+              ],
+              [
+                "Deep pan or Detroit",
+                "Measure it",
+                "Sized to the tin",
+                "Start at 50 to 60 mm"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -11385,12 +14902,50 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "and Grams",
         "paragraphs": [
           "Popcorn is sold by volume but costed by weight, which is where most portioning goes wrong. One Australian supplier puts a full 3 to 4 litre cinema large at 80 to 150 g. That works out at roughly 25 to 40 g of popped corn per litre, so we use about 30 g per litre as a planning figure. One overseas seller lists its three sizes as 22 g, 45 g and 90 g, which fits the same range.",
-          "Mini or favour — Typical box volume: 0.5 litre — Popped corn (approx.): 15 g — Good for: Wedding favours, kids' parties, sampling",
-          "Single small — Typical box volume: 1 litre — Popped corn (approx.): 30 g — Good for: School fetes, corporate stands, kids' cinema serve",
-          "Regular — Typical box volume: 1.7 to 2 litres — Popped corn (approx.): 50 to 60 g — Good for: Standard cinema or event serve",
-          "Large — Typical box volume: 3 to 4 litres — Popped corn (approx.): 90 to 120 g — Good for: Cinema large, long sessions",
-          "Share tub — Typical box volume: 4 to 5 litres — Popped corn (approx.): 120 to 150 g — Good for: Couples, families, combo deals",
           "These are typical volumes, not fixed sizes. Tell us how many grams you scoop per serve, or send a photo of your current box beside a ruler, and we'll size the box to it. Too big makes a full serve look mean; too small spills on the walk to the seat."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Serve",
+                "Typical box volume",
+                "Popped corn (approx.)",
+                "Good for"
+              ],
+              [
+                "Mini or favour",
+                "0.5 litre",
+                "15 g",
+                "Wedding favours, kids' parties, sampling"
+              ],
+              [
+                "Single small",
+                "1 litre",
+                "30 g",
+                "School fetes, corporate stands, kids' cinema serve"
+              ],
+              [
+                "Regular",
+                "1.7 to 2 litres",
+                "50 to 60 g",
+                "Standard cinema or event serve"
+              ],
+              [
+                "Large",
+                "3 to 4 litres",
+                "90 to 120 g",
+                "Cinema large, long sessions"
+              ],
+              [
+                "Share tub",
+                "4 to 5 litres",
+                "120 to 150 g",
+                "Couples, families, combo deals"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -11436,6 +14991,73 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "Heavy share tubs or boxes shipped pre-filled may suit E-flute corrugated instead of paperboard."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Styles",
+                "Open-top tapered box, tuck-top box, share tray, paperboard tub",
+                "Auto-lock bottom on tapered boxes and tubs"
+              ],
+              [
+                "Board",
+                "Food-grade SBS paperboard; brown, white or black kraft paperboard",
+                "300 to 350 gsm for most popcorn boxes"
+              ],
+              [
+                "Grease barrier",
+                "Grease-resistant board",
+                "No added PFAS"
+              ],
+              [
+                "Sizes",
+                "About 0.5 to 5 litres",
+                "Sized to your grams per serve"
+              ],
+              [
+                "Print",
+                "CMYK, Pantone matching; digital, offset or flexo",
+                "Outside print; food-contact face left plain"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil; spot UV; embossing",
+                "Unlaminated is simplest to recycle"
+              ],
+              [
+                "Window",
+                "Clear window on closed retail cartons",
+                "For gourmet popcorn on a shelf"
+              ],
+              [
+                "Delivery format",
+                "Flat-packed",
+                "Australia-wide delivery"
+              ],
+              [
+                "Minimum order",
+                "50 boxes",
+                "Lower unit price as quantity rises"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "From proof approval, delivery on top"
+              ],
+              [
+                "Proofing",
+                "Free dieline, digital proof and printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -11596,13 +15218,51 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "and Documents",
         "paragraphs": [
           "Start from the paper, not from a stock box. ISO paper sizes are fixed: A4 is 297 x 210 mm and A5 is 210 x 148 mm. Add about 3 mm clearance on each side so the sheet goes in and comes out without catching, then set the depth from everything that sits in the tray.",
-          "A4 certificate, single sheet or card folder — Paper or item size: 297 x 210 mm — Typical tray inside size (L x W): about 303 x 216 mm — Typical depth: 10 to 15 mm",
-          "A4 certificate plus medal or pin — Paper or item size: 297 x 210 mm + 50 mm medal — Typical tray inside size (L x W): about 303 x 216 mm — Typical depth: 15 to 25 mm",
-          "A4 pitch kit (brochure, USB, small sample) — Paper or item size: 297 x 210 mm + items — Typical tray inside size (L x W): about 303 x 216 mm — Typical depth: 25 to 40 mm",
-          "A5 certificate, voucher or welcome letter — Paper or item size: 210 x 148 mm — Typical tray inside size (L x W): about 216 x 154 mm — Typical depth: 10 to 20 mm",
-          "DL invitation or gift card — Paper or item size: 220 x 110 mm — Typical tray inside size (L x W): about 226 x 116 mm — Typical depth: 10 to 15 mm",
           "These are starting points. Production confirms the final dieline once we have your contents.",
           "A worked example. You're presenting an A4 certificate and a 50 mm x 3 mm medal (a common size from Australian award suppliers). The tray inside is about 303 x 216 x 20 mm. On 2 mm greyboard, the tray outside is about 307 x 220 mm. With roughly 3 mm cover overhang, the closed box comes out near 315 x 230 x 26 mm. That's about 18 mm wider than the certificate, which matters if boxes must fit a satchel or a shelf. For comparison, one UK stock A4 document box (checked 17 November 2026) lists 305 x 230 x 25 mm inside: fine for loose sheets, with no room for a medal cut-out."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "What you're presenting",
+                "Paper or item size",
+                "Typical tray inside size (L x W)",
+                "Typical depth"
+              ],
+              [
+                "A4 certificate, single sheet or card folder",
+                "297 x 210 mm",
+                "about 303 x 216 mm",
+                "10 to 15 mm"
+              ],
+              [
+                "A4 certificate plus medal or pin",
+                "297 x 210 mm + 50 mm medal",
+                "about 303 x 216 mm",
+                "15 to 25 mm"
+              ],
+              [
+                "A4 pitch kit (brochure, USB, small sample)",
+                "297 x 210 mm + items",
+                "about 303 x 216 mm",
+                "25 to 40 mm"
+              ],
+              [
+                "A5 certificate, voucher or welcome letter",
+                "210 x 148 mm",
+                "about 216 x 154 mm",
+                "10 to 20 mm"
+              ],
+              [
+                "DL invitation or gift card",
+                "220 x 110 mm",
+                "about 226 x 116 mm",
+                "10 to 15 mm"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -11654,11 +15314,39 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Most presentation box problems are timing problems. Award suppliers we checked quoted about 4 weeks, or 20 working days, for production alone. Our production is 6 to 8 business days after proof approval, but the steps before and after still need room.",
           "Here's a worked plan for an example awards night on Thursday 17 December 2026. It uses the top of our production range and allows three business days for delivery (we'll confirm the time for your postcode).",
-          "Brief us: contents, quantity, event date — Do it by: Thu 19 Nov — Why: Allows time for a printed sample and one round of changes",
-          "Approve proof, names list frozen — Do it by: Thu 26 Nov — Why: Production of up to 10 business days starts here",
-          "Boxes dispatched — Do it by: Thu 10 Dec — Why: End of production window",
-          "Boxes in your hands — Do it by: Tue 15 Dec — Why: Two days to pack certificates and medals before the event",
           "Skipping the printed sample saves a few days but loses the insert test. For pitch kits, count back from the meeting date and add packing time. If boxes are going out by courier, put each one inside an outer carton such as our custom mailer shipping boxes, so the label and the scuffs land on the carton."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Step",
+                "Do it by",
+                "Why"
+              ],
+              [
+                "Brief us: contents, quantity, event date",
+                "Thu 19 Nov",
+                "Allows time for a printed sample and one round of changes"
+              ],
+              [
+                "Approve proof, names list frozen",
+                "Thu 26 Nov",
+                "Production of up to 10 business days starts here"
+              ],
+              [
+                "Boxes dispatched",
+                "Thu 10 Dec",
+                "End of production window"
+              ],
+              [
+                "Boxes in your hands",
+                "Tue 15 Dec",
+                "Two days to pack certificates and medals before the event"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -11791,11 +15479,44 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Fits Each",
         "paragraphs": [
           "Bags are measured width x gusset x height, in that order, with height measured without the handle. The sizes below are typical starting points, based on stock ranges from Australian suppliers we checked in November 2026. We make every size to your measurements.",
-          "Small — Typical size (W x G x H): 220 x 100 x 280 mm — What usually goes in it: Jewellery boxes, cosmetics, cards, a single candle, phone accessories, pharmacy items — Planning note: Your highest-use size in most gift and beauty stores",
-          "Medium — Typical size (W x G x H): 320 x 120 x 340 mm — What usually goes in it: Folded tops, books, two or three boxed items, kids' shoes — Planning note: Covers the \"bought a couple of things\" sale",
-          "Large — Typical size (W x G x H): 420 x 130 x 380 mm — What usually goes in it: Knitwear, adult shoeboxes, homewares, bundled purchases — Planning note: Lowest volume, often the first size to run out at Christmas",
-          "Garment (wide) — Typical size (W x G x H): 450 x 120 x 350 mm — What usually goes in it: Folded garments laid flat so they don't crease — Planning note: Wider than tall; one stock range lists a 450 x 120 x 350 mm boutique bag",
           "Twisted cord bags sit in a narrow load band. One printer lists its six twisted cord kraft sizes at 8 to 13 kg each, from a 225 mm wide bag up to a 420 mm one. A rated maximum is a test figure, so plan everyday loads well below it, especially for bottles, books and ceramics with hard corners. For heavy goods, see paper bags with handles matched to the load."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Size",
+                "Typical size (W x G x H)",
+                "What usually goes in it",
+                "Planning note"
+              ],
+              [
+                "Small",
+                "220 x 100 x 280 mm",
+                "Jewellery boxes, cosmetics, cards, a single candle, phone accessories, pharmacy items",
+                "Your highest-use size in most gift and beauty stores"
+              ],
+              [
+                "Medium",
+                "320 x 120 x 340 mm",
+                "Folded tops, books, two or three boxed items, kids' shoes",
+                "Covers the \"bought a couple of things\" sale"
+              ],
+              [
+                "Large",
+                "420 x 130 x 380 mm",
+                "Knitwear, adult shoeboxes, homewares, bundled purchases",
+                "Lowest volume, often the first size to run out at Christmas"
+              ],
+              [
+                "Garment (wide)",
+                "450 x 120 x 350 mm",
+                "Folded garments laid flat so they don't crease",
+                "Wider than tall; one stock range lists a 450 x 120 x 350 mm boutique bag"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -11992,9 +15713,9 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
     ],
     "descriptionTabParagraphs": [
       "Two cartons can look the same flat-packed and still behave differently. The only change between these styles is which panel each tuck hinges from, and it shows up in your shelf look, your artwork and your board bill.",
-      "Where the tucks close — Reverse tuck end (RTE): Top and bottom tucks fold toward opposite panels, one to the front, one to the back — Straight tuck end (STE): Top and bottom tucks fold toward the same panel",
-      "What the front panel shows — Reverse tuck end (RTE): A clean fold at one end, the cut edge of a tuck at the other — Straight tuck end (STE): Matching edges top and bottom",
-      "Artwork on top and bottom panels — Reverse tuck end (RTE): Runs in opposite directions on the flat dieline — Straight tuck end (STE): Runs the same way"
+      "Our rule of thumb: if price per carton and packing speed lead the brief, pick RTE. If the box is a display piece and both ends of the front must look identical, our custom tuck boxes are the straight tuck version.",
+      "RTE boxes are one style inside our range of custom folding cartons. Here's what comes with every RTE order.",
+      "50-unit minimum. One large North American supplier we checked starts its RTE quantities at 1,000. Start with 50, check the carton on your shelf, then scale."
     ],
     "longDescriptionSections": [
       {
@@ -12002,12 +15723,6 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "by Side",
         "paragraphs": [
           "Two cartons can look the same flat-packed and still behave differently. The only change between these styles is which panel each tuck hinges from, and it shows up in your shelf look, your artwork and your board bill.",
-          "Where the tucks close — Reverse tuck end (RTE): Top and bottom tucks fold toward opposite panels, one to the front, one to the back — Straight tuck end (STE): Top and bottom tucks fold toward the same panel",
-          "What the front panel shows — Reverse tuck end (RTE): A clean fold at one end, the cut edge of a tuck at the other — Straight tuck end (STE): Matching edges top and bottom",
-          "Artwork on top and bottom panels — Reverse tuck end (RTE): Runs in opposite directions on the flat dieline — Straight tuck end (STE): Runs the same way",
-          "Fit on the press sheet — Reverse tuck end (RTE): Blanks interlock, so more fit per sheet — Straight tuck end (STE): Tucks line up in one column and leave gaps",
-          "Cost per carton — Reverse tuck end (RTE): Usually the lower of the two at volume — Straight tuck end (STE): Slightly more board per carton",
-          "Best for — Reverse tuck end (RTE): Everyday retail cartons, cosmetics, supplements, small electronics — Straight tuck end (STE): Light items where a symmetrical front panel matters most",
           "Our rule of thumb: if price per carton and packing speed lead the brief, pick RTE. If the box is a display piece and both ends of the front must look identical, our custom tuck boxes are the straight tuck version.",
           "RTE boxes are one style inside our range of custom folding cartons. Here's what comes with every RTE order.",
           "50-unit minimum. One large North American supplier we checked starts its RTE quantities at 1,000. Start with 50, check the carton on your shelf, then scale.",
@@ -12015,6 +15730,48 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Free dieline built around your product. We draw it to your inside dimensions and mark which way each tuck opens, so your artwork lands upright.",
           "Free digital proof and free printed sample. You only pay sample shipping. Hold the folded carton before the run.",
           "Quote within 2 working hours. Send size, product weight and quantity."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "",
+                "Reverse tuck end (RTE)",
+                "Straight tuck end (STE)"
+              ],
+              [
+                "Where the tucks close",
+                "Top and bottom tucks fold toward opposite panels, one to the front, one to the back",
+                "Top and bottom tucks fold toward the same panel"
+              ],
+              [
+                "What the front panel shows",
+                "A clean fold at one end, the cut edge of a tuck at the other",
+                "Matching edges top and bottom"
+              ],
+              [
+                "Artwork on top and bottom panels",
+                "Runs in opposite directions on the flat dieline",
+                "Runs the same way"
+              ],
+              [
+                "Fit on the press sheet",
+                "Blanks interlock, so more fit per sheet",
+                "Tucks line up in one column and leave gaps"
+              ],
+              [
+                "Cost per carton",
+                "Usually the lower of the two at volume",
+                "Slightly more board per carton"
+              ],
+              [
+                "Best for",
+                "Everyday retail cartons, cosmetics, supplements, small electronics",
+                "Light items where a symmetrical front panel matters most"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -12105,6 +15862,63 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "US suppliers quote board caliper in points (pt). As a rough guide, 18 pt is about 300 gsm and 24 pt about 400 gsm, which is how CCL lists its RTE board."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Board",
+                "White SBS (solid bleached sulphate) paperboard; brown, white or black kraft paperboard",
+                "300 to 350 gsm for most RTE boxes; 250 gsm for very small items"
+              ],
+              [
+                "Closure",
+                "Reverse tuck, friction fit or slit lock tuck",
+                "Slit lock on the bottom tuck for heavier contents"
+              ],
+              [
+                "Print",
+                "Digital printing, offset or flexo; CMYK; Pantone (PMS) matching",
+                "Inside print available, adds cost on short runs"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil stamping; spot UV; embossing",
+                "One finish used well usually beats three"
+              ],
+              [
+                "Add-ons",
+                "Window patch, thumb notch, hang tab, cardstock inserts",
+                "Confirm on quote"
+              ],
+              [
+                "Format",
+                "Glued at the side seam, delivered flat",
+                "Folds by hand in seconds; also suits automated packing lines"
+              ],
+              [
+                "Minimum order",
+                "50 units",
+                "Unit price drops as quantity rises"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "From proof approval, delivery on top"
+              ],
+              [
+                "Proofing",
+                "Free dieline, digital proof with 3D mockup view, printed sample",
+                "You pay sample shipping only"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -12245,12 +16059,50 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "by Sandwich",
         "paragraphs": [
           "The table below gives typical inside sizes. The wedge figures line up with Australian stock wedge listings we checked in November 2026 (around 121 to 123 mm faces, 65 to 75 mm deep for a medium or deep wedge). The rest are starting points we adjust to your bread.",
-          "Diagonal-cut, standard fill — Box format: Sandwich wedge, medium — Typical inside size: 123 x 123 mm face, 65 to 72 mm deep — Why this format: Two halves stand back to back with the cut face to the window",
-          "Diagonal-cut, deep fill or club — Box format: Sandwich wedge, deep — Typical inside size: 123 x 123 mm face, 80 to 95 mm deep — Why this format: Extra depth stops the halves being squeezed",
-          "Square or rectangle cut, toasties — Box format: Flat box (clamshell or tuck lid) — Typical inside size: About 150 x 150 x 50 mm — Why this format: Lies flat, so a toasted or filled top isn't crushed",
-          "Wraps cut on the bias — Box format: Deep wedge or flat box — Typical inside size: Sized to wrap diameter — Why this format: Upright shows the filling; flat suits a long wrap",
-          "Rolls, subs, half baguettes — Box format: Baguette box — Typical inside size: About 300 x 90 x 80 mm — Why this format: Long, narrow, closed ends so the roll can't roll out",
           "Toasted sandwiches are the exception to the cold rules on this page. If they leave the press hot, a flat box with an unsealed lid lets steam out. A sealed window wedge will fog and soften the bread within minutes."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Sandwich",
+                "Box format",
+                "Typical inside size",
+                "Why this format"
+              ],
+              [
+                "Diagonal-cut, standard fill",
+                "Sandwich wedge, medium",
+                "123 x 123 mm face, 65 to 72 mm deep",
+                "Two halves stand back to back with the cut face to the window"
+              ],
+              [
+                "Diagonal-cut, deep fill or club",
+                "Sandwich wedge, deep",
+                "123 x 123 mm face, 80 to 95 mm deep",
+                "Extra depth stops the halves being squeezed"
+              ],
+              [
+                "Square or rectangle cut, toasties",
+                "Flat box (clamshell or tuck lid)",
+                "About 150 x 150 x 50 mm",
+                "Lies flat, so a toasted or filled top isn't crushed"
+              ],
+              [
+                "Wraps cut on the bias",
+                "Deep wedge or flat box",
+                "Sized to wrap diameter",
+                "Upright shows the filling; flat suits a long wrap"
+              ],
+              [
+                "Rolls, subs, half baguettes",
+                "Baguette box",
+                "About 300 x 90 x 80 mm",
+                "Long, narrow, closed ends so the roll can't roll out"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -12307,6 +16159,68 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "Kraft hides small marks and suits a natural, deli look, but colours print darker on brown and white ink usually isn't possible. White SBS gives the cleanest colour for a brand with bright or pale colours."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Formats",
+                "Sandwich wedge, flat box (clamshell or tuck lid), baguette box",
+                "Sized to your bread and fill height"
+              ],
+              [
+                "Board",
+                "Food-grade SBS (solid bleached sulphate) paperboard; brown, white or black kraft paperboard",
+                "300 to 350 gsm for most sandwich boxes; stock wedges on the market are often around 280 gsm"
+              ],
+              [
+                "Food safety",
+                "Grease-resistant, no added PFAS",
+                "Leave the food-contact face unprinted"
+              ],
+              [
+                "Window",
+                "Clear film window, shape and position to suit",
+                "Affects recyclability; see above"
+              ],
+              [
+                "Label panel",
+                "Unprinted area sized to your label",
+                "Planned on the dieline"
+              ],
+              [
+                "Print",
+                "Digital, offset or flexo; CMYK and Pantone matching",
+                "Outside print is standard"
+              ],
+              [
+                "Finishes",
+                "Matte or gloss lamination, foil, spot UV, embossing",
+                "Lamination makes recycling harder; most sandwich boxes don't need it"
+              ],
+              [
+                "Supply",
+                "Flat-packed",
+                "Fold at the start of the shift"
+              ],
+              [
+                "Minimum order",
+                "50 boxes",
+                "Price per box drops as quantity rises"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days after proof approval",
+                "Delivery time on top, Australia-wide"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -12442,9 +16356,29 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Tray depth. Take the tallest point of the product and add 5 to 10 mm. Add the thickness of any tissue, liner sheet or insert too.",
           "Corner posts and lid overhang. The glued corners form angled posts that take a small triangle out of each inside corner. Round or soft products don't notice. Square-cornered items, like a cake board or a folded shirt, need that space allowed for. Then set the lid's front flap, usually 15 to 25 mm, which locks over the front wall.",
           "Two worked examples (hypothetical, for illustration):",
-          "Six pastries, each 100 x 80 x 50 mm — Layout and clearance: 3 x 2 rows, 8 mm clearance per item — Tray inside size (L x W x D): About 324 x 176 x 60 mm",
-          "Folded T-shirt, 280 x 220 x 35 mm, with tissue — Layout and clearance: Single item, 5 mm each side, 5 mm tissue allowance — Tray inside size (L x W x D): About 290 x 230 x 45 mm",
           "We check those numbers against the corner posts on the dieline, and your free printed sample confirms the fit."
+        ],
+        "tables": [
+          {
+            "after": 5,
+            "rows": [
+              [
+                "Product",
+                "Layout and clearance",
+                "Tray inside size (L x W x D)"
+              ],
+              [
+                "Six pastries, each 100 x 80 x 50 mm",
+                "3 x 2 rows, 8 mm clearance per item",
+                "About 324 x 176 x 60 mm"
+              ],
+              [
+                "Folded T-shirt, 280 x 220 x 35 mm, with tissue",
+                "Single item, 5 mm each side, 5 mm tissue allowance",
+                "About 290 x 230 x 45 mm"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -12472,10 +16406,42 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Tuck Cartons",
         "paragraphs": [
           "Buyers usually compare three styles. The table shows how we steer them. It's a starting guide, not a load rating: board weight, size and handling all shift it, so your printed sample is the real test.",
-          "Six corner tray — Lid: Hinged, attached, locks at the front — Set-up: Pops up pre-glued — Stacking: Corner posts plus a flat closed lid give a stable top to stack on — Best for: Pastries, apparel, gift sets lifted out from above",
-          "Four corner tray — Lid: Open, or a separate or tuck lid — Set-up: Pops up pre-glued — Stacking: Strong walls, but an open tray can't carry a second tray without a lid — Best for: Produce, display trays, inner trays",
-          "Tuck end carton — Lid: Tuck flap — Set-up: Folded by hand — Stacking: Fine on a shelf, base can bow under weight — Best for: Light products shown upright on a shelf",
           "Choose a six corner box when the customer should lift the lid and see everything at once, and when trays get stacked between kitchen, car and counter. Choose a four corner tray when no lid is needed. If the product stands upright on a retail shelf instead, reverse tuck end boxes cost less, and heavier upright items do better in auto lock bottom boxes."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Style",
+                "Lid",
+                "Set-up",
+                "Stacking",
+                "Best for"
+              ],
+              [
+                "Six corner tray",
+                "Hinged, attached, locks at the front",
+                "Pops up pre-glued",
+                "Corner posts plus a flat closed lid give a stable top to stack on",
+                "Pastries, apparel, gift sets lifted out from above"
+              ],
+              [
+                "Four corner tray",
+                "Open, or a separate or tuck lid",
+                "Pops up pre-glued",
+                "Strong walls, but an open tray can't carry a second tray without a lid",
+                "Produce, display trays, inner trays"
+              ],
+              [
+                "Tuck end carton",
+                "Tuck flap",
+                "Folded by hand",
+                "Fine on a shelf, base can bow under weight",
+                "Light products shown upright on a shelf"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -12658,13 +16624,57 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Container Type",
         "paragraphs": [
           "A starting point, confirmed once we have your container's exact measurements.",
-          "Glass dropper bottle (15 to 50 ml) — Carton shape: Tall, slim, square section — Base and closure: Straight tuck end; auto lock bottom over about 50 ml glass — Insert: Neck-hold cardstock insert stops rattle — Board (starting point): 350 gsm SBS",
-          "Pump or airless bottle — Carton shape: Tall, square section, extra headroom — Base and closure: Auto lock bottom for glass; tuck end for plastic — Insert: Optional collar insert so the pump can't drop in transit — Board (starting point): 350 gsm SBS",
-          "Glass or acrylic jar (30 to 100 ml) — Carton shape: Squat, near-cube — Base and closure: Auto lock bottom for glass jars — Insert: Card ring if the lid is much wider than the body — Board (starting point): 350 to 400 gsm SBS",
-          "Squeeze tube — Carton shape: Flat rectangle — Base and closure: Straight tuck end — Insert: Usually none — Board (starting point): 300 gsm SBS or kraft",
-          "Sachets and sheet masks — Carton shape: Flat sleeve or shallow carton — Base and closure: Tuck end or open sleeve — Insert: Divider for multi-packs — Board (starting point): 300 gsm SBS or kraft",
           "Heavy glass jars go on an auto lock bottom carton, because a tuck bottom can open under the weight when the box is lifted from the top. If your pump bottle holds liquid foundation, see custom foundation boxes for shade naming.",
           "When not to buy a carton: a single sheet mask in a printed sachet, or a printed tube on a pharmacy peg, often needs no outer box. Spend the money on the container print."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Container",
+                "Carton shape",
+                "Base and closure",
+                "Insert",
+                "Board (starting point)"
+              ],
+              [
+                "Glass dropper bottle (15 to 50 ml)",
+                "Tall, slim, square section",
+                "Straight tuck end; auto lock bottom over about 50 ml glass",
+                "Neck-hold cardstock insert stops rattle",
+                "350 gsm SBS"
+              ],
+              [
+                "Pump or airless bottle",
+                "Tall, square section, extra headroom",
+                "Auto lock bottom for glass; tuck end for plastic",
+                "Optional collar insert so the pump can't drop in transit",
+                "350 gsm SBS"
+              ],
+              [
+                "Glass or acrylic jar (30 to 100 ml)",
+                "Squat, near-cube",
+                "Auto lock bottom for glass jars",
+                "Card ring if the lid is much wider than the body",
+                "350 to 400 gsm SBS"
+              ],
+              [
+                "Squeeze tube",
+                "Flat rectangle",
+                "Straight tuck end",
+                "Usually none",
+                "300 gsm SBS or kraft"
+              ],
+              [
+                "Sachets and sheet masks",
+                "Flat sleeve or shallow carton",
+                "Tuck end or open sleeve",
+                "Divider for multi-packs",
+                "300 gsm SBS or kraft"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -12836,9 +16846,9 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
     ],
     "descriptionTabParagraphs": [
       "Three rigid styles cover most gift and retail jobs. Pick the drawer when the slow reveal is the point. Pick something else when height, budget or constant reopening matter more.",
-      "How it opens — Sliding drawer box: Tray slides out of a sleeve, so the contents appear bit by bit — Lid and base box: Lid lifts straight off and shows everything at once — Magnetic closure box: Front flap swings open like a book cover",
-      "Typical cost among rigid styles — Sliding drawer box: Mid to upper: above lid and base, usually below magnetic — Lid and base box: Usually the lowest — Magnetic closure box: Usually the highest",
-      "Fit tolerance — Sliding drawer box: Tightest. The tray must glide but not drop out — Lid and base box: Most forgiving — Magnetic closure box: Moderate. Magnets must line up"
+      "The cost order matches what PackMojo publishes for rigid styles. The fit row is where drawer boxes win or lose.",
+      "We make every drawer box in Australia as part of our range of custom rigid boxes, and the order terms reflect that:",
+      "50-unit minimum. Overseas drawer box pages we checked in November 2026 started at 300 (PackMojo), 500 (PakFactory) and 1,000 units (Packhelp), and PackMojo adds 1 to 3 weeks of air freight after production."
     ],
     "longDescriptionSections": [
       {
@@ -12846,11 +16856,6 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Magnetic Styles",
         "paragraphs": [
           "Three rigid styles cover most gift and retail jobs. Pick the drawer when the slow reveal is the point. Pick something else when height, budget or constant reopening matter more.",
-          "How it opens — Sliding drawer box: Tray slides out of a sleeve, so the contents appear bit by bit — Lid and base box: Lid lifts straight off and shows everything at once — Magnetic closure box: Front flap swings open like a book cover",
-          "Typical cost among rigid styles — Sliding drawer box: Mid to upper: above lid and base, usually below magnetic — Lid and base box: Usually the lowest — Magnetic closure box: Usually the highest",
-          "Fit tolerance — Sliding drawer box: Tightest. The tray must glide but not drop out — Lid and base box: Most forgiving — Magnetic closure box: Moderate. Magnets must line up",
-          "Product height — Sliding drawer box: Low to medium items. Very deep drawers are awkward to pull — Lid and base box: Tall products and deep inserts — Magnetic closure box: Contents must sit inside the walls",
-          "Risk in transit — Sliding drawer box: Drawer can slide out unless held shut — Lid and base box: Lid can lift if the box is turned over — Magnetic closure box: Magnets keep it shut",
           "The cost order matches what PackMojo publishes for rigid styles. The fit row is where drawer boxes win or lose.",
           "We make every drawer box in Australia as part of our range of custom rigid boxes, and the order terms reflect that:",
           "50-unit minimum. Overseas drawer box pages we checked in November 2026 started at 300 (PackMojo), 500 (PakFactory) and 1,000 units (Packhelp), and PackMojo adds 1 to 3 weeks of air freight after production.",
@@ -12858,6 +16863,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "1.5 to 3 mm greyboard for the tray and sleeve, wrapped in art paper printed in CMYK or matched to your Pantone colours.",
           "Free printed sample so you can test the slide in your hand before the run. You only pay sample shipping.",
           "Quote reply within 2 working hours."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "",
+                "Sliding drawer box",
+                "Lid and base box",
+                "Magnetic closure box"
+              ],
+              [
+                "How it opens",
+                "Tray slides out of a sleeve, so the contents appear bit by bit",
+                "Lid lifts straight off and shows everything at once",
+                "Front flap swings open like a book cover"
+              ],
+              [
+                "Typical cost among rigid styles",
+                "Mid to upper: above lid and base, usually below magnetic",
+                "Usually the lowest",
+                "Usually the highest"
+              ],
+              [
+                "Fit tolerance",
+                "Tightest. The tray must glide but not drop out",
+                "Most forgiving",
+                "Moderate. Magnets must line up"
+              ],
+              [
+                "Product height",
+                "Low to medium items. Very deep drawers are awkward to pull",
+                "Tall products and deep inserts",
+                "Contents must sit inside the walls"
+              ],
+              [
+                "Risk in transit",
+                "Drawer can slide out unless held shut",
+                "Lid can lift if the box is turned over",
+                "Magnets keep it shut"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -12944,11 +16992,39 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Pull and insert. A ribbon, a shaped insert or a foam cavity each adds a part and a step.",
           "Finishes. Each foil, spot UV or emboss adds a setup.",
           "Our starting prices for a standard sliding drawer box with basic print and no extra finishes are $16.50 a box at 50 units, $12.50 at 100, $8.90 at 250, $6.90 at 500 and $5.50 at 1,000 or more, inc GST. Treat these as estimates, not a fixed price. Larger sizes, inside print, pulls, inserts and finishes cost more, and your exact price comes in a free quote. For comparison, we checked public listings on 17 November 2026. This is market pricing, not our quote.",
-          "Australian supplier, stock rigid drawer jewellery box, 200 x 37 x 27 mm inside, foam insert, plain — Quantity: Lots of 100 — Price shown: AUD 4.64 each (GST basis not stated)",
-          "Same stock box with a one-colour logo, ships 15 to 20 work days — Quantity: Lots of 100 — Price shown: AUD 6.27 each (GST basis not stated)",
-          "Australian supplier, plain flat-pack rigid magnetic box, 420 x 330 x 110 mm, for comparison — Quantity: Carton of 20 — Price shown: AUD 9.90 each inc GST",
-          "Overseas drawer box platforms (PackMojo, PakFactory, Packhelp) — Quantity: 300 to 1,000 minimum — Price shown: Price on request",
           "Those are stock sizes with a simple logo. A custom size with full print, inside print, a ribbon and a fitted insert costs more. Our quotes are in AUD and include GST, at two or three quantities so you can see where the savings start."
+        ],
+        "tables": [
+          {
+            "after": 7,
+            "rows": [
+              [
+                "Example from public listings (17 Nov 2026)",
+                "Quantity",
+                "Price shown"
+              ],
+              [
+                "Australian supplier, stock rigid drawer jewellery box, 200 x 37 x 27 mm inside, foam insert, plain",
+                "Lots of 100",
+                "AUD 4.64 each (GST basis not stated)"
+              ],
+              [
+                "Same stock box with a one-colour logo, ships 15 to 20 work days",
+                "Lots of 100",
+                "AUD 6.27 each (GST basis not stated)"
+              ],
+              [
+                "Australian supplier, plain flat-pack rigid magnetic box, 420 x 330 x 110 mm, for comparison",
+                "Carton of 20",
+                "AUD 9.90 each inc GST"
+              ],
+              [
+                "Overseas drawer box platforms (PackMojo, PakFactory, Packhelp)",
+                "300 to 1,000 minimum",
+                "Price on request"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -13092,11 +17168,35 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "g Bar",
         "paragraphs": [
           "Most handmade bars sit between 100 and 150 g. Cured soap weighs roughly 1 g per cubic centimetre, so weight is a quick check on size. Measure one of your own bars to confirm.",
-          "100 g — Typical bar size (L x W x H): about 75 x 55 x 25 mm — Suggested tuck box inside size: 78 x 58 x 27 mm",
-          "120 g — Typical bar size (L x W x H): about 85 x 60 x 25 mm — Suggested tuck box inside size: 88 x 63 x 27 mm",
-          "150 g — Typical bar size (L x W x H): about 90 x 65 x 27 mm — Suggested tuck box inside size: 93 x 68 x 29 mm",
           "Our rule of thumb for a tuck box is the largest bar in the batch plus 3 mm on length and width and 2 mm on height. A sleeve wants to be snugger, about 1 mm over the bar on the wrap, or it slides off.",
           "Here's a worked example. Your loaf mould gives 150 g bars measuring 90 x 65 x 27 mm on cutting day. Hand-cut slices vary by a couple of millimetres, so measure ten bars after the cure, not before, because they lose water as they cure. Say the biggest cured bar is 91 x 66 x 27 mm. Your box inside becomes 94 x 69 x 29 mm. Too tight and the tuck flap bulges. Too loose and the bar rattles and scuffs in a satchel."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Bar weight (cured)",
+                "Typical bar size (L x W x H)",
+                "Suggested tuck box inside size"
+              ],
+              [
+                "100 g",
+                "about 75 x 55 x 25 mm",
+                "78 x 58 x 27 mm"
+              ],
+              [
+                "120 g",
+                "about 85 x 60 x 25 mm",
+                "88 x 63 x 27 mm"
+              ],
+              [
+                "150 g",
+                "about 90 x 65 x 27 mm",
+                "93 x 68 x 29 mm"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -13104,10 +17204,34 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Handmade Soap",
         "paragraphs": [
           "Three formats cover nearly every soap order. Each one trades protection against cost and how much of the bar people can see and smell.",
-          "Sleeve or belly band — What it does well: Least board, lowest unit cost, shows the bar's colour and lets scent through — Where it falls short: Ends stay open to dust and handling; a narrow band leaves little room for ingredients",
-          "Tuck end box (SBS card) — What it does well: Closed on all sides, four print panels plus ends, best for stockists, postage and subscription boxes — Where it falls short: Hides the bar unless you add a window; more board per unit",
-          "Kraft tuck box or wrap — What it does well: Natural look that suits cold process ranges — Where it falls short: Uncoated brown kraft soaks up oil; colours print darker and white ink usually isn't possible",
           "Sleeves suit market stalls where people pick up and sniff every bar. Tuck boxes suit shops, hampers and anything posted. If you love the kraft look but your bars are oily, ask for white SBS printed with a kraft-coloured background, or black kraft with foil."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Format",
+                "What it does well",
+                "Where it falls short"
+              ],
+              [
+                "Sleeve or belly band",
+                "Least board, lowest unit cost, shows the bar's colour and lets scent through",
+                "Ends stay open to dust and handling; a narrow band leaves little room for ingredients"
+              ],
+              [
+                "Tuck end box (SBS card)",
+                "Closed on all sides, four print panels plus ends, best for stockists, postage and subscription boxes",
+                "Hides the bar unless you add a window; more board per unit"
+              ],
+              [
+                "Kraft tuck box or wrap",
+                "Natural look that suits cold process ranges",
+                "Uncoated brown kraft soaks up oil; colours print darker and white ink usually isn't possible"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -13257,14 +17381,52 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "per Box",
         "paragraphs": [
           "Most box seal stickers are round, and five diameters cover nearly every packaging job. The grip figure is half the diameter, which is what each surface gets when the sticker is centred over an edge.",
-          "25 mm — Grip per surface: 12.5 mm — Typical job: Tissue paper fold, small jewellery or lipstick cartons — Stickers per pack: 1",
-          "38 mm — Grip per surface: 19 mm — Typical job: Mailer lid on paperboard, tuck-end carton flaps — Stickers per pack: 1 per mailer, 2 per carton (one each end)",
-          "50 mm — Grip per surface: 25 mm — Typical job: Corrugated mailer boxes, takeaway box lids, logo on plain stock boxes — Stickers per pack: 1 to 2",
-          "63 mm — Grip per surface: 31.5 mm — Typical job: Fold-over paper bag tops, larger food boxes, catering trays — Stickers per pack: 1",
-          "76 mm — Grip per surface: 38 mm — Typical job: Shipping cartons, rigid box lids, brand stickers on a box face — Stickers per pack: 1 to 2",
           "Our working rule: aim for at least 15 to 20 mm of grip on each surface on smooth paperboard. Go a size up on textured kraft or corrugated, where less adhesive touches the surface. Paperlust, an Australian printer, gives a similar range in its packaging sticker guide (updated 1 October 2026): 38 to 50 mm for mailers and tissue, 50 to 65 mm for boxes.",
           "Then count. A run of 300 tuck-end cartons sealed at both ends needs 600 stickers. Add about 5% for crooked applications and you order 630, not 300.",
           "Thank you stickers inside the lid double the count, so add them to the order. Ovals and rectangles work too. An oval suits a wide logo, and a long rectangle can wrap over a lid edge and down the front with more grip than a round of the same area."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Round size",
+                "Grip per surface",
+                "Typical job",
+                "Stickers per pack"
+              ],
+              [
+                "25 mm",
+                "12.5 mm",
+                "Tissue paper fold, small jewellery or lipstick cartons",
+                "1"
+              ],
+              [
+                "38 mm",
+                "19 mm",
+                "Mailer lid on paperboard, tuck-end carton flaps",
+                "1 per mailer, 2 per carton (one each end)"
+              ],
+              [
+                "50 mm",
+                "25 mm",
+                "Corrugated mailer boxes, takeaway box lids, logo on plain stock boxes",
+                "1 to 2"
+              ],
+              [
+                "63 mm",
+                "31.5 mm",
+                "Fold-over paper bag tops, larger food boxes, catering trays",
+                "1"
+              ],
+              [
+                "76 mm",
+                "38 mm",
+                "Shipping cartons, rigid box lids, brand stickers on a box face",
+                "1 to 2"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -13326,11 +17488,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "in Australia",
         "paragraphs": [
           "Our starting prices for custom stickers are $0.60 a sticker at 50, $0.48 at 100, $0.30 at 250, $0.18 at 500 and $0.12 at 1,000 or more, inc GST. These are estimates for a standard size with basic print, and your exact price comes in a free quote. For comparison, these are public prices from one Australian online printer (Paperlust, page updated 7 October 2026) for a 30 x 30 mm sticker, one design, no laminate, inc GST.",
-          "Paper, die-cut or circle — 100: $0.52 each — 500: $0.19 each — 1,000: $0.14 each — 5,000: $0.07 each",
-          "Vinyl — 100: $0.58 each — 500: $0.21 each — 1,000: $0.15 each — 5,000: $0.09 each",
-          "Clear — 100: $0.59 each — 500: $0.25 each — 1,000: $0.17 each — 5,000: $0.09 each",
-          "Foil — 100: $0.85 each — 500: $0.37 each — 1,000: $0.29 each — 5,000: $0.20 each",
           "Quantity moves the price most, then size, material, laminate, foil and the number of designs. The same printer says a 500 run costs about 40% more per sticker than 2,000."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Material (market example)",
+                "100",
+                "500",
+                "1,000",
+                "5,000"
+              ],
+              [
+                "Paper, die-cut or circle",
+                "$0.52 each",
+                "$0.19 each",
+                "$0.14 each",
+                "$0.07 each"
+              ],
+              [
+                "Vinyl",
+                "$0.58 each",
+                "$0.21 each",
+                "$0.15 each",
+                "$0.09 each"
+              ],
+              [
+                "Clear",
+                "$0.59 each",
+                "$0.25 each",
+                "$0.17 each",
+                "$0.09 each"
+              ],
+              [
+                "Foil",
+                "$0.85 each",
+                "$0.37 each",
+                "$0.29 each",
+                "$0.20 each"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -13479,12 +17679,40 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "and 250",
         "paragraphs": [
           "Our starting prices for custom subscription boxes are $6.50 a box at 50, $4.90 at 100, $3.40 at 250, $2.40 at 500 and $1.65 at 1,000 or more, inc GST. These are estimates for a standard size with basic print, and your exact price comes in a free quote. For comparison, here's the maths on that public list for a 265 x 200 x 90 mm full colour mailer, inc GST.",
-          "50 — Order every month (price per box): 50 boxes at $28.59 — Order several months at once: 250 boxes (5 months) at $23.09 — Saving per subscriber per month: $5.50",
-          "100 — Order every month (price per box): 100 boxes at $25.29 — Order several months at once: 500 boxes (5 months) at $15.39 — Saving per subscriber per month: $9.90",
-          "250 — Order every month (price per box): 250 boxes at $23.09 — Order several months at once: 1,000 boxes (4 months) at $12.09 — Saving per subscriber per month: $11.00",
           "At 250 subscribers, that's about $2,750 a month back in your pocket, or $33,000 a year. At 50 subscribers the saving is smaller and you're holding five months of boxes, so two months (100 boxes at $25.29) is often the sensible middle.",
           "Two warnings before you buy big. First, bulk only works if the box doesn't change. Put the month, the theme or a product photo on the box and every run is a short run. Second, a larger order ties up cash and floor space, and on that list the 500-plus tier moves from digital to offset with a 2 to 3 week lead time.",
           "Five things set the unit price on any quote: quantity per run, box size, board (E-flute or B-flute, white or kraft), print coverage including inside print, and finishes. We quote two or three quantities, inc GST, so you can see where the price steps down against your subscriber count."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Subscribers",
+                "Order every month (price per box)",
+                "Order several months at once",
+                "Saving per subscriber per month"
+              ],
+              [
+                "50",
+                "50 boxes at $28.59",
+                "250 boxes (5 months) at $23.09",
+                "$5.50"
+              ],
+              [
+                "100",
+                "100 boxes at $25.29",
+                "500 boxes (5 months) at $15.39",
+                "$9.90"
+              ],
+              [
+                "250",
+                "250 boxes at $23.09",
+                "1,000 boxes (4 months) at $12.09",
+                "$11.00"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -13698,13 +17926,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Tea bags vary more than people expect. Flat filter bags usually hold 1.5 to 2.5 g, and pyramid bags 2 to 3 g, according to a tea packaging size guide we checked in November 2026. Pyramids run 50 to 80 mm per edge. Wrap each bag in a paper or foil envelope and every bag gains several millimetres of depth, which adds up fast in a 20-count box. Measure 20 enveloped bags stacked, not one.",
           "The sizes below are starting points we'd test against your product, not stock sizes.",
-          "10 pyramid sachets, enveloped — Example inside size (L x W x H): 130 x 85 x 90 mm — Notes: Sampler and gift size; stand sachets on edge",
-          "20 flat tea bags, enveloped — Example inside size (L x W x H): 130 x 75 x 80 mm — Notes: The everyday retail count",
-          "25 to 30 flat tea bags, unwrapped — Example inside size (L x W x H): 125 x 70 x 75 mm — Notes: Needs a sealed inner bag (see below)",
-          "50 g loose leaf in a pouch — Example inside size (L x W x H): 110 x 60 x 160 mm — Notes: Size to the filled, sealed pouch",
-          "100 g loose leaf in a pouch — Example inside size (L x W x H): 130 x 75 x 200 mm — Notes: Herbal and fluffy blends may need the next size up",
-          "100 tea bags, catering — Example inside size (L x W x H): 250 x 130 x 90 mm — Notes: Two rows; often E-flute corrugated, not a retail carton",
           "Here's the worked method for loose leaf. Fill one pouch with your real blend, seal it and lay it flat. Measure its length, width and thickest point, then add 3 to 5 mm on each side. A dense black tea or rolled oolong settles small. A tisane with whole chamomile flowers or rose petals can fill twice the space at the same weight, so don't reuse a black tea box for your herbal range without measuring."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "What goes in",
+                "Example inside size (L x W x H)",
+                "Notes"
+              ],
+              [
+                "10 pyramid sachets, enveloped",
+                "130 x 85 x 90 mm",
+                "Sampler and gift size; stand sachets on edge"
+              ],
+              [
+                "20 flat tea bags, enveloped",
+                "130 x 75 x 80 mm",
+                "The everyday retail count"
+              ],
+              [
+                "25 to 30 flat tea bags, unwrapped",
+                "125 x 70 x 75 mm",
+                "Needs a sealed inner bag (see below)"
+              ],
+              [
+                "50 g loose leaf in a pouch",
+                "110 x 60 x 160 mm",
+                "Size to the filled, sealed pouch"
+              ],
+              [
+                "100 g loose leaf in a pouch",
+                "130 x 75 x 200 mm",
+                "Herbal and fluffy blends may need the next size up"
+              ],
+              [
+                "100 tea bags, catering",
+                "250 x 130 x 90 mm",
+                "Two rows; often E-flute corrugated, not a retail carton"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -13755,6 +18019,58 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Specifications",
         "paragraphs": [
           "Black kraft with foil stamping suits a tea gift box; on everyday 20-bag cartons, one finish is plenty."
+        ],
+        "tables": [
+          {
+            "after": 0,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Board",
+                "Food-grade white SBS paperboard; brown, white or black kraft paperboard; rigid greyboard 1.5 to 3 mm; E-flute corrugated",
+                "300 to 350 gsm paperboard for most tea cartons"
+              ],
+              [
+                "Styles",
+                "Tuck end carton, hang tab carton, lid-and-base caddy, hexagon, drawer, rigid magnetic",
+                "Inserts available for gift sets"
+              ],
+              [
+                "Print",
+                "Digital, offset, flexo; CMYK with Pantone matching",
+                "Kraft prints darker; white ink usually not possible on kraft"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil stamping; spot UV; embossing",
+                "Unlaminated paperboard is recyclable in most kerbside bins"
+              ],
+              [
+                "Freshness barrier",
+                "Not supplied by the box",
+                "Use enveloped sachets or a sealed inner bag"
+              ],
+              [
+                "Minimum order",
+                "50 units per design",
+                "Price per box drops as quantity rises"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days after proof",
+                "Delivery time on top"
+              ],
+              [
+                "Free services",
+                "Dieline, digital proof, printed sample",
+                "You pay sample shipping"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -13920,12 +18236,50 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "in mm",
         "paragraphs": [
           "Outside measurements from Australian retail listings we checked in November 2026, plus common promo formats. Treat them as starting points.",
-          "Rectangular, large — Sheet count and ply: 224 sheets, 2-ply — Outside size (L x W x H): 212 x 105 x 117 mm (J.Burrows) to 226 x 117 x 105 mm (Tork) — Where it's used: Offices, clinics, reception desks",
-          "Rectangular, thick — Sheet count and ply: 95 sheets, 3-ply — Outside size (L x W x H): 210 x 109 x 115 mm (Kleenex) — Where it's used: Retail shelf, homes",
-          "Cube — Sheet count and ply: 90 sheets, 2-ply — Outside size (L x W x H): 105 x 126 x 113 mm (Kleenex) — Where it's used: Hotel rooms, bathrooms, side tables",
-          "Slim travel or car box — Sheet count and ply: Often 40 to 60 sheets — Outside size (L x W x H): Sized to the car console or door pocket — Where it's used: Car dealers, rideshare, travel kits",
-          "Pocket pack — Sheet count and ply: Often 8 to 12 sheets — Outside size (L x W x H): Usually a soft wrap, not a carton — Where it's used: Event giveaways",
           "Note how tall the Australian rectangular box is. US \"flat\" boxes are often quoted around 231 x 114 x 74 mm, so an overseas template can come out 30 to 40 mm too short for a local 224-sheet stack. Pocket packs are normally film or paper wraps, so for a printed carton with a small count, ask for a slim travel box."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Format",
+                "Sheet count and ply",
+                "Outside size (L x W x H)",
+                "Where it's used"
+              ],
+              [
+                "Rectangular, large",
+                "224 sheets, 2-ply",
+                "212 x 105 x 117 mm (J.Burrows) to 226 x 117 x 105 mm (Tork)",
+                "Offices, clinics, reception desks"
+              ],
+              [
+                "Rectangular, thick",
+                "95 sheets, 3-ply",
+                "210 x 109 x 115 mm (Kleenex)",
+                "Retail shelf, homes"
+              ],
+              [
+                "Cube",
+                "90 sheets, 2-ply",
+                "105 x 126 x 113 mm (Kleenex)",
+                "Hotel rooms, bathrooms, side tables"
+              ],
+              [
+                "Slim travel or car box",
+                "Often 40 to 60 sheets",
+                "Sized to the car console or door pocket",
+                "Car dealers, rideshare, travel kits"
+              ],
+              [
+                "Pocket pack",
+                "Often 8 to 12 sheets",
+                "Usually a soft wrap, not a carton",
+                "Event giveaways"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -13947,13 +18301,51 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Opening",
         "paragraphs": [
           "The opening is where tissue boxes fail. Ragged tears, snagging slots and dusty top sheets in hotel rooms all end up as complaints.",
-          "Oval die-cut — How it works: Hole cut fully through the board, often with a film covering — Best for: Cubes, hotel rooms, clinic counters — Watch out for: An open oval with no film collects dust",
-          "Slot — How it works: Long narrow die-cut along the top — Best for: Rectangular desk boxes — Watch out for: Too narrow and sheets tear on the way out",
-          "Perforated tear-out panel — How it works: Board is part-cut, the user pushes the panel out on first use — Best for: Retail shelf boxes, gift sets, anything shipped — Watch out for: Lamination over the perforation can tear unevenly",
-          "Film window with slit — How it works: Clear film glued under the opening, sheets pull through a slit — Best for: Dusty or busy rooms, pop-up dispensing — Watch out for: Adds a plastic part to a paper box",
-          "None (sealed top) — How it works: Fully closed carton, opened by the user or replaced by a cover — Best for: Promo gift boxes, bulk refills — Watch out for: Customer has to cut it open",
           "Our rule: if the box ships or sits on a shelf before use, choose a perforated tear-out panel so it stays sealed and clean. If it goes straight into a hotel room or onto a desk, an oval or slot with film is easier to use.",
           "Matte or gloss lamination across a perforation is one more film layer to tear, so test the tear on your printed sample before the run. If recyclability matters, skip both the film and the lamination."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Opening",
+                "How it works",
+                "Best for",
+                "Watch out for"
+              ],
+              [
+                "Oval die-cut",
+                "Hole cut fully through the board, often with a film covering",
+                "Cubes, hotel rooms, clinic counters",
+                "An open oval with no film collects dust"
+              ],
+              [
+                "Slot",
+                "Long narrow die-cut along the top",
+                "Rectangular desk boxes",
+                "Too narrow and sheets tear on the way out"
+              ],
+              [
+                "Perforated tear-out panel",
+                "Board is part-cut, the user pushes the panel out on first use",
+                "Retail shelf boxes, gift sets, anything shipped",
+                "Lamination over the perforation can tear unevenly"
+              ],
+              [
+                "Film window with slit",
+                "Clear film glued under the opening, sheets pull through a slit",
+                "Dusty or busy rooms, pop-up dispensing",
+                "Adds a plastic part to a paper box"
+              ],
+              [
+                "None (sealed top)",
+                "Fully closed carton, opened by the user or replaced by a cover",
+                "Promo gift boxes, bulk refills",
+                "Customer has to cut it open"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -13994,6 +18386,63 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "Start at 300 to 350 gsm SBS paperboard for cubes and standard rectangular boxes, built as tuck end or glued folding cartons. Drop to 250 to 300 gsm for slim car boxes. Go to 350 gsm for retail boxes that stack in shipper cartons, and for large boxes whose perforated tear-out panel must hold its shape after opening.",
           "Kraft paperboard in brown, white or black gives a natural look. Colours print darker on brown kraft, and white ink usually isn't possible, so a white logo needs white board.",
           "Digital printing suits 50 to a few hundred boxes because there are no plates, and offset takes over for bigger runs. Promo suppliers often screen print one-colour logos, but a printed carton is full colour anyway. Foil and spot UV suit a black kraft hotel cube. On a clinic box, one wipeable lamination beats three finishes."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Option",
+                "Choices",
+                "Notes"
+              ],
+              [
+                "Board",
+                "White SBS paperboard; brown, white or black kraft paperboard",
+                "250 to 350 gsm for tissue boxes"
+              ],
+              [
+                "Format",
+                "Cube, rectangular, slim travel, custom size",
+                "Sized to your stack"
+              ],
+              [
+                "Opening",
+                "Oval, slot, perforated tear-out panel, film window, none",
+                "Test it on your printed sample"
+              ],
+              [
+                "Base",
+                "Tuck end, auto lock bottom or glued",
+                "Glued or auto lock for machine filling and stacking"
+              ],
+              [
+                "Print",
+                "Digital, offset or flexo; CMYK; Pantone matching",
+                "Print on all faces and inside"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination, foil, spot UV, embossing",
+                "Check lamination against the perforation"
+              ],
+              [
+                "Supplied",
+                "Flat-packed, empty",
+                "Tissues not included"
+              ],
+              [
+                "Minimum order",
+                "50 boxes",
+                "Lower unit price as quantity rises"
+              ],
+              [
+                "Turnaround",
+                "6 to 8 business days",
+                "From proof approval, delivery on top"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -14150,14 +18599,64 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Size Needs",
         "paragraphs": [
           "The chart assumes the product fills most of the box and the tissue folds right over it with about 40 mm of overlap each side. A smaller product needs less. Our accessories page explains the sheet formula; here it is worked out for six common boxes.",
-          "100 x 100 x 40 mm — Typical contents: Jewellery, lip or eye products — Sheet size: 220 x 300 mm — Sheets per box: 1 — Fold: Envelope",
-          "220 x 160 x 50 mm — Typical contents: Folded tee, scarf, flat accessories — Sheet size: 380 x 380 mm — Sheets per box: 1 — Fold: Packet",
-          "300 x 220 x 60 mm (A4 mailer) — Typical contents: Shirt, dress, flat-packed homewares — Sheet size: 500 x 750 mm — Sheets per box: 1 — Fold: Packet",
-          "120 x 120 x 120 mm — Typical contents: Candle jar, skincare set — Sheet size: 500 x 750 mm — Sheets per box: 1 — Fold: Gather",
-          "350 x 250 x 120 mm — Typical contents: Hoodie, shoes, bundled orders — Sheet size: 500 x 750 mm — Sheets per box: 2, overlapped — Fold: Line and drape",
-          "450 x 350 x 150 mm — Typical contents: Hampers, gift sets — Sheet size: 500 x 750 mm — Sheets per box: 3 (2 lining, 1 on top) — Fold: Line and drape",
           "Two things add a sheet. Dark products (black knitwear, deep navy) show through a single layer, and a dark printed ink causes bleed-through on the back that a second layer hides.",
           "One sheet size for your whole range is cheaper than three at small quantities. A 500 x 750 mm sheet covers the A4 mailer and the candle box, and halves by hand for smaller cartons."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Box inside size (L x W x H)",
+                "Typical contents",
+                "Sheet size",
+                "Sheets per box",
+                "Fold"
+              ],
+              [
+                "100 x 100 x 40 mm",
+                "Jewellery, lip or eye products",
+                "220 x 300 mm",
+                "1",
+                "Envelope"
+              ],
+              [
+                "220 x 160 x 50 mm",
+                "Folded tee, scarf, flat accessories",
+                "380 x 380 mm",
+                "1",
+                "Packet"
+              ],
+              [
+                "300 x 220 x 60 mm (A4 mailer)",
+                "Shirt, dress, flat-packed homewares",
+                "500 x 750 mm",
+                "1",
+                "Packet"
+              ],
+              [
+                "120 x 120 x 120 mm",
+                "Candle jar, skincare set",
+                "500 x 750 mm",
+                "1",
+                "Gather"
+              ],
+              [
+                "350 x 250 x 120 mm",
+                "Hoodie, shoes, bundled orders",
+                "500 x 750 mm",
+                "2, overlapped",
+                "Line and drape"
+              ],
+              [
+                "450 x 350 x 150 mm",
+                "Hampers, gift sets",
+                "500 x 750 mm",
+                "3 (2 lining, 1 on top)",
+                "Line and drape"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -14180,12 +18679,40 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "paragraphs": [
           "Box board runs 250 to 400 gsm (grams per square metre). Custom printed tissue paper mostly sits between 17 gsm and 28 gsm, with kraft tissue heavier at around 30 gsm.",
           "Weight limits how much ink the sheet can take. One global supplier prints one colour on 17 gsm but moves to 28 gsm for two colours or a full background, as lighter tissue gets limp and more translucent under heavy ink. An Australian printer runs 28 gsm for every option.",
-          "17 gsm white tissue, 1 colour, under 50% ink coverage — Choose it when: A light logo repeat on a budget — Watch for: Very translucent; dark products show through",
-          "28 gsm white tissue, 1 or 2 colours or full background — Choose it when: Two-colour designs, solid backgrounds, reversed-out logos — Watch for: Costs more per sheet than 17 gsm",
-          "About 30 gsm kraft tissue — Choose it when: Natural or recycled-look brands — Watch for: Every ink prints darker; pale colours fade into the brown",
-          "Coloured tissue (black, pink, red) with a light ink — Choose it when: A bold sheet that matches a coloured box — Watch for: Usually a surcharge, and light inks may need two passes",
           "White gives the truest colour, so start there if your tissue must match your box. Kraft swallows pastels. A black sheet with a white logo means ink over most of the sheet, so it's priced as a full background job.",
           "We're confirming the exact tissue weights and base colours in our own range. Your quote will state the gsm and base colour for your order."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Typical market spec (not an ACB spec)",
+                "Choose it when",
+                "Watch for"
+              ],
+              [
+                "17 gsm white tissue, 1 colour, under 50% ink coverage",
+                "A light logo repeat on a budget",
+                "Very translucent; dark products show through"
+              ],
+              [
+                "28 gsm white tissue, 1 or 2 colours or full background",
+                "Two-colour designs, solid backgrounds, reversed-out logos",
+                "Costs more per sheet than 17 gsm"
+              ],
+              [
+                "About 30 gsm kraft tissue",
+                "Natural or recycled-look brands",
+                "Every ink prints darker; pale colours fade into the brown"
+              ],
+              [
+                "Coloured tissue (black, pink, red) with a light ink",
+                "A bold sheet that matches a coloured box",
+                "Usually a surcharge, and light inks may need two passes"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -14359,13 +18886,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "One Fits",
         "paragraphs": [
           "Pick the format from how the toy sells: on a shelf, on a peg hook, from a counter or online.",
-          "Window tuck end carton — Usual build: 300 to 400 gsm SBS paperboard, window, cardstock insert — Best for: Plush, dolls, wooden toys, action figures",
-          "Hang tab carton — Usual build: 350 gsm or heavier, tab with eurohole or round hole — Best for: Small toys sold from a peg hook",
-          "Try-me window box — Usual build: Window plus a finger cut-out over the button — Best for: Toys with lights, sounds or a moving part",
-          "Blind box — Usual build: Small tuck end carton, identical outer print per series — Best for: Collectible figures, mystery toys",
-          "Collector rigid box — Usual build: 1.5 to 3 mm greyboard wrapped in printed paper — Best for: Limited editions, adult collectors",
-          "Corrugated toy box — Usual build: E-flute (about 1.6 mm), or B-flute (about 3 mm) — Best for: Heavier toys, ride-ons, large play sets",
           "Kraft paperboard in brown, white or black suits wooden toys, though colours print darker on brown. We don't make moulded plastic blister cards; a window carton with a shaped insert gives a similar view in board."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Format",
+                "Usual build",
+                "Best for"
+              ],
+              [
+                "Window tuck end carton",
+                "300 to 400 gsm SBS paperboard, window, cardstock insert",
+                "Plush, dolls, wooden toys, action figures"
+              ],
+              [
+                "Hang tab carton",
+                "350 gsm or heavier, tab with eurohole or round hole",
+                "Small toys sold from a peg hook"
+              ],
+              [
+                "Try-me window box",
+                "Window plus a finger cut-out over the button",
+                "Toys with lights, sounds or a moving part"
+              ],
+              [
+                "Blind box",
+                "Small tuck end carton, identical outer print per series",
+                "Collectible figures, mystery toys"
+              ],
+              [
+                "Collector rigid box",
+                "1.5 to 3 mm greyboard wrapped in printed paper",
+                "Limited editions, adult collectors"
+              ],
+              [
+                "Corrugated toy box",
+                "E-flute (about 1.6 mm), or B-flute (about 3 mm)",
+                "Heavier toys, ride-ons, large play sets"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -14437,6 +19000,49 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
           "SBS (solid bleached sulphate) paperboard gives the cleanest colour for character art, and its weight is given in gsm (grams per square metre). Try this test: hold your packed sample by one end. If the box bows, step up from 300 to 350 or 400 gsm. If it still bows at 400 gsm, move to E-flute corrugated.",
           "E-flute corrugated is about 1.6 mm thick and takes heavier toys, with slightly softer print than SBS. B-flute (about 3 mm) suits large toys shipped in their retail box.",
           "Gloss lamination suits bright mass-market toys; matte suits collector and wooden-toy brands."
+        ],
+        "tables": [
+          {
+            "after": 2,
+            "rows": [
+              [
+                "Spec",
+                "Options"
+              ],
+              [
+                "Board",
+                "SBS paperboard 250 to 400 gsm; kraft paperboard (brown, white, black); E-flute or B-flute corrugated; rigid greyboard 1.5 to 3 mm"
+              ],
+              [
+                "Inserts",
+                "Cardstock die-cut trays, backing cards, platforms"
+              ],
+              [
+                "Structure",
+                "Tuck end, window with film patch, hang tab, try-me cut-out"
+              ],
+              [
+                "Print",
+                "Digital, offset or flexo; CMYK; Pantone matching; inside print on request"
+              ],
+              [
+                "Finishes",
+                "Matte, gloss or soft-touch lamination; foil; spot UV; embossing"
+              ],
+              [
+                "Minimum order",
+                "50 units"
+              ],
+              [
+                "Production",
+                "6 to 8 business days after proof approval"
+              ],
+              [
+                "Proofing",
+                "Free dieline, digital proof and printed sample (you pay sample shipping)"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -14627,11 +19233,44 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Product Weight",
         "paragraphs": [
           "Heavier board isn't always better on a tuck box. A tuck that's too stiff fights you when you close it, and thick board can crack at the score lines. Match gsm to the weight of what's inside.",
-          "Under 100 g — Board: 300 gsm SBS or kraft — Lock we'd suggest: Friction lock — Typical items: Lip balm, a single serum vial, earbuds, a tea sampler",
-          "100 to 250 g — Board: 350 gsm SBS or kraft — Lock we'd suggest: Friction lock, or slit lock if opened often — Typical items: Card decks, supplement bottles, soap bars, skincare tubes",
-          "250 to 400 g — Board: 400 gsm SBS — Lock we'd suggest: Slit lock plus insert, sample tested — Typical items: Candles in tins, small plastic tubs, dense refills",
-          "Over 400 g or glass — Board: Change style — Lock we'd suggest: Crash-lock base — Typical items: See auto lock bottom options above",
           "American suppliers quote board in points (pt) rather than gsm. If you're comparing an 18 pt quote with ours, ask them for the gsm."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Product weight (packed)",
+                "Board",
+                "Lock we'd suggest",
+                "Typical items"
+              ],
+              [
+                "Under 100 g",
+                "300 gsm SBS or kraft",
+                "Friction lock",
+                "Lip balm, a single serum vial, earbuds, a tea sampler"
+              ],
+              [
+                "100 to 250 g",
+                "350 gsm SBS or kraft",
+                "Friction lock, or slit lock if opened often",
+                "Card decks, supplement bottles, soap bars, skincare tubes"
+              ],
+              [
+                "250 to 400 g",
+                "400 gsm SBS",
+                "Slit lock plus insert, sample tested",
+                "Candles in tins, small plastic tubs, dense refills"
+              ],
+              [
+                "Over 400 g or glass",
+                "Change style",
+                "Crash-lock base",
+                "See auto lock bottom options above"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -14844,11 +19483,39 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Product Weight",
         "paragraphs": [
           "Board weight in gsm (grams per square metre) is how Australian printers specify carton board. American suppliers quote thickness in points (pt), so if a quote says 18 pt, ask for the gsm to compare like for like. Here's our starting guide. Carton size and how it's handled shift the numbers, so treat your printed sample as the real test.",
-          "Up to about 250 g — Starting board: 300 gsm SBS or kraft — Why: Enough for the lock to hold; a tuck base may also work at this weight",
-          "250 to 500 g — Starting board: 350 gsm SBS or kraft — Why: Stiffer panels stop the base bowing under a glass jar",
-          "500 g to 1 kg — Starting board: 350 to 400 gsm, often with an insert — Why: Spreads point loads from narrow bottle bases",
-          "Over about 1 kg — Starting board: E-flute corrugated or rigid — Why: Paperboard is working too hard here",
           "For a tall bottle with a narrow base, a cardstock insert does more than heavier board: it spreads the point load on the crash-lock floor and stops rattling."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Product weight (filled)",
+                "Starting board",
+                "Why"
+              ],
+              [
+                "Up to about 250 g",
+                "300 gsm SBS or kraft",
+                "Enough for the lock to hold; a tuck base may also work at this weight"
+              ],
+              [
+                "250 to 500 g",
+                "350 gsm SBS or kraft",
+                "Stiffer panels stop the base bowing under a glass jar"
+              ],
+              [
+                "500 g to 1 kg",
+                "350 to 400 gsm, often with an insert",
+                "Spreads point loads from narrow bottle bases"
+              ],
+              [
+                "Over about 1 kg",
+                "E-flute corrugated or rigid",
+                "Paperboard is working too hard here"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -15018,14 +19685,57 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "to 12",
         "paragraphs": [
           "The sizes below are starting points for wax-only candles. Always send us your own measurements, because hand-poured votives vary between moulds and brands.",
-          "Single votive — Grid: 1 x 1 — Typical candle: Votive 43 x 50 mm — Example inside size (L x W x H): 46 x 46 x 54 mm",
-          "4 pack tealights — Grid: 2 x 2 — Typical candle: Tealight 38 to 40 mm wide — Example inside size (L x W x H): 82 x 82 x 30 mm (a common AU stock size)",
-          "4 pack votives — Grid: 2 x 2 — Typical candle: Votive 43 x 50 mm — Example inside size (L x W x H): 91 x 91 x 53 mm",
-          "6 pack votives — Grid: 3 x 2 — Typical candle: Votive 43 x 50 mm — Example inside size (L x W x H): 136 x 91 x 53 mm",
-          "12 pack votives — Grid: 4 x 3 — Typical candle: Votive 43 x 50 mm — Example inside size (L x W x H): 182 x 136 x 53 mm",
-          "12 pack tealights — Grid: 4 x 3 — Typical candle: Tealight 38 to 40 mm wide — Example inside size (L x W x H): about 164 x 124 x 30 mm",
           "Here's the maths, so you can redo it. Take the widest point of your votive (43 mm in this example) and add 2 mm clearance, giving a 45 mm cell. Multiply by the grid, then add the thickness of each divider wall. With an example wall of 0.5 mm, a 6-pack is 3 x 45 + 2 x 0.5 = 136 mm long and 2 x 45 + 0.5 = about 91 mm wide. Height is the candle plus 3 mm, so the lid never presses on the wick. Your actual divider thickness comes from the dieline, and the printed sample tells you whether the fit is right.",
           "Tealights are more forgiving. Their metal cups are uniform, so a stock grid often works. Votives aren't. That's where custom sizing earns its cost."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "Pack",
+                "Grid",
+                "Typical candle",
+                "Example inside size (L x W x H)"
+              ],
+              [
+                "Single votive",
+                "1 x 1",
+                "Votive 43 x 50 mm",
+                "46 x 46 x 54 mm"
+              ],
+              [
+                "4 pack tealights",
+                "2 x 2",
+                "Tealight 38 to 40 mm wide",
+                "82 x 82 x 30 mm (a common AU stock size)"
+              ],
+              [
+                "4 pack votives",
+                "2 x 2",
+                "Votive 43 x 50 mm",
+                "91 x 91 x 53 mm"
+              ],
+              [
+                "6 pack votives",
+                "3 x 2",
+                "Votive 43 x 50 mm",
+                "136 x 91 x 53 mm"
+              ],
+              [
+                "12 pack votives",
+                "4 x 3",
+                "Votive 43 x 50 mm",
+                "182 x 136 x 53 mm"
+              ],
+              [
+                "12 pack tealights",
+                "4 x 3",
+                "Tealight 38 to 40 mm wide",
+                "about 164 x 124 x 30 mm"
+              ]
+            ]
+          }
         ]
       },
       {
@@ -15250,12 +19960,45 @@ export const PRODUCT_CONTENT_MAP: Record<string, ProductContentDoc> = {
         "headingItalic": "Board, Compared",
         "paragraphs": [
           "\"White mailer box\" doesn't mean one material. Suppliers use the word for at least four different boards, and the difference shows up in your print. A corrugated mailer has an outer liner, a fluted middle and an inner liner. The colour of the outer liner is what makes it \"white\".",
-          "Mottled white (white-top, oyster) — What it is: Kraft liner with a thin white top layer, not fully bleached — Print result: Off-white, with faint brown showing through. Fine for dark logos, weak for pastels — Best for: Budget runs, one dark logo",
-          "White kraft — What it is: Bleached kraft liner, uncoated, matte — Print result: Soft, slightly flat colour. Ink sinks in a little — Best for: Minimal brands that want a paper-like matte feel",
-          "Fully bleached, clay coated — What it is: Bleached liner with a smooth clay coating, often semi-gloss — Print result: The brightest, sharpest colour and cleanest whites — Best for: Pastels, photos, exact brand colours",
-          "White SBS paperboard — What it is: Solid bleached sulphate card, 350 to 400 gsm, white right through — Print result: Very sharp print, white inside and out — Best for: Light, flat items in a tuck-top paperboard mailer",
           "Mottled white is generally the most economical white corrugated. If your quote just says \"white\", ask which liner it is. White kraft and coated white both cost more than brown kraft. One US maker puts the bleached liner premium at 10 to 20% of the material cost, though your full box price moves less than that because print and setup don't change.",
           "Strength doesn't depend on colour. A white E-flute box and a kraft E-flute box of the same build protect the product the same way."
+        ],
+        "tables": [
+          {
+            "after": 1,
+            "rows": [
+              [
+                "White board",
+                "What it is",
+                "Print result",
+                "Best for"
+              ],
+              [
+                "Mottled white (white-top, oyster)",
+                "Kraft liner with a thin white top layer, not fully bleached",
+                "Off-white, with faint brown showing through. Fine for dark logos, weak for pastels",
+                "Budget runs, one dark logo"
+              ],
+              [
+                "White kraft",
+                "Bleached kraft liner, uncoated, matte",
+                "Soft, slightly flat colour. Ink sinks in a little",
+                "Minimal brands that want a paper-like matte feel"
+              ],
+              [
+                "Fully bleached, clay coated",
+                "Bleached liner with a smooth clay coating, often semi-gloss",
+                "The brightest, sharpest colour and cleanest whites",
+                "Pastels, photos, exact brand colours"
+              ],
+              [
+                "White SBS paperboard",
+                "Solid bleached sulphate card, 350 to 400 gsm, white right through",
+                "Very sharp print, white inside and out",
+                "Light, flat items in a tuck-top paperboard mailer"
+              ]
+            ]
+          }
         ]
       },
       {

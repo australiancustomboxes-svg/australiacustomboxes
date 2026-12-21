@@ -23,6 +23,7 @@ import { generateFormToken, verifySubmission } from "@/lib/security/anti-bot";
 import { sanitizePlainText } from "@/lib/security/sanitize";
 import ProductTabsSection, {
   ProductSpecificationsSection,
+  ProductTabsBar,
   ProductTabKey,
 } from "./ProductTabsSection";
 import ProductMaterialsOptionsSection from "./ProductMaterialsOptionsSection";
@@ -152,7 +153,6 @@ export default function ProductDetailView({
   const [mainImageZoom, setMainImageZoom] = useState({ active: false, origin: "50% 50%" });
   const [lightboxZoom, setLightboxZoom] = useState({ active: false, origin: "50% 50%" });
 
-  const [showFullDesc, setShowFullDesc] = useState(false);
   const [activeTab, setActiveTab] = useState<ProductTabKey>("overview");
 
   // Quote Form State
@@ -312,13 +312,15 @@ export default function ProductDetailView({
         </nav>
 
         {/* Main Two-Column Hero Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-10 xl:gap-12 items-stretch">
           {/* ══════════════════════════════════════════════════════════════
               LEFT COLUMN: Vertical Thumbnails + Main Image + Key Take + 2x2 Grid
              ══════════════════════════════════════════════════════════════ */}
-          <div className="lg:col-span-6 flex flex-col">
+          {/* Below lg the two columns use display:contents so their blocks can be
+              reordered: H1 > gallery > price/description > quote form > key take. */}
+          <div className="contents lg:col-span-6 lg:flex lg:flex-col">
             {/* Gallery Row */}
-            <div className="flex flex-col-reverse sm:flex-row gap-3 items-start">
+            <div className="order-2 lg:order-none flex flex-col-reverse sm:flex-row gap-3 items-start">
               {/* Vertical Thumbnails Column (hover previews image in main showcase) */}
               <div className="flex sm:flex-col gap-2.5 w-full sm:w-[70px] shrink-0 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0">
                 {galleryImages.slice(0, 4).map((img, idx) => {
@@ -406,7 +408,7 @@ export default function ProductDetailView({
             </div>
 
             {/* Aligned under Main Image on sm+ (70px thumbs + 12px gap = 82px offset) */}
-            <div className="sm:pl-[82px] flex flex-col">
+            <div className="order-5 lg:order-none sm:pl-[82px] flex flex-col">
               {/* Dark Navy KEY TAKE Card */}
               <div className="mt-3.5 rounded-[10px] bg-[#041F49] text-white px-5 py-5 sm:px-6 sm:py-5">
                 <div className="text-[9.5px] font-bold uppercase tracking-[2.4px] text-[#F2B329] mb-2">
@@ -473,11 +475,11 @@ export default function ProductDetailView({
           {/* ══════════════════════════════════════════════════════════════
               RIGHT COLUMN: Two-Tone H1, Rating, Price Pill, Desc, Quote Form
              ══════════════════════════════════════════════════════════════ */}
-          <div className="lg:col-span-6 flex flex-col justify-between">
-            <div>
+          <div className="contents lg:col-span-6 lg:flex lg:flex-col lg:justify-between">
+            <div className="contents lg:block">
               {/* Two-Tone Split H1 (Light 300 Navy + Italic Light 300 Gold) */}
               <h1
-                className="text-[22px] sm:text-[40px] xl:text-[46px] tracking-[-0.025em] leading-[1.06] mb-2"
+                className="order-1 lg:order-none text-[22px] sm:text-[40px] xl:text-[46px] tracking-[-0.025em] leading-[1.06] mb-2"
                 style={{ fontWeight: 300 }}
               >
                 <span className="block text-[#041F49]">{titleLineOne}</span>
@@ -486,6 +488,7 @@ export default function ProductDetailView({
                 )}
               </h1>
 
+              <div className="order-3 lg:order-none">
               {/* Rating Stars + Read Reviews */}
               <div className="flex items-center gap-1.5 sm:gap-2 mb-2 sm:mb-3 text-xs">
                 <div
@@ -529,29 +532,24 @@ export default function ProductDetailView({
                 style={{ fontWeight: 300 }}
               >
                 <p>
-                  {contentDoc?.shortDescription || product.description}
-                  {showFullDesc && (
-                    <span>
-                      {" "}
-                      Crafted in {product.material} with custom CMYK or Pantone printing and optional finishes. Minimum order {product.minQty.toLowerCase()}, {product.leadTime.toLowerCase()} with free dieline, digital proof, and free printed sample (sample shipping only).
-                    </span>
-                  )}{" "}
-                  <button
-                    type="button"
-                    onClick={() => setShowFullDesc((prev) => !prev)}
+                  {contentDoc?.shortDescription || product.description}{" "}
+                  <a
+                    href="#description"
+                    onClick={() => setActiveTab("description")}
                     className="inline font-bold text-[#041F49] border-b border-[#041F49]/25 hover:text-[#986400] hover:border-[#986400] transition-colors cursor-pointer"
                   >
-                    {showFullDesc ? "Show Less" : "Read More>"}
-                  </button>
+                    Read More&gt;
+                  </a>
                 </p>
               </div>
 
               {/* Crisp Navy Divider Line */}
               <div className="w-full h-[1.5px] bg-[#041F49] mb-2.5 sm:mb-3.5" />
+              </div>
             </div>
 
             {/* Floating Quote Form Card */}
-            <div>
+            <div className="order-4 lg:order-none">
               <div id="pdp-quote-form" className="bg-white rounded-none p-0 border-0 shadow-none sm:rounded-[12px] sm:p-5 sm:border sm:border-[#E2E8F0]/80 sm:shadow-[0_8px_32px_rgba(4,31,73,0.06)] scroll-mt-24">
                 <div className="text-center mb-2 sm:mb-3.5">
                   <h2 className="text-[12px] sm:text-[17px] font-bold text-[#041F49]">
@@ -852,12 +850,11 @@ export default function ProductDetailView({
       {/* ════════════════════════════════════════════════════════════════
           2. FIGMA SWITCHABLE TABS & DARK NAVY SPEC SHEET SECTION
          ════════════════════════════════════════════════════════════════ */}
-      <ProductTabsSection
-        product={product}
-        contentDoc={contentDoc}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-      />
+      {/* The tabs bar stays pinned (sticky) for every section it links to. */}
+      <div>
+      <ProductTabsBar activeTab={activeTab} onTabChange={setActiveTab} />
+
+      <ProductTabsSection product={product} contentDoc={contentDoc} />
 
       <ProductSpecificationsSection product={product} contentDoc={contentDoc} />
 
@@ -882,6 +879,7 @@ export default function ProductDetailView({
           7. FIGMA FAQ SECTION ("Questions, answered.")
          ════════════════════════════════════════════════════════════════ */}
       <FaqSection compact customFaqs={contentDoc?.faqs} />
+      </div>
 
       {/* ════════════════════════════════════════════════════════════════
           8. FIGMA RELATED PRODUCTS IN THIS CATEGORY ("More ...")

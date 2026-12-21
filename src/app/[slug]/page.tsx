@@ -23,7 +23,9 @@ import { siteConfig } from "@/config/site";
 import PolicyPageLayout from "@/components/policy/PolicyPageLayout";
 import CategoryProductGrid from "@/components/category/CategoryProductGrid";
 import CategoryCustomSignatureSection from "@/components/category/CategoryCustomSignatureSection";
-import CategoryEditorialGuideSection from "@/components/category/CategoryEditorialGuideSection";
+import CategoryEditorialGuideSection, {
+  CategoryInfoTabsBar,
+} from "@/components/category/CategoryEditorialGuideSection";
 import CategoryFaqSection from "@/components/category/CategoryFaqSection";
 import CategoryNextProductCtaSection from "@/components/category/CategoryNextProductCtaSection";
 import ProductMaterialsOptionsSection from "@/components/product/ProductMaterialsOptionsSection";
@@ -532,10 +534,13 @@ export default async function CategoryPage({ params }: PageProps) {
       {/* ════════════════════════════════════════════════════════════════
           6. CATEGORY INFORMATION TABS (Description, Materials, How it works, Reviews, FAQ)
          ════════════════════════════════════════════════════════════════ */}
+      {/* The tabs bar stays pinned (sticky) for every section it links to. */}
+      <div>
       {catDoc && (
-        <CategoryEditorialGuideSection
-          categoryContent={catDoc}
-        />
+        <>
+          <CategoryInfoTabsBar title={catDoc.title || ctx.title || "Custom Packaging"} />
+          <CategoryEditorialGuideSection categoryContent={catDoc} />
+        </>
       )}
 
       {catDoc && (
@@ -567,6 +572,7 @@ export default async function CategoryPage({ params }: PageProps) {
           9. FIGMA CLARITY FAQ SECTION ("Before you choose your box.")
          ════════════════════════════════════════════════════════════════ */}
       <CategoryFaqSection faqs={catDoc?.faqs} />
+      </div>
 
       {/* ════════════════════════════════════════════════════════════════
           10. FIGMA NEXT PRODUCT CTA BANNER ("Your next great product deserves a great box.")

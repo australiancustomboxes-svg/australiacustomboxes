@@ -4,7 +4,8 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProductItem, ProductDescriptionSection } from "@/config/productsData";
-import type { ProductContentDoc } from "@/config/productContentData";
+import type { ProductContentDoc, ProductContentTable } from "@/config/productContentData";
+import LinkedText from "@/components/shared/LinkedText";
 
 interface ProductLongDescriptionSectionProps {
   product: ProductItem;
@@ -42,6 +43,49 @@ function buildFallbackSections(product: ProductItem): ProductDescriptionSection[
       ],
     },
   ];
+}
+
+function ContentTable({ table }: { table: ProductContentTable }) {
+  const [header, ...body] = table.rows;
+  if (!header) return null;
+  return (
+    <div className="overflow-x-auto rounded-lg border border-[#E5EBF5] bg-white">
+      <table className="w-full min-w-[420px] border-collapse text-left text-[11.5px] leading-[1.5] sm:text-[12.5px]">
+        <thead>
+          <tr className="border-b border-[#041F49]/15 bg-[#F4F7FB] text-[#041F49]">
+            {header.map((cell, cIdx) => (
+              <th key={cIdx} scope="col" className="px-3 py-2 align-bottom font-bold">
+                <LinkedText text={cell} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-[#E5EBF5]">
+          {body.map((row, rIdx) => (
+            <tr key={rIdx}>
+              {row.map((cell, cIdx) => (
+                <td
+                  key={cIdx}
+                  className={`px-3 py-2 align-top ${
+                    cIdx === 0 ? "font-semibold text-[#041F49]" : "text-[#334155]"
+                  }`}
+                >
+                  <LinkedText text={cell} />
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function renderTablesAt(tables: ProductContentTable[] | undefined, position: number) {
+  if (!tables) return null;
+  return tables
+    .filter((table) => table.after === position)
+    .map((table, tIdx) => <ContentTable key={`t-${position}-${tIdx}`} table={table} />);
 }
 
 export default function ProductLongDescriptionSection({
@@ -162,8 +206,12 @@ export default function ProductLongDescriptionSection({
                       style={{ fontWeight: 300 }}
                     >
                       {sec.paragraphs.map((para, pIdx) => (
-                        <p key={pIdx}>{para}</p>
+                        <React.Fragment key={pIdx}>
+                          {renderTablesAt(sec.tables, pIdx)}
+                          <p><LinkedText text={para} /></p>
+                        </React.Fragment>
                       ))}
+                      {renderTablesAt(sec.tables, sec.paragraphs.length)}
                     </div>
                   </div>
                 ))}

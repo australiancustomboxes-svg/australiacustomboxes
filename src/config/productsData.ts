@@ -2,6 +2,8 @@ export interface ProductDescriptionSection {
   headingNormal: string;
   headingItalic?: string;
   paragraphs: string[];
+  /** Optional tables; `after` = number of paragraphs shown before the table. */
+  tables?: { after: number; rows: string[][] }[];
 }
 
 export interface ProductItem {

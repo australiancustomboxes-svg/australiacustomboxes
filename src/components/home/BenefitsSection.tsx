@@ -177,8 +177,8 @@ export const BenefitsSection: React.FC = () => {
                 </div>
 
                 {/* Title */}
-                <h3
-                  className="text-[#082E63] text-[16.3px] font-semibold leading-[26px] tracking-[-0.163px] mt-[8px]"
+                <p
+                  className="capitalize text-[#082E63] text-[16.3px] font-semibold leading-[26px] tracking-[-0.163px] mt-[8px]"
                   style={{
                     fontFamily:
                       "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
@@ -186,7 +186,7 @@ export const BenefitsSection: React.FC = () => {
                   }}
                 >
                   {item.title}
-                </h3>
+                </p>
 
               </div>
             );
@@ -212,15 +212,15 @@ export const BenefitsSection: React.FC = () => {
                     {item.icon}
                   </div>
 
-                  <h3
-                    className="text-[#082E63] text-[13.5px] sm:text-[14.5px] font-semibold leading-tight mt-2.5 tracking-tight"
+                  <p
+                    className="capitalize text-[#082E63] text-[13.5px] sm:text-[14.5px] font-semibold leading-tight mt-2.5 tracking-tight"
                     style={{
                       fontFamily:
                         "var(--font-libre-franklin), 'Libre Franklin', sans-serif",
                     }}
                   >
                     {item.title}
-                  </h3>
+                  </p>
 
                 </div>
               </div>
