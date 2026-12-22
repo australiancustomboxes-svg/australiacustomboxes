@@ -20,7 +20,7 @@ const HELPFUL_DESTINATIONS = [
     icon: Box,
   },
   {
-    href: "/custom-packaging",
+    href: "/products",
     tag: "All Styles",
     title: "Explore Packaging Catalogue",
     description:

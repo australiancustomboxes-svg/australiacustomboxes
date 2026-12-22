@@ -2,13 +2,13 @@ import type { PolicyDocumentData } from "./policyPagesData";
 import { siteConfig } from "./site";
 
 const INFO_SIDEBAR_LINKS = [
-  { label: "How It Works", href: "/how-to-order" },
-  { label: "Materials & Sustainability", href: "/materials-library" },
+  { label: "How It Works", href: "/how-it-works/" },
+  { label: "Materials & Sustainability", href: "/materials/" },
   { label: "Artwork Guidelines", href: "/artwork-guidelines" },
-  { label: "Free Box Samples", href: "/free-samples" },
+  { label: "Free Box Samples", href: "/samples/" },
   { label: "Industries We Serve", href: "/industries" },
   { label: "Customer Reviews", href: "/reviews" },
-  { label: "FAQ", href: "/faqs" },
+  { label: "FAQ", href: "/faq/" },
 ];
 
 const FAQ_SECTIONS_LIST = [
@@ -572,7 +572,7 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
         ],
         relatedLinks: [
           { label: "Start Your Quote", href: "/get-a-quote" },
-          { label: "Read the FAQ", href: "/faqs" },
+          { label: "Read the FAQ", href: "/faq/" },
           { label: "Contact Us", href: "/contact-us" },
         ],
       },
@@ -641,11 +641,11 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
         ],
         relatedLinks: [
           { label: "Custom food boxes", href: "/custom-food-boxes" },
-          { label: "Burger boxes", href: "/custom-burger-boxes" },
-          { label: "Pizza boxes", href: "/custom-pizza-boxes" },
-          { label: "French fry boxes", href: "/custom-french-fry-boxes" },
-          { label: "Coffee boxes", href: "/custom-coffee-boxes" },
-          { label: "Food paper bags", href: "/custom-food-paper-bags" },
+          { label: "Burger boxes", href: "/product/custom-burger-boxes/" },
+          { label: "Pizza boxes", href: "/product/custom-pizza-boxes/" },
+          { label: "French fry boxes", href: "/product/custom-french-fry-boxes/" },
+          { label: "Coffee boxes", href: "/product/custom-coffee-boxes/" },
+          { label: "Food paper bags", href: "/product/custom-food-paper-bags/" },
         ],
       },
       {
@@ -656,10 +656,10 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
         ],
         relatedLinks: [
           { label: "Custom bakery boxes", href: "/custom-bakery-boxes" },
-          { label: "Cake boxes", href: "/custom-cake-boxes" },
-          { label: "Cupcake boxes", href: "/custom-cupcake-boxes" },
-          { label: "Donut boxes", href: "/custom-donut-boxes" },
-          { label: "Cookie boxes", href: "/custom-cookie-boxes" },
+          { label: "Cake boxes", href: "/product/custom-cake-boxes/" },
+          { label: "Cupcake boxes", href: "/product/custom-cupcake-boxes/" },
+          { label: "Donut boxes", href: "/product/custom-donut-boxes/" },
+          { label: "Cookie boxes", href: "/product/custom-cookie-boxes/" },
         ],
       },
       {
@@ -670,10 +670,10 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
         ],
         relatedLinks: [
           { label: "Custom cosmetics boxes", href: "/custom-cosmetics-boxes" },
-          { label: "Skincare boxes", href: "/custom-skincare-boxes" },
-          { label: "Perfume boxes", href: "/custom-perfume-boxes" },
-          { label: "Lipstick boxes", href: "/custom-lipstick-boxes" },
-          { label: "Soap boxes", href: "/custom-soap-boxes" },
+          { label: "Skincare boxes", href: "/product/custom-skincare-boxes/" },
+          { label: "Perfume boxes", href: "/product/custom-perfume-boxes/" },
+          { label: "Lipstick boxes", href: "/product/custom-lipstick-boxes/" },
+          { label: "Soap boxes", href: "/product/custom-soap-boxes/" },
         ],
       },
       {
@@ -684,11 +684,11 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
         ],
         relatedLinks: [
           { label: "Custom candle boxes", href: "/custom-candle-boxes" },
-          { label: "Candle jar boxes", href: "/custom-candle-jar-boxes" },
-          { label: "Candle gift boxes", href: "/custom-candle-gift-boxes" },
+          { label: "Candle jar boxes", href: "/product/custom-candle-jar-boxes/" },
+          { label: "Candle gift boxes", href: "/product/custom-candle-gift-boxes/" },
           {
             label: "Candle shipping boxes",
-            href: "/custom-candle-shipping-boxes",
+            href: "/product/custom-candle-shipping-boxes/",
           },
         ],
       },
@@ -701,9 +701,9 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
         relatedLinks: [
           { label: "Custom retail boxes", href: "/custom-retail-boxes" },
           { label: "Folding cartons", href: "/custom-folding-cartons" },
-          { label: "Display boxes", href: "/custom-display-boxes" },
-          { label: "Hang tab boxes", href: "/custom-hang-tab-boxes" },
-          { label: "Retail paper bags", href: "/custom-retail-paper-bags" },
+          { label: "Display boxes", href: "/product/custom-display-boxes/" },
+          { label: "Hang tab boxes", href: "/product/custom-hang-tab-boxes/" },
+          { label: "Retail paper bags", href: "/product/custom-retail-paper-bags/" },
         ],
       },
       {
@@ -716,12 +716,12 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
           { label: "Custom mailer boxes", href: "/custom-mailer-boxes" },
           {
             label: "Mailer shipping boxes",
-            href: "/custom-mailer-shipping-boxes",
+            href: "/product/custom-mailer-shipping-boxes/",
           },
-          { label: "Subscription boxes", href: "/custom-subscription-boxes" },
+          { label: "Subscription boxes", href: "/product/custom-subscription-boxes/" },
           {
             label: "Mailer boxes with inserts",
-            href: "/custom-mailer-boxes-with-inserts",
+            href: "/product/custom-mailer-boxes-with-inserts/",
           },
         ],
       },
@@ -735,14 +735,14 @@ export const INFO_PAGE_DOCS: PolicyDocumentData[] = [
           { label: "Custom gift boxes", href: "/custom-gift-boxes" },
           {
             label: "Corporate gift boxes",
-            href: "/custom-corporate-gift-boxes",
+            href: "/product/custom-corporate-gift-boxes/",
           },
           {
             label: "Christmas gift boxes",
-            href: "/custom-christmas-gift-boxes",
+            href: "/product/custom-christmas-gift-boxes/",
           },
           { label: "Rigid boxes", href: "/custom-rigid-boxes" },
-          { label: "Favour boxes", href: "/custom-favour-boxes" },
+          { label: "Favour boxes", href: "/product/custom-favour-boxes/" },
         ],
       },
       {

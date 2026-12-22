@@ -821,7 +821,7 @@ export default function ProductDetailView({
                       </button>
 
                       <Link
-                        href="/free-samples"
+                        href="/samples/"
                         className="flex-1 h-[44px] px-6 rounded-full bg-[#ECEFF4] hover:bg-[#E2E6ED] border border-[#041F49] text-[#041F49] font-bold text-[12.5px] flex items-center justify-center transition-colors active:scale-98"
                       >
                         Order a Sample

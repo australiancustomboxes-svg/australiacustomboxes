@@ -12,6 +12,7 @@ import { siteConfig } from "@/config/site";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/Footer";
 import { MobileBottomNav } from "@/components/navigation/MobileBottomNav";
+import { FloatingContactTabs } from "@/components/shared/FloatingContactTabs";
 import "./globals.css";
 
 const GTM_ID = "GTM-KGPKR25N";
@@ -170,6 +171,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <MobileBottomNav />
+        <FloatingContactTabs />
         <Script id="bis-attr-cleanup" strategy="afterInteractive">
           {`(function(){try{var obs=new MutationObserver(function(mutations){for(var i=0;i<mutations.length;i++){var m=mutations[i];if(m.type==='attributes'&&m.attributeName&&m.attributeName.indexOf('bis_')===0){m.target.removeAttribute(m.attributeName);}}});obs.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['bis_skin_checked','bis_register']});window.addEventListener('load',function(){setTimeout(function(){obs.disconnect();},2500);});}catch(e){}})();`}
         </Script>

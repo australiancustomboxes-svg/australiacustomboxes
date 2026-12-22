@@ -10,15 +10,15 @@ import {
   Printer,
   Pencil,
 } from "lucide-react";
-import { getAllMegaMenuSlugs, megaMenuData, MegaMenuItem } from "@/config/megaMenuData";
+import { megaMenuData, MegaMenuItem } from "@/config/megaMenuData";
+import { getSlugPageParams } from "@/config/urlAliases";
 import {
-  allProducts,
   getProductBySlug,
   getProductsByCategory,
 } from "@/config/productsData";
-import { CATEGORY_CONTENT_LIST, getCategoryContent } from "@/config/categoryContentData";
+import { getCategoryContent } from "@/config/categoryContentData";
 import { getProductContentDoc } from "@/config/productContentData";
-import { getAllInfoPageSlugs, getInfoPageDoc } from "@/config/infoPagesData";
+import { getInfoPageDoc } from "@/config/infoPagesData";
 import { siteConfig } from "@/config/site";
 import PolicyPageLayout from "@/components/policy/PolicyPageLayout";
 import CategoryProductGrid from "@/components/category/CategoryProductGrid";
@@ -42,29 +42,8 @@ interface PageProps {
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const dedicatedRoutes = new Set([
-    "about-us",
-    "get-a-quote",
-    "thank-you",
-    "contact-us",
-    "privacy-policy",
-    "terms-and-conditions",
-    "return-policy",
-    "returns",
-    "shipping-policy",
-    "shipping-delivery",
-    "login",
-    "blog",
-  ]);
-  const menuSlugs = getAllMegaMenuSlugs();
-  const categorySlugs = CATEGORY_CONTENT_LIST.flatMap((c) => [c.slug, ...c.aliases]);
-  const infoSlugs = getAllInfoPageSlugs();
-  const productSlugs = allProducts.map((p) => p.slug);
-  const productNormSlugs = allProducts.map((p) => p.slug.replace(/^custom-/, ""));
-  const all = Array.from(
-    new Set([...menuSlugs, ...categorySlugs, ...infoSlugs, ...productSlugs, ...productNormSlugs])
-  ).filter((slug) => !dedicatedRoutes.has(slug));
-  return all.map((slug) => ({ slug }));
+  // Only official URLs are built; aliases get a 308 redirect (see src/config/urlAliases.ts).
+  return getSlugPageParams().map((slug) => ({ slug }));
 }
 
 interface PageContext {

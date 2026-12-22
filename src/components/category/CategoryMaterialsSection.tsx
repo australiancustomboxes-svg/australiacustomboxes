@@ -32,7 +32,7 @@ const materials: MaterialItem[] = [
       "A fluted construction for products on the move. Explore mailers, shipping and subscription boxes.",
     image: "/images/materials/6265bfef075139297f8e5c3a9c08d71a31547a19.webp",
     linkText: "Explore shipping boxes",
-    href: "/custom-mailer-shipping-boxes",
+    href: "/product/custom-mailer-shipping-boxes/",
   },
   {
     id: "paperboard",

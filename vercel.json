@@ -10,6 +10,841 @@
       ],
       "destination": "https://www.australiancustomboxes.com.au/:path*",
       "permanent": true
+    },
+    {
+      "source": "/auto-lock-bottom-boxes{/}?",
+      "destination": "/product/custom-auto-lock-bottom-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/bakery-boxes{/}?",
+      "destination": "/custom-bakery-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/bath-bomb-boxes{/}?",
+      "destination": "/product/custom-bath-bomb-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/black-mailer-boxes{/}?",
+      "destination": "/product/custom-black-mailer-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/burger-boxes{/}?",
+      "destination": "/product/custom-burger-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/butter-paper{/}?",
+      "destination": "/product/custom-butter-paper/",
+      "permanent": true
+    },
+    {
+      "source": "/cake-boxes{/}?",
+      "destination": "/product/custom-cake-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/candle-boxes{/}?",
+      "destination": "/custom-candle-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/candle-gift-boxes{/}?",
+      "destination": "/product/custom-candle-gift-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/candle-jar-boxes{/}?",
+      "destination": "/product/custom-candle-jar-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/candle-shipping-boxes{/}?",
+      "destination": "/product/custom-candle-shipping-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/cbd-oil-boxes{/}?",
+      "destination": "/product/custom-cbd-oil-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/cereal-boxes{/}?",
+      "destination": "/product/custom-cereal-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/chocolate-boxes{/}?",
+      "destination": "/product/custom-chocolate-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/christmas-gift-boxes{/}?",
+      "destination": "/product/custom-christmas-gift-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/coffee-boxes{/}?",
+      "destination": "/product/custom-coffee-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/collapsible-rigid-boxes{/}?",
+      "destination": "/product/custom-collapsible-rigid-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/cookie-boxes{/}?",
+      "destination": "/product/custom-cookie-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-gift-boxes{/}?",
+      "destination": "/product/custom-corporate-gift-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/cosmetic-boxes{/}?",
+      "destination": "/custom-cosmetics-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/cosmetics-boxes{/}?",
+      "destination": "/custom-cosmetics-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/cupcake-boxes{/}?",
+      "destination": "/product/custom-cupcake-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-auto-lock-bottom-boxes{/}?",
+      "destination": "/product/custom-auto-lock-bottom-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-bath-bomb-boxes{/}?",
+      "destination": "/product/custom-bath-bomb-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-black-mailer-boxes{/}?",
+      "destination": "/product/custom-black-mailer-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-burger-boxes{/}?",
+      "destination": "/product/custom-burger-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-butter-paper{/}?",
+      "destination": "/product/custom-butter-paper/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-cake-boxes{/}?",
+      "destination": "/product/custom-cake-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-candle-gift-boxes{/}?",
+      "destination": "/product/custom-candle-gift-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-candle-jar-boxes{/}?",
+      "destination": "/product/custom-candle-jar-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-candle-shipping-boxes{/}?",
+      "destination": "/product/custom-candle-shipping-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-cbd-oil-boxes{/}?",
+      "destination": "/product/custom-cbd-oil-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-cereal-boxes{/}?",
+      "destination": "/product/custom-cereal-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-chocolate-boxes{/}?",
+      "destination": "/product/custom-chocolate-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-christmas-gift-boxes{/}?",
+      "destination": "/product/custom-christmas-gift-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-coffee-boxes{/}?",
+      "destination": "/product/custom-coffee-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-collapsible-rigid-boxes{/}?",
+      "destination": "/product/custom-collapsible-rigid-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-cookie-boxes{/}?",
+      "destination": "/product/custom-cookie-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-corporate-gift-boxes{/}?",
+      "destination": "/product/custom-corporate-gift-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-cosmetic-boxes{/}?",
+      "destination": "/custom-cosmetics-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-cupcake-boxes{/}?",
+      "destination": "/product/custom-cupcake-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-dessert-boxes{/}?",
+      "destination": "/product/custom-dessert-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-display-boxes{/}?",
+      "destination": "/product/custom-display-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-dog-food-boxes{/}?",
+      "destination": "/product/custom-dog-food-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-donut-boxes{/}?",
+      "destination": "/product/custom-donut-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-favour-boxes{/}?",
+      "destination": "/product/custom-favour-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-food-paper{/}?",
+      "destination": "/product/custom-food-paper/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-food-paper-bags{/}?",
+      "destination": "/product/custom-food-paper-bags/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-foundation-boxes{/}?",
+      "destination": "/product/custom-foundation-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-french-fry-boxes{/}?",
+      "destination": "/product/custom-french-fry-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-fried-chicken-boxes{/}?",
+      "destination": "/product/custom-fried-chicken-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-full-color-mailer-boxes{/}?",
+      "destination": "/product/custom-full-color-mailer-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-gable-boxes{/}?",
+      "destination": "/product/custom-gable-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-game-boxes{/}?",
+      "destination": "/product/custom-game-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-gift-paper-bags{/}?",
+      "destination": "/product/custom-gift-paper-bags/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-hair-extension-boxes{/}?",
+      "destination": "/product/custom-hair-extension-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-hang-tab-boxes{/}?",
+      "destination": "/product/custom-hang-tab-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-hexagon-boxes{/}?",
+      "destination": "/product/custom-hexagon-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-kraft-paper-bags{/}?",
+      "destination": "/product/custom-kraft-paper-bags/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-lipstick-boxes{/}?",
+      "destination": "/product/custom-lipstick-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-luxury-boxes-with-lids{/}?",
+      "destination": "/product/custom-luxury-boxes-with-lids/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-luxury-paper-bags{/}?",
+      "destination": "/product/custom-luxury-paper-bags/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-magnetic-closure-boxes{/}?",
+      "destination": "/product/custom-magnetic-closure-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-mailer-boxes-with-inserts{/}?",
+      "destination": "/product/custom-mailer-boxes-with-inserts/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-mailer-boxes-with-sleeves{/}?",
+      "destination": "/product/custom-mailer-boxes-with-sleeves/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-mailer-shipping-boxes{/}?",
+      "destination": "/product/custom-mailer-shipping-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-match-boxes{/}?",
+      "destination": "/product/custom-match-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-one-piece-mailer-boxes{/}?",
+      "destination": "/product/custom-one-piece-mailer-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-packaging{/}?",
+      "destination": "/products/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-packaging-accessories{/}?",
+      "destination": "/packaging-accessories/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-paper-bags-with-handle{/}?",
+      "destination": "/product/custom-paper-bags-with-handle/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-paper-bags-with-strings{/}?",
+      "destination": "/product/custom-paper-bags-with-strings/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-parchment-paper{/}?",
+      "destination": "/product/custom-parchment-paper/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-pastry-boxes{/}?",
+      "destination": "/product/custom-pastry-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-perfume-boxes{/}?",
+      "destination": "/product/custom-perfume-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-pillar-candle-boxes{/}?",
+      "destination": "/product/custom-pillar-candle-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-pizza-boxes{/}?",
+      "destination": "/product/custom-pizza-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-popcorn-boxes{/}?",
+      "destination": "/product/custom-popcorn-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-presentation-boxes{/}?",
+      "destination": "/product/custom-presentation-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-retail-paper-bags{/}?",
+      "destination": "/product/custom-retail-paper-bags/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-reverse-tuck-end-boxes{/}?",
+      "destination": "/product/custom-reverse-tuck-end-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-sandwich-boxes{/}?",
+      "destination": "/product/custom-sandwich-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-six-corner-boxes{/}?",
+      "destination": "/product/custom-six-corner-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-skincare-boxes{/}?",
+      "destination": "/product/custom-skincare-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-sliding-drawer-boxes{/}?",
+      "destination": "/product/custom-sliding-drawer-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-soap-boxes{/}?",
+      "destination": "/product/custom-soap-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-stickers{/}?",
+      "destination": "/product/custom-stickers/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-subscription-boxes{/}?",
+      "destination": "/product/custom-subscription-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-tea-boxes{/}?",
+      "destination": "/product/custom-tea-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-tissue-boxes{/}?",
+      "destination": "/product/custom-tissue-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-tissue-paper{/}?",
+      "destination": "/product/custom-tissue-paper/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-toy-boxes{/}?",
+      "destination": "/product/custom-toy-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-tuck-boxes{/}?",
+      "destination": "/product/custom-tuck-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-tuck-top-auto-lock-boxes{/}?",
+      "destination": "/product/custom-tuck-top-auto-lock-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-votive-candle-boxes{/}?",
+      "destination": "/product/custom-votive-candle-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/custom-white-mailer-boxes{/}?",
+      "destination": "/product/custom-white-mailer-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/dessert-boxes{/}?",
+      "destination": "/product/custom-dessert-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/display-boxes{/}?",
+      "destination": "/product/custom-display-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/dog-food-boxes{/}?",
+      "destination": "/product/custom-dog-food-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/donut-boxes{/}?",
+      "destination": "/product/custom-donut-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/eco-packaging{/}?",
+      "destination": "/materials/",
+      "permanent": true
+    },
+    {
+      "source": "/faqs{/}?",
+      "destination": "/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/favour-boxes{/}?",
+      "destination": "/product/custom-favour-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/folding-cartons{/}?",
+      "destination": "/custom-folding-cartons/",
+      "permanent": true
+    },
+    {
+      "source": "/food-boxes{/}?",
+      "destination": "/custom-food-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/food-paper{/}?",
+      "destination": "/product/custom-food-paper/",
+      "permanent": true
+    },
+    {
+      "source": "/food-paper-bags{/}?",
+      "destination": "/product/custom-food-paper-bags/",
+      "permanent": true
+    },
+    {
+      "source": "/foundation-boxes{/}?",
+      "destination": "/product/custom-foundation-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/free-sample{/}?",
+      "destination": "/samples/",
+      "permanent": true
+    },
+    {
+      "source": "/free-samples{/}?",
+      "destination": "/samples/",
+      "permanent": true
+    },
+    {
+      "source": "/french-fry-boxes{/}?",
+      "destination": "/product/custom-french-fry-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/fried-chicken-boxes{/}?",
+      "destination": "/product/custom-fried-chicken-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/full-color-mailer-boxes{/}?",
+      "destination": "/product/custom-full-color-mailer-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/gable-boxes{/}?",
+      "destination": "/product/custom-gable-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/game-boxes{/}?",
+      "destination": "/product/custom-game-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/gift-boxes{/}?",
+      "destination": "/custom-gift-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/gift-paper-bags{/}?",
+      "destination": "/product/custom-gift-paper-bags/",
+      "permanent": true
+    },
+    {
+      "source": "/hair-extension-boxes{/}?",
+      "destination": "/product/custom-hair-extension-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/hang-tab-boxes{/}?",
+      "destination": "/product/custom-hang-tab-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/hexagon-boxes{/}?",
+      "destination": "/product/custom-hexagon-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-order{/}?",
+      "destination": "/how-it-works/",
+      "permanent": true
+    },
+    {
+      "source": "/kraft-paper-bags{/}?",
+      "destination": "/product/custom-kraft-paper-bags/",
+      "permanent": true
+    },
+    {
+      "source": "/lipstick-boxes{/}?",
+      "destination": "/product/custom-lipstick-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/luxury-boxes-with-lids{/}?",
+      "destination": "/product/custom-luxury-boxes-with-lids/",
+      "permanent": true
+    },
+    {
+      "source": "/luxury-paper-bags{/}?",
+      "destination": "/product/custom-luxury-paper-bags/",
+      "permanent": true
+    },
+    {
+      "source": "/magnetic-closure-boxes{/}?",
+      "destination": "/product/custom-magnetic-closure-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/mailer-boxes{/}?",
+      "destination": "/custom-mailer-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/mailer-boxes-with-inserts{/}?",
+      "destination": "/product/custom-mailer-boxes-with-inserts/",
+      "permanent": true
+    },
+    {
+      "source": "/mailer-boxes-with-sleeves{/}?",
+      "destination": "/product/custom-mailer-boxes-with-sleeves/",
+      "permanent": true
+    },
+    {
+      "source": "/mailer-shipping-boxes{/}?",
+      "destination": "/product/custom-mailer-shipping-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/match-boxes{/}?",
+      "destination": "/product/custom-match-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/materials-and-sustainability{/}?",
+      "destination": "/materials/",
+      "permanent": true
+    },
+    {
+      "source": "/materials-library{/}?",
+      "destination": "/materials/",
+      "permanent": true
+    },
+    {
+      "source": "/one-piece-mailer-boxes{/}?",
+      "destination": "/product/custom-one-piece-mailer-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/our-process{/}?",
+      "destination": "/how-it-works/",
+      "permanent": true
+    },
+    {
+      "source": "/paper-bags{/}?",
+      "destination": "/custom-paper-bags/",
+      "permanent": true
+    },
+    {
+      "source": "/paper-bags-with-handle{/}?",
+      "destination": "/product/custom-paper-bags-with-handle/",
+      "permanent": true
+    },
+    {
+      "source": "/paper-bags-with-strings{/}?",
+      "destination": "/product/custom-paper-bags-with-strings/",
+      "permanent": true
+    },
+    {
+      "source": "/parchment-paper{/}?",
+      "destination": "/product/custom-parchment-paper/",
+      "permanent": true
+    },
+    {
+      "source": "/pastry-boxes{/}?",
+      "destination": "/product/custom-pastry-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/perfume-boxes{/}?",
+      "destination": "/product/custom-perfume-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/pillar-candle-boxes{/}?",
+      "destination": "/product/custom-pillar-candle-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/pizza-boxes{/}?",
+      "destination": "/product/custom-pizza-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/popcorn-boxes{/}?",
+      "destination": "/product/custom-popcorn-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/presentation-boxes{/}?",
+      "destination": "/product/custom-presentation-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/retail-boxes{/}?",
+      "destination": "/custom-retail-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/retail-paper-bags{/}?",
+      "destination": "/product/custom-retail-paper-bags/",
+      "permanent": true
+    },
+    {
+      "source": "/returns{/}?",
+      "destination": "/return-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/reverse-tuck-end-boxes{/}?",
+      "destination": "/product/custom-reverse-tuck-end-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/rigid-boxes{/}?",
+      "destination": "/custom-rigid-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/sandwich-boxes{/}?",
+      "destination": "/product/custom-sandwich-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/shipping-delivery{/}?",
+      "destination": "/shipping-policy/",
+      "permanent": true
+    },
+    {
+      "source": "/six-corner-boxes{/}?",
+      "destination": "/product/custom-six-corner-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/skincare-boxes{/}?",
+      "destination": "/product/custom-skincare-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/sliding-drawer-boxes{/}?",
+      "destination": "/product/custom-sliding-drawer-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/soap-boxes{/}?",
+      "destination": "/product/custom-soap-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/stickers{/}?",
+      "destination": "/product/custom-stickers/",
+      "permanent": true
+    },
+    {
+      "source": "/subscription-boxes{/}?",
+      "destination": "/product/custom-subscription-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/tea-boxes{/}?",
+      "destination": "/product/custom-tea-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials{/}?",
+      "destination": "/reviews/",
+      "permanent": true
+    },
+    {
+      "source": "/tissue-boxes{/}?",
+      "destination": "/product/custom-tissue-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/tissue-paper{/}?",
+      "destination": "/product/custom-tissue-paper/",
+      "permanent": true
+    },
+    {
+      "source": "/toy-boxes{/}?",
+      "destination": "/product/custom-toy-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/tuck-boxes{/}?",
+      "destination": "/product/custom-tuck-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/tuck-top-auto-lock-boxes{/}?",
+      "destination": "/product/custom-tuck-top-auto-lock-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/votive-candle-boxes{/}?",
+      "destination": "/product/custom-votive-candle-boxes/",
+      "permanent": true
+    },
+    {
+      "source": "/white-mailer-boxes{/}?",
+      "destination": "/product/custom-white-mailer-boxes/",
+      "permanent": true
     }
   ],
   "rewrites": [

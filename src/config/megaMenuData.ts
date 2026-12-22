@@ -32,7 +32,7 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
   shop: {
     key: "shop",
     label: "Shop Boxes",
-    href: "/custom-packaging",
+    href: "/products",
     cols: [
       {
         title: "Mailer Boxes",
@@ -153,7 +153,7 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
       {
         title: "Cosmetic Boxes",
         short: "cosmetic boxes",
-        href: "/custom-cosmetic-boxes",
+        href: "/custom-cosmetics-boxes/",
         showAll: true,
         items: [
           { label: "Skincare Boxes", href: "/product/custom-skincare-boxes" },
@@ -275,7 +275,7 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         items: [
           { label: "How It Works", href: "/how-it-works" },
           { label: "Get a Quote", href: "/get-a-quote" },
-          { label: "Free Sample Request", href: "/free-sample" },
+          { label: "Free Sample Request", href: "/samples/" },
           { label: "Shipping Policy", href: "/shipping-policy" },
           { label: "Return Policy", href: "/return-policy" },
           { label: "FAQ", href: "/faq" },
@@ -298,10 +298,10 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
       {
         title: "Materials & Sustainability",
         short: "materials",
-        href: "/materials-and-sustainability",
+        href: "/materials/",
         showAll: false,
         items: [
-          { label: "Materials & Sustainability", href: "/materials-and-sustainability" },
+          { label: "Materials & Sustainability", href: "/materials/" },
           { label: "Paper Weight (GSM) Chart", href: "/paper-weight-chart" },
           { label: "Corrugated Flute Guide", href: "/flute-guide" },
           { label: "Food-Safe Packaging", href: "/food-safe-packaging" },
@@ -314,7 +314,7 @@ export const megaMenuData: Record<string, MegaMenuCategory> = {
         showAll: false,
         items: [
           { label: "Industries We Serve", href: "/industries" },
-          { label: "Customer Testimonials", href: "/testimonials" },
+          { label: "Customer Testimonials", href: "/reviews/" },
           { label: "Packaging Glossary", href: "/glossary" },
         ],
       },

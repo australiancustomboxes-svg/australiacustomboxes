@@ -108,7 +108,7 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/free-sample" className="hover:text-[#F2B329] transition-colors">
+                  <Link href="/samples/" className="hover:text-[#F2B329] transition-colors">
                     Free Samples
                   </Link>
                 </li>

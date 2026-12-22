@@ -223,7 +223,7 @@ export default function ThankYouView() {
           {/* 6. Helpful Next Action Buttons */}
           <div className="mt-8 pb-4 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Link
-              href="/custom-packaging"
+              href="/products"
               className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#041F49] px-7 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#082E63]"
             >
               <span>Explore Custom Packaging</span>

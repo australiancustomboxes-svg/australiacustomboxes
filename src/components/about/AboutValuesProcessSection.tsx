@@ -197,7 +197,7 @@ export default function AboutValuesProcessSection() {
                   <ArrowRight className="w-4 h-4 stroke-[2.2] transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
-                  href="/how-to-order"
+                  href="/how-it-works/"
                   className="inline-flex items-center justify-center border border-white/30 hover:border-white text-white font-medium text-[12.5px] sm:text-[13px] px-5 py-3 rounded-full hover:bg-white/10 transition-all"
                 >
                   <span>How to Order</span>

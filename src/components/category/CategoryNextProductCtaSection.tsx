@@ -9,7 +9,7 @@ interface CategoryNextProductCtaSectionProps {
 
 export default function CategoryNextProductCtaSection({
   secondaryLinkText = "Explore Magnetic Boxes",
-  secondaryLinkHref = "/custom-magnetic-closure-boxes",
+  secondaryLinkHref = "/product/custom-magnetic-closure-boxes/",
 }: CategoryNextProductCtaSectionProps) {
   return (
     <section

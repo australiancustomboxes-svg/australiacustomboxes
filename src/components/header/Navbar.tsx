@@ -19,7 +19,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   {
     label: "Shop Boxes",
-    href: "/custom-packaging",
+    href: "/products",
     megaKey: "shop",
   },
   {

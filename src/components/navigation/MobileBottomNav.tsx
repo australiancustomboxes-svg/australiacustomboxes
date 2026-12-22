@@ -49,7 +49,7 @@ export const MobileBottomNav: React.FC = () => {
   const isHomeActive = !menuOpen && pathname === "/";
   const isBoxesActive =
     !menuOpen &&
-    (pathname === "/custom-packaging" ||
+    (pathname.startsWith("/product") ||
       pathname.startsWith("/custom-") ||
       pathname.startsWith("/box") ||
       pathname.startsWith("/packaging"));
@@ -212,7 +212,7 @@ export const MobileBottomNav: React.FC = () => {
                     <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
                   </Link>
                   <Link
-                    href="/free-sample"
+                    href="/samples/"
                     onClick={() => setMenuOpen(false)}
                     className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
                   >
@@ -220,7 +220,7 @@ export const MobileBottomNav: React.FC = () => {
                     <Sparkles className="w-3.5 h-3.5 text-[#B88B32]" />
                   </Link>
                   <Link
-                    href="/materials-and-sustainability"
+                    href="/materials/"
                     onClick={() => setMenuOpen(false)}
                     className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
                   >
@@ -244,7 +244,7 @@ export const MobileBottomNav: React.FC = () => {
                     <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
                   </Link>
                   <Link
-                    href="/testimonials"
+                    href="/reviews/"
                     onClick={() => setMenuOpen(false)}
                     className="p-2.5 rounded-xl bg-zinc-50 hover:bg-zinc-100 text-[#041F49] flex items-center justify-between"
                   >
@@ -347,7 +347,7 @@ export const MobileBottomNav: React.FC = () => {
 
             {/* Tab 2: Shop Boxes */}
             <Link
-              href="/custom-packaging"
+              href="/products"
               onClick={() => setMenuOpen(false)}
               className={`flex flex-col items-center justify-center py-0.5 transition-all duration-200 rounded-xl group ${
                 isBoxesActive ? "text-[#0066FF]" : "text-zinc-400 hover:text-[#041F49]"
