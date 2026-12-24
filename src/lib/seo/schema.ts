@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config/site";
 import type { ProductItem } from "@/config/productsData";
 import type { ProductContentDoc } from "@/config/productContentData";
+import { getProductPricing } from "@/config/pricingData";
 
 export const SITE_URL = siteConfig.url.replace(/\/$/, "");
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -59,6 +60,73 @@ export function getProductSku(product: ProductItem): string {
  * Builds the product page JSON-LD graph:
  * Organization, WebPage, Product, BreadcrumbList and (when the page shows them) FAQPage.
  */
+const SCHEMA_IN_STOCK = "https://schema.org/InStock";
+
+/** Prices are reviewed yearly; offers stay valid until the end of next year. */
+function priceValidUntil(now = new Date()): string {
+  return `${now.getFullYear() + 1}-12-31`;
+}
+
+const formatPrice = (value: number) => value.toFixed(2);
+
+const UNIT_PLURAL: Record<string, string> = { box: "boxes", bag: "bags", sheet: "sheets", sticker: "stickers" };
+
+/**
+ * Quantity-based offers from the pricing sheet: an AggregateOffer from the 1,000+ unit
+ * price (the "From" price on the page) up to the 50-unit price, with one Offer per tier.
+ */
+export function buildProductOffers(product: ProductItem, productUrl: string, doc?: ProductContentDoc) {
+  const pricing = getProductPricing(product.slug);
+  const validUntil = priceValidUntil();
+  const seller = { "@id": ORGANIZATION_ID };
+
+  if (!pricing || pricing.tiers.length === 0) {
+    const fallback = Number(doc?.schemaPrice || product.startingPrice.replace(/[^0-9.]/g, ""));
+    if (!Number.isFinite(fallback) || fallback <= 0) return undefined;
+    return {
+      "@type": "Offer",
+      url: productUrl,
+      priceCurrency: "AUD",
+      price: formatPrice(fallback),
+      priceValidUntil: validUntil,
+      availability: SCHEMA_IN_STOCK,
+      itemCondition: "https://schema.org/NewCondition",
+      seller,
+    };
+  }
+
+  const prices = pricing.tiers.map(([, price]) => price);
+  return {
+    "@type": "AggregateOffer",
+    url: productUrl,
+    priceCurrency: "AUD",
+    lowPrice: formatPrice(Math.min(...prices)),
+    highPrice: formatPrice(Math.max(...prices)),
+    offerCount: pricing.tiers.length,
+    availability: SCHEMA_IN_STOCK,
+    seller,
+    offers: pricing.tiers.map(([minQuantity, price]) => ({
+      "@type": "Offer",
+      name: `${minQuantity.toLocaleString("en-AU")}+ ${UNIT_PLURAL[pricing.unit] || pricing.unit}`,
+      url: productUrl,
+      priceCurrency: "AUD",
+      price: formatPrice(price),
+      priceValidUntil: validUntil,
+      availability: SCHEMA_IN_STOCK,
+      itemCondition: "https://schema.org/NewCondition",
+      eligibleQuantity: { "@type": "QuantitativeValue", minValue: minQuantity, unitText: pricing.unit },
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: formatPrice(price),
+        priceCurrency: "AUD",
+        valueAddedTaxIncluded: true,
+        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: pricing.unit },
+      },
+      seller,
+    })),
+  };
+}
+
 export function buildProductSchema(product: ProductItem, doc?: ProductContentDoc) {
   const productUrl = getProductUrl(product);
   const name = doc?.h1 || product.title;
@@ -66,6 +134,7 @@ export function buildProductSchema(product: ProductItem, doc?: ProductContentDoc
     .filter(Boolean)
     .map(toAbsoluteUrl);
   const primaryImage = images[0];
+  const offers = buildProductOffers(product, productUrl, doc);
 
   const graph: Record<string, unknown>[] = [
     buildOrganizationNode(),
@@ -93,6 +162,7 @@ export function buildProductSchema(product: ProductItem, doc?: ProductContentDoc
       brand: { "@id": ORGANIZATION_ID },
       manufacturer: { "@id": ORGANIZATION_ID },
       countryOfOrigin: { "@type": "Country", name: "Australia" },
+      ...(offers ? { offers } : {}),
     },
     {
       "@type": "BreadcrumbList",

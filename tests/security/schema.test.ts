@@ -28,7 +28,7 @@ describe("Product JSON-LD", () => {
       expect(productNode.url).toBe(url);
       expect(productNode.description).toBeTruthy();
       expect((productNode.image as string[]).every((u) => !u.includes(" "))).toBe(true);
-      expect(productNode).not.toHaveProperty("offers");
+      expect(productNode).toHaveProperty("offers");
       expect(nodeOfType(schema, "BreadcrumbList")).toBeDefined();
     }
   });
@@ -82,5 +82,37 @@ describe("Homepage JSON-LD", () => {
 describe("serializeJsonLd", () => {
   it("escapes '<' so content cannot close the script tag", () => {
     expect(serializeJsonLd({ a: "</script><script>" })).not.toContain("<");
+  });
+});
+
+describe("Product offers (pricing sheet)", () => {
+  it("every product has an AUD AggregateOffer from its 1,000+ price to its 50-unit price", () => {
+    for (const product of allProducts) {
+      const doc = getProductContentDoc(product.slug);
+      const offers = nodeOfType(buildProductSchema(product, doc), "Product")?.offers as Node | undefined;
+      expect(offers, product.slug).toBeDefined();
+      expect(offers?.["@type"]).toBe("AggregateOffer");
+      expect(offers?.priceCurrency).toBe("AUD");
+      expect(Number(offers?.lowPrice)).toBeGreaterThan(0);
+      expect(Number(offers?.highPrice)).toBeGreaterThanOrEqual(Number(offers?.lowPrice));
+      // The "From" price shown on the page and in schemaPrice is the lowest offer.
+      expect(Number(offers?.lowPrice), product.slug).toBe(Number(doc?.schemaPrice));
+      const tiers = offers?.offers as Node[];
+      expect(tiers.length).toBe(offers?.offerCount);
+      for (const tier of tiers) {
+        expect(tier.price).toMatch(/^\d+\.\d{2}$/);
+        expect(tier.availability).toBe("https://schema.org/InStock");
+        expect((tier.eligibleQuantity as Node).minValue).toBeGreaterThanOrEqual(50);
+        expect(String(tier.priceValidUntil)).toMatch(/^\d{4}-12-31$/);
+      }
+    }
+  });
+
+  it("does not invent ratings or reviews", () => {
+    for (const product of allProducts) {
+      const node = nodeOfType(buildProductSchema(product, getProductContentDoc(product.slug)), "Product");
+      expect(node?.aggregateRating).toBeUndefined();
+      expect(node?.review).toBeUndefined();
+    }
   });
 });
