@@ -16,6 +16,8 @@ import { FloatingContactTabs } from "@/components/shared/FloatingContactTabs";
 import "./globals.css";
 
 const GTM_ID = "GTM-KGPKR25N";
+const TAWK_PROPERTY_ID = "6b2d4d6acd140ddd9d436722";
+const TAWK_WIDGET_ID = "1kakfcr0r";
 const CLARITY_ID = "ztmrs4t3ij";
 
 const geistSans = Geist({
@@ -172,6 +174,11 @@ export default function RootLayout({
         <Footer />
         <MobileBottomNav />
         <FloatingContactTabs />
+        {/* Tawk.to live chat. Loads after the page is idle so it never slows the first paint.
+            On mobile the bubble is lifted above the fixed bottom navigation. */}
+        <Script id="tawk-to" strategy="lazyOnload">
+          {`var Tawk_API=Tawk_API||{},Tawk_LoadStart=new Date();Tawk_API.customStyle={visibility:{desktop:{position:"br",xOffset:20,yOffset:20},mobile:{position:"br",xOffset:12,yOffset:84}}};(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src="https://embed.tawk.to/${TAWK_PROPERTY_ID}/${TAWK_WIDGET_ID}";s1.charset="UTF-8";s1.setAttribute("crossorigin","*");s0.parentNode.insertBefore(s1,s0);})();`}
+        </Script>
         <Script id="bis-attr-cleanup" strategy="afterInteractive">
           {`(function(){try{var obs=new MutationObserver(function(mutations){for(var i=0;i<mutations.length;i++){var m=mutations[i];if(m.type==='attributes'&&m.attributeName&&m.attributeName.indexOf('bis_')===0){m.target.removeAttribute(m.attributeName);}}});obs.observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['bis_skin_checked','bis_register']});window.addEventListener('load',function(){setTimeout(function(){obs.disconnect();},2500);});}catch(e){}})();`}
         </Script>
